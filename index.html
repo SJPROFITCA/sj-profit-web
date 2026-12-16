@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SJ PROFIT, C.A. | Saneamiento Ambiental, Mantenimiento de Corredores e Infraestructura Petrolera</title>
+  <meta name="description" content="SJ PROFIT, C.A. (RIF: J-50720637-8) — Contratista petrolera, ambiental e industrial en Venezuela. RNC Habilitado y Doble Registro RACDA MINEC. Operación en la Faja Petrolífera del Orinoco y Oriente del país." />
+  <meta name="theme-color" content="#0B2239" />
+  <!-- Bloqueo temporal contra buscadores (Google, Bing, etc.) mientras está en revisión privada -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
+
+  <!-- Open Graph en español -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_VE" />
+  <meta property="og:title" content="SJ PROFIT, C.A. | Soluciones Integrales para el Sector Petrolero e Industrial" />
+  <meta property="og:description" content="Saneamiento ambiental, mantenimiento de corredores de oleoductos, obras civiles, mantenimiento industrial y alquiler de maquinaria pesada en la Faja Petrolífera del Orinoco y Oriente de Venezuela." />
+  <meta property="og:image" content="/public/images/logo-sjprofit.png" />
+
+  <!-- Favicon hexagonal oficial -->
+  <link rel="icon" type="image/png" href="/public/images/favicon.png" />
+  <link rel="apple-touch-icon" href="/public/images/favicon.png" />
+
+  <!-- Tipografía corporativa -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN configurado con paleta corporativa SJ PROFIT, C.A. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0B2239',
+              dark: '#071728',
+              light: '#133354',
+            },
+            industrial: {
+              DEFAULT: '#FFD100',
+              hover: '#E6BC00',
+            },
+            techgray: '#F4F6F9',
+          },
+          fontFamily: {
+            display: ['Barlow', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Leaflet para mapa rectangular interactivo de Google Maps con ambas sedes -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-white text-[#102030] antialiased">
+
+  <!-- =======================================================================
+       HEADER FIJO — NUEVO ORDEN DE NAVEGACIÓN
+       ======================================================================= -->
+  <header id="site-header" class="site-header fixed top-0 inset-x-0 z-50 bg-[#0B2239]/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo Corporativo -->
+        <a href="#inicio" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100] rounded" aria-label="SJ PROFIT, C.A. — Ir al inicio">
+          <img
+            src="/public/images/logo-sjprofit.png"
+            alt="Logotipo oficial SJ PROFIT, C.A. — RIF J-50720637-8"
+            class="h-12 sm:h-14 w-auto object-contain"
+          />
+          <span class="sr-only">SJ PROFIT, C.A.</span>
+        </a>
+
+        <!-- Navegación Escritorio (Orden exacto: Inicio, Servicios, Flota, Trayectoria, Nosotros, Sedes, Contacto) -->
+        <nav class="hidden xl:flex items-center gap-7" aria-label="Navegación principal">
+          <a href="#inicio" class="nav-link is-active text-sm font-medium text-white hover:text-[#FFD100]">Inicio</a>
+          <a href="#servicios" class="nav-link text-sm font-medium text-slate-200 hover:text-[#FFD100]">Servicios</a>
+          <a href="#flota" class="nav-link text-sm font-medium text-slate-200 hover:text-[#FFD100]">Flota y Capacidad</a>
+          <a href="#trayectoria" class="nav-link text-sm font-medium text-slate-200 hover:text-[#FFD100]">Trayectoria</a>
+          <a href="#nosotros" class="nav-link text-sm font-medium text-slate-200 hover:text-[#FFD100]">Nosotros</a>
+          <a href="#sedes" class="nav-link text-sm font-medium text-slate-200 hover:text-[#FFD100]">Sedes</a>
+          <a href="#contacto" class="nav-link text-sm font-medium text-slate-200 hover:text-[#FFD100]">Contacto</a>
+        </nav>
+
+        <!-- Botón CTA y Menú Móvil -->
+        <div class="flex items-center gap-3">
+          <a
+            href="#contacto"
+            class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#FFD100] hover:bg-[#E6BC00] text-[#0B2239] font-display font-bold text-sm tracking-wide uppercase shadow-sm transition-colors"
+          >
+            <span>Solicitar Cotización</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="xl:hidden inline-flex items-center justify-center p-2.5 rounded-md text-white hover:text-[#FFD100] hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+            aria-controls="mobile-menu"
+            aria-expanded="false"
+            aria-label="Abrir menú de navegación"
+          >
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú Móvil -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-[#071728] border-t border-white/10">
+      <div class="px-4 py-4 space-y-1">
+        <a href="#inicio" class="block px-3 py-2.5 rounded-md text-base font-medium text-white hover:bg-white/10 hover:text-[#FFD100]">Inicio</a>
+        <a href="#servicios" class="block px-3 py-2.5 rounded-md text-base font-medium text-slate-200 hover:bg-white/10 hover:text-[#FFD100]">Servicios</a>
+        <a href="#flota" class="block px-3 py-2.5 rounded-md text-base font-medium text-slate-200 hover:bg-white/10 hover:text-[#FFD100]">Flota y Capacidad</a>
+        <a href="#trayectoria" class="block px-3 py-2.5 rounded-md text-base font-medium text-slate-200 hover:bg-white/10 hover:text-[#FFD100]">Trayectoria</a>
+        <a href="#nosotros" class="block px-3 py-2.5 rounded-md text-base font-medium text-slate-200 hover:bg-white/10 hover:text-[#FFD100]">Nosotros</a>
+        <a href="#sedes" class="block px-3 py-2.5 rounded-md text-base font-medium text-slate-200 hover:bg-white/10 hover:text-[#FFD100]">Sedes</a>
+        <a href="#contacto" class="block px-3 py-2.5 rounded-md text-base font-medium text-slate-200 hover:bg-white/10 hover:text-[#FFD100]">Contacto</a>
+        <div class="pt-3 pb-1">
+          <a
+            href="#contacto"
+            class="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-md bg-[#FFD100] hover:bg-[#E6BC00] text-[#0B2239] font-display font-bold text-sm uppercase tracking-wide"
+          >
+            Solicitar Cotización
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         1. INICIO: PORTADA HERO + BANDA DE CONFIANZA + 2 INDICADORES CLAVE
+         ===================================================================== -->
+    <section id="inicio" class="hero-industrial-bg pt-20 pb-0 text-white overflow-hidden">
+      <div class="hero-photo-layer" aria-hidden="true"></div>
+      <div class="hero-photo-scrim" aria-hidden="true"></div>
+      <div class="hero-grid-overlay absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 lg:pt-24 lg:pb-28">
+        <div class="max-w-3xl text-left">
+          <!-- Etiqueta superior -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#071728]/80 backdrop-blur-sm border border-[#FFD100]/50 mb-6">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#FFD100] shrink-0"></span>
+            <span class="text-xs sm:text-sm font-semibold tracking-wide text-[#FFD100]">
+              Contratista Petrolera, Ambiental e Industrial
+            </span>
+          </div>
+
+          <!-- Título Principal (H1) -->
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.4rem] leading-[1.06] tracking-tight text-white mb-6 drop-shadow">
+            Soluciones Integrales en Saneamiento Ambiental, Mantenimiento de Corredores e Infraestructura Petrolera
+          </h1>
+
+          <!-- Subtítulo -->
+          <p class="text-base sm:text-lg text-slate-100 leading-relaxed text-left max-w-2xl mb-9 drop-shadow-sm">
+            Respaldamos la continuidad operativa de la industria energética en la Faja Petrolífera del Orinoco (División Boyacá – Distrito Guárico) y Oriente del país bajo estricto cumplimiento normativo MINEC (RACDA), RNC vigente y estándares SIAHO.
+          </p>
+
+          <!-- Botones de acción -->
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a
+              href="#contacto"
+              class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-md bg-[#FFD100] hover:bg-[#E6BC00] text-[#0B2239] font-display font-extrabold text-sm sm:text-base uppercase tracking-wide shadow-lg transition-colors"
+            >
+              <span>Solicitar Cotización / Enviar Alcance</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+            <a
+              href="#trayectoria"
+              class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-md bg-[#071728]/70 hover:bg-[#0B2239] text-white border border-white/35 hover:border-[#FFD100] backdrop-blur-sm font-display font-bold text-sm sm:text-base uppercase tracking-wide transition-colors"
+            >
+              <span>Ver Contratos Ejecutados</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Banda de Confianza (Trust Bar) -->
+      <div class="relative bg-[#071728]/95 border-y border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <div class="flex flex-wrap items-center justify-center lg:justify-between gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-slate-200 text-center">
+            <span class="inline-flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#FFD100]"></span>
+              <strong class="text-white">RIF:</strong> J-50720637-8
+            </span>
+            <span class="hidden lg:inline text-white/25">|</span>
+            <span class="inline-flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#FFD100]"></span>
+              <strong class="text-white">RNC Habilitado</strong>
+            </span>
+            <span class="hidden lg:inline text-white/25">|</span>
+            <span class="inline-flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#FFD100]"></span>
+              <strong class="text-[#FFD100]">RACDA Manejador N° 03-04-RMDP-2026-13273 &amp; Generador MINEC</strong>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 Indicadores Clave Centrados (sin Código SAP ni comprobantes internos) -->
+    <section aria-label="Indicadores clave de respaldo" class="bg-[#0B2239] py-12 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <article class="kpi-card reveal bg-[#102B46] rounded-xl p-6 border border-white/10 shadow-md text-left">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-display font-extrabold text-2xl text-[#FFD100]">100%</span>
+              <div class="w-10 h-10 rounded-lg bg-[#0B2239] text-[#FFD100] flex items-center justify-center border border-white/10">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10.125 2.25h-4.5c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125v-9M10.125 2.25h.375a9 9 0 019 9v.375M10.125 2.25A3.375 3.375 0 0113.5 5.625v1.5c0 .621.504 1.125 1.125 1.125h1.5a3.375 3.375 0 013.375 3.375M9 15l2.25 2.25L15 12" />
+                </svg>
+              </div>
+            </div>
+            <h2 class="font-display font-bold text-lg text-white mb-1.5">RNC Habilitado</h2>
+            <p class="text-sm text-slate-300 leading-relaxed text-left">
+              Calificación legal y solvencias laborales/fiscales 100% vigentes.
+            </p>
+          </article>
+
+          <article class="kpi-card reveal bg-[#102B46] rounded-xl p-6 border border-white/10 shadow-md text-left">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-display font-extrabold text-2xl text-[#FFD100]">2 Sedes</span>
+              <div class="w-10 h-10 rounded-lg bg-[#0B2239] text-[#FFD100] flex items-center justify-center border border-white/10">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                </svg>
+              </div>
+            </div>
+            <h2 class="font-display font-bold text-lg text-white mb-1.5">2 Sedes Estratégicas</h2>
+            <p class="text-sm text-slate-300 leading-relaxed text-left">
+              Domicilio fiscal en Puerto La Cruz (Anzoátegui) y base operativa en Valle de la Pascua (Guárico).
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         2. SERVICIOS: PORTAFOLIO DE 5 LÍNEAS DE NEGOCIO CON MODALES TÉCNICOS
+         ===================================================================== -->
+    <section id="servicios" class="py-20 bg-[#F4F6F9]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12 reveal text-left">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#0B2239] flex items-center gap-2 mb-3">
+            <span class="w-8 h-1 bg-[#FFD100] inline-block"></span>
+            5 Líneas de Negocio
+          </p>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#0B2239] tracking-tight mb-3">
+            Portafolio de Servicios Especializados
+          </h2>
+          <p class="text-[#4A5B6E] text-base text-left">
+            Explore nuestras líneas operativas y consulte el alcance técnico completo, normativas aplicables y cotización directa en cada tarjeta.
+          </p>
+        </div>
+
+        <!-- 5 Tarjetas Compactas con Modal de Alcance Técnico -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
+          <!-- Servicio 01 -->
+          <article class="tech-card reveal lg:col-span-2 bg-white rounded-xl p-6 border border-[#DCE3EC] flex flex-col text-left">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 rounded-lg bg-[#0B2239] text-[#FFD100] flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 01-.659 1.591l-5.432 5.432a2.25 2.25 0 00-.659 1.591v2.927a2.25 2.25 0 01-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 00-.659-1.591L3.659 7.409A2.25 2.25 0 013 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0112 3z" />
+                </svg>
+              </div>
+              <span class="font-display font-extrabold text-3xl text-[#DCE3EC]">01</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-[#0B2239] mb-2">
+              Saneamiento Ambiental y Manejo de Desechos Peligrosos
+            </h3>
+            <p class="text-sm text-[#4A5B6E] leading-relaxed text-left line-clamp-2 flex-1">
+              Remediación de suelos y aguas con hidrocarburos y manejo certificado de desechos contaminados bajo RACDA MINEC.
+            </p>
+            <div class="mt-5 pt-4 border-t border-[#F4F6F9]">
+              <button
+                type="button"
+                data-service-modal="01"
+                class="inline-flex items-center gap-1.5 text-sm font-display font-bold text-[#0B2239] hover:text-[#133354] group"
+              >
+                <span class="underline decoration-[#FFD100] decoration-2 underline-offset-4">Ver alcance técnico →</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Servicio 02 -->
+          <article class="tech-card reveal lg:col-span-2 bg-white rounded-xl p-6 border border-[#DCE3EC] flex flex-col text-left">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 rounded-lg bg-[#0B2239] text-[#FFD100] flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z" />
+                </svg>
+              </div>
+              <span class="font-display font-extrabold text-3xl text-[#DCE3EC]">02</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-[#0B2239] mb-2">
+              Mantenimiento de Corredores de Oleoductos y Líneas de Flujo
+            </h3>
+            <p class="text-sm text-[#4A5B6E] leading-relaxed text-left line-clamp-2 flex-1">
+              Desmalezamiento industrial mecanizado y manual, poda selectiva, derechos de vía y cercas perimetrales petroleras.
+            </p>
+            <div class="mt-5 pt-4 border-t border-[#F4F6F9]">
+              <button
+                type="button"
+                data-service-modal="02"
+                class="inline-flex items-center gap-1.5 text-sm font-display font-bold text-[#0B2239] hover:text-[#133354] group"
+              >
+                <span class="underline decoration-[#FFD100] decoration-2 underline-offset-4">Ver alcance técnico →</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Servicio 03 -->
+          <article class="tech-card reveal lg:col-span-2 bg-white rounded-xl p-6 border border-[#DCE3EC] flex flex-col text-left">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 rounded-lg bg-[#0B2239] text-[#FFD100] flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z" />
+                </svg>
+              </div>
+              <span class="font-display font-extrabold text-3xl text-[#DCE3EC]">03</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-[#0B2239] mb-2">
+              Obras Civiles, Vialidad y Remodelación
+            </h3>
+            <p class="text-sm text-[#4A5B6E] leading-relaxed text-left line-clamp-2 flex-1">
+              Edificaciones industriales, drenajes, alcantarillas, losas, movimiento de tierra y vialidad agrícola compactada.
+            </p>
+            <div class="mt-5 pt-4 border-t border-[#F4F6F9]">
+              <button
+                type="button"
+                data-service-modal="03"
+                class="inline-flex items-center gap-1.5 text-sm font-display font-bold text-[#0B2239] hover:text-[#133354] group"
+              >
+                <span class="underline decoration-[#FFD100] decoration-2 underline-offset-4">Ver alcance técnico →</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Servicio 04 -->
+          <article class="tech-card reveal lg:col-span-3 bg-white rounded-xl p-6 border border-[#DCE3EC] flex flex-col text-left">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 rounded-lg bg-[#0B2239] text-[#FFD100] flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z" />
+                </svg>
+              </div>
+              <span class="font-display font-extrabold text-3xl text-[#DCE3EC]">04</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-[#0B2239] mb-2">
+              Mantenimiento Industrial, Eléctrico y Mecánico
+            </h3>
+            <p class="text-sm text-[#4A5B6E] leading-relaxed text-left line-clamp-2 flex-1">
+              Equipos rotativos, bombas, compresores, instrumentación, soldadura especializada y redes de alta y baja tensión.
+            </p>
+            <div class="mt-5 pt-4 border-t border-[#F4F6F9]">
+              <button
+                type="button"
+                data-service-modal="04"
+                class="inline-flex items-center gap-1.5 text-sm font-display font-bold text-[#0B2239] hover:text-[#133354] group"
+              >
+                <span class="underline decoration-[#FFD100] decoration-2 underline-offset-4">Ver alcance técnico →</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Servicio 05 -->
+          <article class="tech-card reveal lg:col-span-3 bg-white rounded-xl p-6 border border-[#DCE3EC] flex flex-col text-left">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 rounded-lg bg-[#0B2239] text-[#FFD100] flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+                </svg>
+              </div>
+              <span class="font-display font-extrabold text-3xl text-[#DCE3EC]">05</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-[#0B2239] mb-2">
+              Alquiler de Maquinaria Pesada, Transporte y Soporte Logístico
+            </h3>
+            <p class="text-sm text-[#4A5B6E] leading-relaxed text-left line-clamp-2 flex-1">
+              Retroexcavadoras, volteos, low boy, transporte de personal, ambulancia con paramédicos y supervisión SIAHO en sitio.
+            </p>
+            <div class="mt-5 pt-4 border-t border-[#F4F6F9]">
+              <button
+                type="button"
+                data-service-modal="05"
+                class="inline-flex items-center gap-1.5 text-sm font-display font-bold text-[#0B2239] hover:text-[#133354] group"
+              >
+                <span class="underline decoration-[#FFD100] decoration-2 underline-offset-4">Ver alcance técnico →</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cenefa Corporativa Separadora -->
+    <div class="sj-cenefa-sm" role="presentation" aria-hidden="true"></div>
+
+    <!-- =====================================================================
+         3. FLOTA Y CAPACIDAD OPERATIVA + GALERÍA DE CAMPO (3 RECUADROS)
+         ===================================================================== -->
+    <section id="flota" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12 reveal text-left">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#0B2239] flex items-center gap-2 mb-3">
+            <span class="w-8 h-1 bg-[#FFD100] inline-block"></span>
+            Disponibilidad Inmediata en Campo
+          </p>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#0B2239] tracking-tight mb-3">
+            Flota y Capacidad Operativa
+          </h2>
+          <p class="text-[#4A5B6E] text-base text-left">
+            Equipos propios con mantenimiento preventivo permanente y cuadrillas operativas certificadas. Haz clic en cualquier unidad para ver su ficha técnica.
+          </p>
+        </div>
+
+        <!-- 5 Tarjetas de Capacidad Operativa en #0B2239 con borde inferior #FFD100 (abren modal de ficha técnica) -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-16">
+          <button
+            type="button"
+            data-fleet-modal="retro"
+            class="fleet-card reveal bg-[#0B2239] text-white rounded-xl p-5 border-b-4 border-b-[#FFD100] text-left flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+          >
+            <div>
+              <div class="w-10 h-10 rounded-lg bg-[#FFD100]/15 text-[#FFD100] flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63" />
+                </svg>
+              </div>
+              <p class="font-display font-bold text-base text-white leading-snug">Retroexcavadora John Deere 310G</p>
+            </div>
+            <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#FFD100]">Ver ficha técnica →</span>
+          </button>
+
+          <button
+            type="button"
+            data-fleet-modal="volteo"
+            class="fleet-card reveal bg-[#0B2239] text-white rounded-xl p-5 border-b-4 border-b-[#FFD100] text-left flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+          >
+            <div>
+              <div class="w-10 h-10 rounded-lg bg-[#FFD100]/15 text-[#FFD100] flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25" />
+                </svg>
+              </div>
+              <p class="font-display font-bold text-base text-white leading-snug">Camión Volteo Iveco / Unidades de carga pesada</p>
+            </div>
+            <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#FFD100]">Ver ficha técnica →</span>
+          </button>
+
+          <button
+            type="button"
+            data-fleet-modal="nkr"
+            class="fleet-card reveal bg-[#0B2239] text-white rounded-xl p-5 border-b-4 border-b-[#FFD100] text-left flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+          >
+            <div>
+              <div class="w-10 h-10 rounded-lg bg-[#FFD100]/15 text-[#FFD100] flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+                </svg>
+              </div>
+              <p class="font-display font-bold text-base text-white leading-snug">Unidad Chevrolet NKR para transporte de cuadrilla de personal</p>
+            </div>
+            <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#FFD100]">Ver ficha técnica →</span>
+          </button>
+
+          <button
+            type="button"
+            data-fleet-modal="bt50"
+            class="fleet-card reveal bg-[#0B2239] text-white rounded-xl p-5 border-b-4 border-b-[#FFD100] text-left flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+          >
+            <div>
+              <div class="w-10 h-10 rounded-lg bg-[#FFD100]/15 text-[#FFD100] flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
+                </svg>
+              </div>
+              <p class="font-display font-bold text-base text-white leading-snug">Camioneta Mazda BT-50 4x2 y unidad de transporte de personal Chevrolet Express Van</p>
+            </div>
+            <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#FFD100]">Ver ficha técnica →</span>
+          </button>
+
+          <button
+            type="button"
+            data-fleet-modal="cuadrillas"
+            class="fleet-card reveal bg-[#0B2239] text-white rounded-xl p-5 border-b-4 border-b-[#FFD100] text-left flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+          >
+            <div>
+              <div class="w-10 h-10 rounded-lg bg-[#FFD100]/15 text-[#FFD100] flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+                </svg>
+              </div>
+              <p class="font-display font-bold text-base text-white leading-snug">Cuadrillas operativas dotadas con EPP certificado y supervisión SIAHO permanente.</p>
+            </div>
+            <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#FFD100]">Ver ficha técnica →</span>
+          </button>
+        </div>
+
+        <!-- Galería Fotográfica de Campo (Filtros + 3 Recuadros Elegantes) -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <h3 class="font-display font-bold text-2xl text-[#0B2239]">Galería Fotográfica de Campo</h3>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filtros de galería fotográfica">
+            <button type="button" data-filter="todos" aria-pressed="true" class="gallery-filter is-active px-4 py-2 rounded-md border border-[#DCE3EC] text-xs sm:text-sm font-semibold">
+              Todos
+            </button>
+            <button type="button" data-filter="saneamiento" aria-pressed="false" class="gallery-filter px-4 py-2 rounded-md border border-[#DCE3EC] bg-white text-[#0B2239] hover:border-[#0B2239] text-xs sm:text-sm font-semibold">
+              Saneamiento Ambiental
+            </button>
+            <button type="button" data-filter="corredores" aria-pressed="false" class="gallery-filter px-4 py-2 rounded-md border border-[#DCE3EC] bg-white text-[#0B2239] hover:border-[#0B2239] text-xs sm:text-sm font-semibold">
+              Corredores y Desmalezado
+            </button>
+            <button type="button" data-filter="flota" aria-pressed="false" class="gallery-filter px-4 py-2 rounded-md border border-[#DCE3EC] bg-white text-[#0B2239] hover:border-[#0B2239] text-xs sm:text-sm font-semibold">
+              Maquinaria y Flota
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Recuadro 1: Saneamiento Ambiental -->
+          <figure class="gallery-card tech-card bg-white rounded-xl overflow-hidden border border-[#DCE3EC] text-left" data-category="saneamiento">
+            <div class="gallery-visual aspect-[16/10] flex flex-col justify-between p-5">
+              <div class="relative z-10 flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded bg-[#FFD100] text-[#0B2239] text-[11px] font-display font-extrabold uppercase tracking-wider">
+                  Saneamiento Ambiental
+                </span>
+                <span class="px-2.5 py-1 rounded bg-white/10 text-slate-200 text-[11px] font-medium">
+                  Distrito Guárico • FPO
+                </span>
+              </div>
+              <div class="relative z-10 text-left">
+                <p class="text-xs font-semibold uppercase tracking-widest text-[#FFD100]/90">Archivo Fotográfico en Campo</p>
+                <p class="text-sm text-slate-200 mt-1">Espacio listo para registro fotográfico de jornadas de remediación de suelos y manejo RACDA.</p>
+              </div>
+            </div>
+            <figcaption class="p-5">
+              <h4 class="font-display font-bold text-base text-[#0B2239]">Remediación de Suelos y Manejo RACDA</h4>
+              <p class="text-xs text-[#4A5B6E] mt-1 leading-relaxed text-left">
+                Atención de derrames de hidrocarburos y recolección certificada bajo normativa MINEC en el Distrito Guárico.
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Recuadro 2: Corredores y Desmalezado -->
+          <figure class="gallery-card tech-card bg-white rounded-xl overflow-hidden border border-[#DCE3EC] text-left" data-category="corredores">
+            <div class="gallery-visual aspect-[16/10] flex flex-col justify-between p-5">
+              <div class="relative z-10 flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded bg-[#FFD100] text-[#0B2239] text-[11px] font-display font-extrabold uppercase tracking-wider">
+                  Corredores y Desmalezado
+                </span>
+                <span class="px-2.5 py-1 rounded bg-white/10 text-slate-200 text-[11px] font-medium">
+                  Valle de la Pascua
+                </span>
+              </div>
+              <div class="relative z-10 text-left">
+                <p class="text-xs font-semibold uppercase tracking-widest text-[#FFD100]/90">Archivo Fotográfico en Campo</p>
+                <p class="text-sm text-slate-200 mt-1">Espacio listo para fotografías de limpieza de derechos de vía, oleoductos y líneas de flujo.</p>
+              </div>
+            </div>
+            <figcaption class="p-5">
+              <h4 class="font-display font-bold text-base text-[#0B2239]">Limpieza de Corredores y Desmalezado Industrial</h4>
+              <p class="text-xs text-[#4A5B6E] mt-1 leading-relaxed text-left">
+                Despeje mecanizado y manual de corredores de oleoductos, líneas de flujo y cercas perimetrales.
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Recuadro 3: Maquinaria y Flota (con fotografía real de SJ PROFIT) -->
+          <figure class="gallery-card tech-card bg-white rounded-xl overflow-hidden border border-[#DCE3EC] text-left" data-category="flota">
+            <div class="gallery-visual aspect-[16/10] relative">
+              <img
+                src="/public/images/galeria-flota-2.jpg"
+                alt="Flota operativa SJ PROFIT: camión volteo Iveco, Chevrolet NKR de cuadrilla, Retroexcavadora John Deere 310G y personal SIAHO"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute top-3 left-3 z-10">
+                <span class="px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[11px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">
+                  Maquinaria y Flota
+                </span>
+              </div>
+            </div>
+            <figcaption class="p-5">
+              <h4 class="font-display font-bold text-base text-[#0B2239]">Flota Propia y Cuadrillas en Operación</h4>
+              <p class="text-xs text-[#4A5B6E] mt-1 leading-relaxed text-left">
+                Camión volteo Iveco, Chevrolet NKR de transporte de cuadrilla, Retroexcavadora John Deere 310G y personal con EPP certificado.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cenefa Corporativa Separadora -->
+    <div class="sj-cenefa-sm" role="presentation" aria-hidden="true"></div>
+
+    <!-- =====================================================================
+         4. TRAYECTORIA COMPROBADA (4 CONTRATOS — SIN PEDIDO SAP)
+         ===================================================================== -->
+    <section id="trayectoria" class="py-20 bg-[#F4F6F9]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12 reveal text-left">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#0B2239] flex items-center gap-2 mb-3">
+            <span class="w-8 h-1 bg-[#FFD100] inline-block"></span>
+            Trayectoria Contractual
+          </p>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#0B2239] tracking-tight mb-3">
+            Experiencia Comprobada en Proyectos Destacados
+          </h2>
+          <p class="text-[#4A5B6E] text-base text-left">
+            Contratos ejecutados y en ejecución con la industria petrolera nacional y el sector privado bajo estricto cumplimiento de plazos y estándares técnicos.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Proyecto 1 (Sin número de Pedido SAP 4600146154 por seguridad de datos) -->
+          <article class="tech-card reveal bg-white rounded-xl p-7 border border-[#DCE3EC] border-l-4 border-l-emerald-600 shadow-sm flex flex-col text-left">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-[#4A5B6E]">Cliente Operador</p>
+                <h3 class="font-display font-bold text-xl text-[#0B2239] mt-0.5">
+                  PDVSA Petróleo, S.A. (División Boyacá FPO / Distrito Guárico)
+                </h3>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-display font-bold text-xs uppercase tracking-wider shrink-0">
+                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                EN EJECUCIÓN
+              </span>
+            </div>
+
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded bg-[#0B2239] text-[#FFD100] text-xs font-mono font-semibold">
+                Contrato SICAC: 1B-186-008-D-26-S-0048
+              </span>
+            </div>
+
+            <p class="text-sm text-[#233447] leading-relaxed text-left flex-1">
+              <strong class="text-[#0B2239]">Objeto:</strong> “Saneamiento ambiental de derrames en suelos y cuerpos de agua adyacentes a las infraestructuras y facilidades de producción de crudo del Distrito Guárico.”
+            </p>
+
+            <div class="mt-5 pt-4 border-t border-[#F4F6F9] flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-[#4A5B6E]">
+              <span class="font-medium text-[#0B2239]">Ubicación y Plazo:</span>
+              <span>Municipio Chaguaramas, Edo. Guárico | <strong>180 días</strong></span>
+            </div>
+          </article>
+
+          <!-- Proyecto 2 -->
+          <article class="tech-card reveal bg-white rounded-xl p-7 border border-[#DCE3EC] border-l-4 border-l-[#0B2239] shadow-sm flex flex-col text-left">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-[#4A5B6E]">Empresa Mixta</p>
+                <h3 class="font-display font-bold text-xl text-[#0B2239] mt-0.5">
+                  Petroguárico, S.A. (EMX PDVSA)
+                </h3>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-blue-900 border border-blue-300 font-display font-bold text-xs uppercase tracking-wider shrink-0">
+                <span class="w-2 h-2 rounded-full bg-blue-700"></span>
+                EJECUTADO AL 100%
+              </span>
+            </div>
+
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded bg-[#0B2239] text-[#FFD100] text-xs font-mono font-semibold">
+                Contrato N°: 3E-061-017-D-26-S-0012
+              </span>
+            </div>
+
+            <p class="text-sm text-[#233447] leading-relaxed text-left flex-1">
+              <strong class="text-[#0B2239]">Objeto:</strong> “Servicio de limpieza de corredores de oleoductos y líneas de flujo de la EMX Petroguárico, S.A.”
+            </p>
+
+            <div class="mt-5 pt-4 border-t border-[#F4F6F9] flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-[#4A5B6E]">
+              <span class="font-medium text-[#0B2239]">Ubicación y Plazo:</span>
+              <span>Valle de la Pascua, Edo. Guárico | <strong>120 días</strong></span>
+            </div>
+          </article>
+
+          <!-- Proyecto 3 -->
+          <article class="tech-card reveal bg-white rounded-xl p-7 border border-[#DCE3EC] border-l-4 border-l-[#0B2239] shadow-sm flex flex-col text-left">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-[#4A5B6E]">Sector Privado / Vialidad</p>
+                <h3 class="font-display font-bold text-xl text-[#0B2239] mt-0.5">
+                  Building Construcciones, C.A.
+                </h3>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-blue-900 border border-blue-300 font-display font-bold text-xs uppercase tracking-wider shrink-0">
+                <span class="w-2 h-2 rounded-full bg-blue-700"></span>
+                EJECUTADO AL 100%
+              </span>
+            </div>
+
+            <p class="text-sm text-[#233447] leading-relaxed text-left flex-1">
+              <strong class="text-[#0B2239]">Objeto:</strong> “Suministro de material granular con extendido y compactación en la construcción de vías agrícolas.”
+            </p>
+
+            <div class="mt-5 pt-4 border-t border-[#F4F6F9] flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-[#4A5B6E]">
+              <span class="font-medium text-[#0B2239]">Plazo de Ejecución:</span>
+              <span><strong>180 días</strong></span>
+            </div>
+          </article>
+
+          <!-- Proyecto 4 -->
+          <article class="tech-card reveal bg-white rounded-xl p-7 border border-[#DCE3EC] border-l-4 border-l-[#0B2239] shadow-sm flex flex-col text-left">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-[#4A5B6E]">Obras Civiles y Drenajes</p>
+                <h3 class="font-display font-bold text-xl text-[#0B2239] mt-0.5">
+                  Inversiones Benebis, C.A.
+                </h3>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-blue-900 border border-blue-300 font-display font-bold text-xs uppercase tracking-wider shrink-0">
+                <span class="w-2 h-2 rounded-full bg-blue-700"></span>
+                EJECUTADO AL 100%
+              </span>
+            </div>
+
+            <p class="text-sm text-[#233447] leading-relaxed text-left flex-1">
+              <strong class="text-[#0B2239]">Objeto:</strong> “Servicio de suministro, transporte, colocación de alcantarillas y construcción de losa de piso de alcantarillas en la vía principal de la población Bella Vista.”
+            </p>
+
+            <div class="mt-5 pt-4 border-t border-[#F4F6F9] flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-[#4A5B6E]">
+              <span class="font-medium text-[#0B2239]">Ubicación y Plazo:</span>
+              <span>Municipio Anaco, Edo. Anzoátegui | <strong>45 días</strong></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. NOSOTROS Y FILOSOFÍA DE GESTIÓN (DISEÑO COMPACTO + 3 MODALES)
+         ===================================================================== -->
+    <section id="nosotros" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12 reveal text-left">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#0B2239] flex items-center gap-2 mb-3">
+            <span class="w-8 h-1 bg-[#FFD100] inline-block"></span>
+            Identidad Oficial
+          </p>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#0B2239] tracking-tight">
+            Nosotros y Filosofía de Gestión
+          </h2>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Reseña Institucional (text-left) -->
+          <div class="lg:col-span-7 reveal bg-[#F4F6F9] rounded-xl p-7 sm:p-9 border border-[#DCE3EC] border-l-4 border-l-[#0B2239] text-left flex flex-col justify-center">
+            <h3 class="font-display font-bold text-2xl text-[#0B2239] mb-4">Reseña Institucional</h3>
+            <p class="text-[#233447] leading-relaxed text-base text-left">
+              SJ PROFIT, C.A. (RIF: J-50720637-8) es una empresa venezolana constituida el 9 de julio de 2025 en Puerto La Cruz, estado Anzoátegui, con base operativa estratégica en Valle de la Pascua, estado Guárico, y respaldada por su expansión estatutaria y operativa en 2026 en la Faja Petrolífera del Orinoco. Nacimos con el propósito de brindar soluciones integrales en ingeniería, saneamiento ambiental, mantenimiento industrial y suministro de maquinaria pesada para el sector petrolero, público y privado. Gracias a nuestra solvencia técnica, flota propia y estricto cumplimiento de las normativas ambientales (MINEC/RACDA) y de seguridad industrial, nos hemos consolidado como un aliado confiable en la ejecución de contratos de alta exigencia en la Faja Petrolífera del Orinoco y la región oriental del país.
+            </p>
+          </div>
+
+          <!-- 3 Botones / Tarjetas Interactivas que abren Modales -->
+          <div class="lg:col-span-5 flex flex-col gap-4 reveal">
+            <!-- Tarjeta Modal 1: Misión y Visión -->
+            <button
+              type="button"
+              data-about-modal="mision-vision"
+              class="tech-card flex-1 bg-[#0B2239] text-white rounded-xl p-6 border border-[#0B2239] border-l-4 border-l-[#FFD100] text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+            >
+              <div class="flex items-start gap-4">
+                <span class="w-11 h-11 rounded-lg bg-[#FFD100] text-[#0B2239] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="font-display font-bold text-xl text-white">Misión y Visión</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 mt-1 text-left">
+                    Propósito institucional y proyección estratégica en la industria energética nacional.
+                  </p>
+                </div>
+              </div>
+              <span class="text-[#FFD100] font-display font-bold text-lg shrink-0" aria-hidden="true">→</span>
+            </button>
+
+            <!-- Tarjeta Modal 2: Valores Centrales -->
+            <button
+              type="button"
+              data-about-modal="valores"
+              class="tech-card flex-1 bg-white text-[#0B2239] rounded-xl p-6 border border-[#DCE3EC] border-l-4 border-l-[#FFD100] text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+            >
+              <div class="flex items-start gap-4">
+                <span class="w-11 h-11 rounded-lg bg-[#0B2239] text-[#FFD100] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="font-display font-bold text-xl text-[#0B2239]">Valores Centrales</h3>
+                  <p class="text-xs sm:text-sm text-[#4A5B6E] mt-1 text-left">
+                    Los 5 pilares éticos, operativos y de seguridad que guían a nuestras cuadrillas.
+                  </p>
+                </div>
+              </div>
+              <span class="text-[#0B2239] font-display font-bold text-lg shrink-0" aria-hidden="true">→</span>
+            </button>
+
+            <!-- Tarjeta Modal 3: Políticas SIAHO y Calidad -->
+            <button
+              type="button"
+              data-about-modal="politicas"
+              class="tech-card flex-1 bg-white text-[#0B2239] rounded-xl p-6 border border-[#DCE3EC] border-l-4 border-l-[#0B2239] text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+            >
+              <div class="flex items-start gap-4">
+                <span class="w-11 h-11 rounded-lg bg-[#0B2239] text-[#FFD100] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="font-display font-bold text-xl text-[#0B2239]">Políticas SIAHO y Calidad</h3>
+                  <p class="text-xs sm:text-sm text-[#4A5B6E] mt-1 text-left">
+                    Sistema Integrado de Gestión, cumplimiento LOPCYMAT, Decreto 2.635, PDVSA y MINEC.
+                  </p>
+                </div>
+              </div>
+              <span class="text-[#0B2239] font-display font-bold text-lg shrink-0" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cenefa Corporativa Separadora -->
+    <div class="sj-cenefa-sm" role="presentation" aria-hidden="true"></div>
+
+    <!-- =====================================================================
+         6. SEDES Y CONTACTO OFICIAL
+         ===================================================================== -->
+    <section id="sedes" class="py-20 bg-[#F4F6F9]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Encabezado Sedes -->
+        <div class="max-w-3xl mb-12 reveal text-left">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#0B2239] flex items-center gap-2 mb-3">
+            <span class="w-8 h-1 bg-[#FFD100] inline-block"></span>
+            Presencia Regional Estratégica
+          </p>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#0B2239] tracking-tight">
+            Sedes y Contacto Oficial
+          </h2>
+        </div>
+
+        <!-- Dos Sedes Estratégicas -->
+        <div class="grid md:grid-cols-2 gap-6 mb-8">
+          <article class="reveal bg-white rounded-xl p-7 border border-[#DCE3EC] border-t-4 border-t-[#0B2239] text-left">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-lg bg-[#0B2239] text-[#FFD100] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                </svg>
+              </span>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-[#4A5B6E]">Estado Anzoátegui</p>
+                <h3 class="font-display font-bold text-xl text-[#0B2239]">Sede Principal (Domicilio Fiscal)</h3>
+              </div>
+            </div>
+            <p class="text-sm sm:text-base text-[#233447] leading-relaxed text-left">
+              Av. Municipal Nro. 153, Edificio Diario El Tiempo, Piso 1, Oficina P1-9, Zona Centro, Puerto La Cruz, Municipio Juan Antonio Sotillo, Estado Anzoátegui, Z.P. 6023.
+            </p>
+          </article>
+
+          <article class="reveal bg-white rounded-xl p-7 border border-[#DCE3EC] border-t-4 border-t-[#FFD100] text-left">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-lg bg-[#0B2239] text-[#FFD100] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
+                </svg>
+              </span>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-[#4A5B6E]">Estado Guárico • FPO</p>
+                <h3 class="font-display font-bold text-xl text-[#0B2239]">Base de Operaciones Valle de la Pascua</h3>
+              </div>
+            </div>
+            <p class="text-sm sm:text-base text-[#233447] leading-relaxed text-left">
+              Salida Chaguaramas, Km 2, Sector La Romana, Local S/N, Valle de la Pascua, Estado Guárico.
+            </p>
+          </article>
+        </div>
+
+        <!-- Mapa Rectangular de Google Maps con ambas sedes marcadas -->
+        <div class="reveal bg-[#0B2239] rounded-2xl overflow-hidden border border-[#DCE3EC] shadow-lg mb-14">
+          <div class="px-5 py-4 bg-[#0B2239] border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+            <div class="text-left">
+              <p class="text-xs font-bold uppercase tracking-widest text-[#FFD100]">Ubicación Geográfica — Google Maps</p>
+              <h3 class="font-display font-bold text-lg text-white">Cobertura Operativa: Sede Principal y Base de Operaciones Valle de la Pascua</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-map-focus="ambas" class="sj-map-btn is-active px-3 py-1.5 rounded-md border border-white/20 text-xs font-bold uppercase tracking-wide text-white">
+                Ver Ambas Sedes
+              </button>
+              <button type="button" data-map-focus="principal" class="sj-map-btn px-3 py-1.5 rounded-md border border-white/20 text-xs font-bold uppercase tracking-wide text-white hover:border-[#FFD100]">
+                Sede Principal
+              </button>
+              <button type="button" data-map-focus="operaciones" class="sj-map-btn px-3 py-1.5 rounded-md border border-white/20 text-xs font-bold uppercase tracking-wide text-white hover:border-[#FFD100]">
+                Base Valle de la Pascua
+              </button>
+              <span class="hidden sm:inline text-white/20 mx-1">|</span>
+              <button type="button" data-map-layer="mapa" class="sj-map-btn is-active px-2.5 py-1.5 rounded-md border border-white/20 text-xs font-semibold text-white">
+                Mapa
+              </button>
+              <button type="button" data-map-layer="satelite" class="sj-map-btn px-2.5 py-1.5 rounded-md border border-white/20 text-xs font-semibold text-white hover:border-[#FFD100]">
+                Satélite
+              </button>
+            </div>
+          </div>
+          <div id="sj-sedes-map" class="w-full h-[380px] sm:h-[440px] bg-[#DCE3EC]" aria-label="Mapa rectangular de Google Maps con la Sede Principal en Puerto La Cruz y la Base de Operaciones en Valle de la Pascua"></div>
+        </div>
+
+        <!-- Atención Comercial y Administrativa + Formulario de Solicitud de Cotización -->
+        <div id="contacto" class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Columna Izquierda: Contacto Oficial -->
+          <div class="lg:col-span-5 space-y-6 reveal">
+            <div class="bg-[#0B2239] text-white rounded-2xl p-7 shadow-lg text-left">
+              <h3 class="font-display font-bold text-2xl text-white mb-2">Atención Comercial y Administrativa</h3>
+              <p class="text-sm text-slate-300 leading-relaxed text-left mb-6">
+                Comunicación directa con nuestra Sede Administrativa para solicitudes de cotización, licitaciones, evaluación de alcances técnicos y coordinación operativa.
+              </p>
+
+              <div class="space-y-4">
+                <div class="bg-white/5 rounded-xl p-5 border border-white/10">
+                  <p class="font-display font-bold text-lg text-white">Sede Administrativa Lechería</p>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-[#FFD100] mb-3">Atención Comercial y Operativa</p>
+                  <a
+                    href="https://wa.me/584223161980"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2.5 text-base text-white hover:text-[#FFD100] font-semibold"
+                  >
+                    <svg class="w-5 h-5 text-[#FFD100] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                    </svg>
+                    <span>Tel./WhatsApp: 0422-3161980</span>
+                  </a>
+                </div>
+
+                <div class="bg-white/5 rounded-xl p-5 border border-white/10">
+                  <p class="text-xs font-semibold uppercase tracking-wider text-[#FFD100] mb-1.5">Correo Corporativo</p>
+                  <a
+                    href="mailto:sjprofit2025@gmail.com"
+                    class="inline-flex items-center gap-2.5 text-base text-white hover:text-[#FFD100] font-semibold break-all"
+                  >
+                    <svg class="w-5 h-5 text-[#FFD100] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                    </svg>
+                    <span>sjprofit2025@gmail.com</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Formulario de Solicitud de Cotización -->
+          <div class="lg:col-span-7 reveal">
+            <div class="bg-white rounded-2xl p-7 sm:p-9 border border-[#DCE3EC] shadow-sm text-left">
+              <h3 class="font-display font-bold text-2xl text-[#0B2239] mb-2">Formulario de Solicitud de Cotización</h3>
+              <p class="text-sm text-[#4A5B6E] text-left mb-6">
+                Envíenos el alcance de su requerimiento técnico o solicitud de licitación y nuestro equipo responderá a la brevedad.
+              </p>
+
+              <form id="quote-form" class="space-y-5" novalidate>
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="nombre" class="block text-xs font-bold uppercase tracking-wider text-[#0B2239] mb-1.5">
+                      Nombre completo *
+                    </label>
+                    <input
+                      id="nombre"
+                      name="nombre"
+                      type="text"
+                      required
+                      placeholder="Ej. Ing. Carlos Méndez"
+                      class="w-full px-4 py-3 rounded-lg bg-[#F4F6F9] border border-[#DCE3EC] text-sm text-[#102030] focus:bg-white focus:outline-none focus:border-[#0B2239] focus:ring-2 focus:ring-[#FFD100]"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="empresa" class="block text-xs font-bold uppercase tracking-wider text-[#0B2239] mb-1.5">
+                      Empresa / Operadora *
+                    </label>
+                    <input
+                      id="empresa"
+                      name="empresa"
+                      type="text"
+                      required
+                      placeholder="Ej. PDVSA / Empresa Mixta / Contratista"
+                      class="w-full px-4 py-3 rounded-lg bg-[#F4F6F9] border border-[#DCE3EC] text-sm text-[#102030] focus:bg-white focus:outline-none focus:border-[#0B2239] focus:ring-2 focus:ring-[#FFD100]"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-3 gap-5">
+                  <div>
+                    <label for="cargo" class="block text-xs font-bold uppercase tracking-wider text-[#0B2239] mb-1.5">
+                      Cargo
+                    </label>
+                    <input
+                      id="cargo"
+                      name="cargo"
+                      type="text"
+                      placeholder="Ej. Gerente de Procura"
+                      class="w-full px-4 py-3 rounded-lg bg-[#F4F6F9] border border-[#DCE3EC] text-sm text-[#102030] focus:bg-white focus:outline-none focus:border-[#0B2239] focus:ring-2 focus:ring-[#FFD100]"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="telefono" class="block text-xs font-bold uppercase tracking-wider text-[#0B2239] mb-1.5">
+                      Teléfono *
+                    </label>
+                    <input
+                      id="telefono"
+                      name="telefono"
+                      type="tel"
+                      required
+                      placeholder="Ej. 0422-0000000"
+                      class="w-full px-4 py-3 rounded-lg bg-[#F4F6F9] border border-[#DCE3EC] text-sm text-[#102030] focus:bg-white focus:outline-none focus:border-[#0B2239] focus:ring-2 focus:ring-[#FFD100]"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="correo" class="block text-xs font-bold uppercase tracking-wider text-[#0B2239] mb-1.5">
+                      Correo electrónico *
+                    </label>
+                    <input
+                      id="correo"
+                      name="correo"
+                      type="email"
+                      required
+                      placeholder="nombre@empresa.com"
+                      class="w-full px-4 py-3 rounded-lg bg-[#F4F6F9] border border-[#DCE3EC] text-sm text-[#102030] focus:bg-white focus:outline-none focus:border-[#0B2239] focus:ring-2 focus:ring-[#FFD100]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="servicio" class="block text-xs font-bold uppercase tracking-wider text-[#0B2239] mb-1.5">
+                    Línea de Servicio *
+                  </label>
+                  <select
+                    id="servicio"
+                    name="servicio"
+                    required
+                    class="w-full px-4 py-3 rounded-lg bg-[#F4F6F9] border border-[#DCE3EC] text-sm text-[#102030] focus:bg-white focus:outline-none focus:border-[#0B2239] focus:ring-2 focus:ring-[#FFD100]"
+                  >
+                    <option value="">Seleccione una línea de servicio...</option>
+                    <option value="Saneamiento Ambiental y Manejo de Desechos Peligrosos">1. Saneamiento Ambiental y Manejo de Desechos Peligrosos</option>
+                    <option value="Mantenimiento de Corredores de Oleoductos y Líneas de Flujo">2. Mantenimiento de Corredores de Oleoductos y Líneas de Flujo</option>
+                    <option value="Obras Civiles, Vialidad y Remodelación">3. Obras Civiles, Vialidad y Remodelación</option>
+                    <option value="Mantenimiento Industrial, Eléctrico y Mecánico">4. Mantenimiento Industrial, Eléctrico y Mecánico</option>
+                    <option value="Alquiler de Maquinaria Pesada, Transporte y Soporte Logístico">5. Alquiler de Maquinaria Pesada, Transporte y Soporte Logístico</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="mensaje" class="block text-xs font-bold uppercase tracking-wider text-[#0B2239] mb-1.5">
+                    Mensaje / Alcance *
+                  </label>
+                  <textarea
+                    id="mensaje"
+                    name="mensaje"
+                    rows="4"
+                    required
+                    placeholder="Describa ubicación (ej. Distrito Guárico, Anzoátegui), plazo estimado, equipos requeridos o alcance del servicio..."
+                    class="w-full px-4 py-3 rounded-lg bg-[#F4F6F9] border border-[#DCE3EC] text-sm text-[#102030] focus:bg-white focus:outline-none focus:border-[#0B2239] focus:ring-2 focus:ring-[#FFD100]"
+                  ></textarea>
+                </div>
+
+                <div id="form-feedback" class="hidden rounded-lg border px-4 py-3 text-sm font-medium text-left" role="status" aria-live="polite"></div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                  <button
+                    type="submit"
+                    class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-[#FFD100] hover:bg-[#E6BC00] text-[#0B2239] font-display font-extrabold text-sm uppercase tracking-wide shadow-sm transition-colors"
+                  >
+                    <span>Enviar Solicitud por WhatsApp</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+                    </svg>
+                  </button>
+
+                  <button
+                    id="send-email-btn"
+                    type="button"
+                    class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-[#0B2239] hover:bg-[#133354] text-white font-display font-bold text-sm uppercase tracking-wide transition-colors"
+                  >
+                    <span>Enviar por Correo</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       FOOTER CORPORATIVO CON CENEFA DIAGONAL OFICIAL (#FFD100 / #FFFFFF)
+       ======================================================================= -->
+  <footer class="bg-[#0B2239] text-white">
+    <div class="sj-cenefa" role="presentation" aria-hidden="true"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-white/10 text-left">
+        <!-- Marca y Resumen -->
+        <div class="lg:col-span-5">
+          <img
+            src="/public/images/logo-sjprofit.png"
+            alt="Logotipo corporativo SJ PROFIT, C.A."
+            class="h-16 w-auto object-contain mb-5"
+          />
+          <p class="text-sm text-slate-300 leading-relaxed text-left max-w-md mb-5">
+            Contratista petrolera, ambiental e industrial especializada en saneamiento ambiental, mantenimiento de corredores de oleoductos, obras civiles, mantenimiento industrial y maquinaria pesada en Venezuela.
+          </p>
+          <div class="flex flex-wrap gap-2 text-xs font-semibold">
+            <span class="px-2.5 py-1 rounded bg-white/10 text-white">RIF: J-50720637-8</span>
+            <span class="px-2.5 py-1 rounded bg-white/10 text-[#FFD100]">RNC Habilitado</span>
+          </div>
+        </div>
+
+        <!-- Enlaces Rápidos (Nuevo Orden) -->
+        <div class="lg:col-span-3">
+          <h3 class="font-display font-bold text-base uppercase tracking-wider text-[#FFD100] mb-4">Navegación</h3>
+          <ul class="space-y-2.5 text-sm text-slate-300">
+            <li><a href="#inicio" class="hover:text-[#FFD100] transition-colors">Inicio</a></li>
+            <li><a href="#servicios" class="hover:text-[#FFD100] transition-colors">Servicios</a></li>
+            <li><a href="#flota" class="hover:text-[#FFD100] transition-colors">Flota y Capacidad</a></li>
+            <li><a href="#trayectoria" class="hover:text-[#FFD100] transition-colors">Trayectoria</a></li>
+            <li><a href="#nosotros" class="hover:text-[#FFD100] transition-colors">Nosotros</a></li>
+            <li><a href="#sedes" class="hover:text-[#FFD100] transition-colors">Sedes</a></li>
+            <li><a href="#contacto" class="hover:text-[#FFD100] transition-colors">Contacto</a></li>
+          </ul>
+        </div>
+
+        <!-- Contacto Oficial en Footer -->
+        <div class="lg:col-span-4">
+          <h3 class="font-display font-bold text-base uppercase tracking-wider text-[#FFD100] mb-4">Contacto Oficial</h3>
+          <ul class="space-y-2.5 text-sm text-slate-300">
+            <li><strong class="text-white">RIF:</strong> J-50720637-8</li>
+            <li><strong class="text-white">Sede Administrativa Lechería:</strong> <a href="https://wa.me/584223161980" target="_blank" rel="noopener noreferrer" class="hover:text-[#FFD100]">0422-3161980</a></li>
+            <li><strong class="text-white">Correo:</strong> <a href="mailto:sjprofit2025@gmail.com" class="hover:text-[#FFD100]">sjprofit2025@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 pb-8 sm:pb-4 sm:pr-36 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>© 2026 SJ PROFIT, C.A. — RIF J-50720637-8. Todos los derechos reservados.</p>
+        <p>Puerto La Cruz (Edo. Anzoátegui) • Valle de la Pascua (Edo. Guárico), Venezuela</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       VENTANA EMERGENTE (MODAL) UNIVERSAL RESPONSIVA
+       ======================================================================= -->
+  <div
+    id="sj-modal"
+    class="sj-modal-backdrop hidden fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sj-modal-title"
+    aria-hidden="true"
+    data-modal-backdrop
+  >
+    <div class="sj-modal-dialog bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-[#DCE3EC] overflow-hidden flex flex-col max-h-[88vh]">
+      <!-- Cabecera del Modal -->
+      <div class="bg-[#0B2239] px-6 py-5 border-b-4 border-b-[#FFD100] flex items-start justify-between gap-4 shrink-0">
+        <div class="text-left">
+          <p id="sj-modal-tag" class="text-xs font-bold uppercase tracking-widest text-[#FFD100]">SJ PROFIT, C.A.</p>
+          <h3 id="sj-modal-title" class="font-display font-extrabold text-xl sm:text-2xl text-white mt-0.5 leading-snug"></h3>
+        </div>
+        <button
+          id="sj-modal-close"
+          type="button"
+          aria-label="Cerrar ventana"
+          class="p-2 rounded-lg text-slate-300 hover:text-[#0B2239] hover:bg-[#FFD100] transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cuerpo desplazable del Modal -->
+      <div id="sj-modal-body" class="p-6 overflow-y-auto text-left"></div>
+
+      <!-- Pie del Modal -->
+      <div id="sj-modal-footer" class="hidden px-6 py-4 bg-[#F4F6F9] border-t border-[#DCE3EC] flex flex-col sm:flex-row items-center justify-end gap-3 shrink-0"></div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       BOTÓN FLOTANTE DIRECTO A WHATSAPP (+58 422-3161980)
+       ======================================================================= -->
+  <a
+    href="https://wa.me/584223161980?text=Hola%20SJ%20PROFIT%2C%20C.A.%2C%20deseo%20solicitar%20una%20cotizaci%C3%B3n%20de%20servicios."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contactar por WhatsApp al +58 422-3161980"
+    class="whatsapp-fab fixed bottom-5 right-5 z-50 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#25D366] text-[#071728] font-display font-bold text-sm"
+  >
+    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12.031 2c-5.516 0-9.999 4.482-9.999 9.998 0 1.763.46 3.485 1.335 5.004L2 22l5.134-1.347a9.95 9.95 0 004.897 1.281h.004c5.515 0 9.998-4.483 9.998-9.998A9.93 9.93 0 0019.104 4.93 9.937 9.937 0 0012.031 2zm5.815 14.129c-.246.693-1.433 1.324-1.979 1.407-.505.076-1.147.108-1.851-.116-.426-.135-.974-.316-1.676-.618-2.948-1.272-4.873-4.244-5.02-4.44-.146-.195-1.198-1.594-1.198-3.041 0-1.448.758-2.159 1.028-2.454.27-.295.588-.368.784-.368.195 0 .392.002.563.01.181.009.423-.069.662.505.246.59.834 2.036.908 2.184.073.147.122.319.024.515-.098.195-.147.318-.294.49-.147.171-.309.383-.441.514-.147.147-.3.306-.129.601.171.294.761 1.257 1.635 2.035 1.123 1.001 2.07 1.312 2.364 1.459.295.147.466.122.638-.074.172-.196.736-.859.932-1.153.196-.295.392-.246.662-.148.27.098 1.717.81 2.011.957.295.147.491.221.564.343.074.123.074.712-.172 1.405z" />
+    </svg>
+    <span class="hidden sm:inline">WhatsApp</span>
+  </a>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# Sitio en revisión privada — bloqueado temporalmente para buscadores
+User-agent: *
+Disallow: /

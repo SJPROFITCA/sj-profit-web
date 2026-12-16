@@ -1,0 +1,26 @@
+# Dependencias y compilaciones locales
+node_modules/
+dist/
+.next/
+out/
+
+# Vercel local
+.vercel
+
+# Carpetas locales de trabajo y capturas de revisión (los activos web van en /public/images)
+imagenes/
+
+# Variables de entorno
+.env
+.env.local
+.env.*.local
+
+# Archivos del sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/*
+!.vscode/extensions.json
+
+.vercel
