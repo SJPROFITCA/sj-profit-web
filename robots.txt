@@ -1,3 +1,4 @@
-# Sitio en revisión privada — bloqueado temporalmente para buscadores
+# Permite lectura directa por enlace (p. ej. revisión con IA) mientras se respeta
+# X-Robots-Tag: noindex, nofollow y meta robots noindex para evitar indexación en Google.
 User-agent: *
-Disallow: /
+Allow: /
