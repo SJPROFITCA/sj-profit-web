@@ -240,7 +240,7 @@
       fotos: [
         { src: '/public/images/campo/bt50-1.jpg', caption: 'Camioneta Mazda BT-50 rotulada SJPROFIT en estación de tanques petroleros' },
         { src: '/public/images/campo/bt50-2.jpg', caption: 'Vista trasera y lateral de Mazda BT-50 con identificación corporativa y cenefa vial' },
-        { src: '/public/images/campo/bt50-3.jpg', caption: 'Camioneta Mazda BT-50 rotulada SJPROFIT en patio operacional petrolero', pos: 'center 72%' },
+        { src: '/public/images/campo/bt50-3.jpg?v=2', caption: 'Camioneta Mazda BT-50 rotulada SJPROFIT en patio operacional petrolero', fit: 'contain', pos: 'center 40%' },
       ],
       servicioRelacionado: 'Alquiler de Maquinaria Pesada, Transporte y Soporte Logístico',
     },
@@ -421,10 +421,14 @@
         )
         .join('');
 
+      const mainImgBaseClass = firstPhoto && firstPhoto.fit === 'contain'
+        ? 'w-full h-72 sm:h-80 object-contain bg-[#071728]'
+        : 'w-full h-56 sm:h-64 object-cover';
+
       const photoBlock = firstPhoto
         ? `<div class="space-y-2.5">
              <div class="rounded-xl overflow-hidden border border-[#DCE3EC] bg-[#0B2239]">
-               <img id="fleet-main-img" src="${firstPhoto.src}" alt="${firstPhoto.caption}" class="w-full h-56 sm:h-64 object-cover" style="object-position: ${firstPhoto.pos || 'center'};" />
+               <img id="fleet-main-img" src="${firstPhoto.src}" alt="${firstPhoto.caption}" class="${mainImgBaseClass}" style="object-position: ${firstPhoto.pos || 'center'};" />
                <p id="fleet-main-caption" class="px-4 py-2.5 text-xs text-slate-200 bg-[#0B2239] text-left">${firstPhoto.caption}</p>
              </div>
              ${fotos.length > 1 ? `<div class="grid grid-cols-3 gap-2">${thumbsHtml}</div>` : ''}
@@ -474,6 +478,9 @@
           if (!ph || !mainImg) return;
           mainImg.src = ph.src;
           mainImg.alt = ph.caption;
+          mainImg.className = ph.fit === 'contain'
+            ? 'w-full h-72 sm:h-80 object-contain bg-[#071728]'
+            : 'w-full h-56 sm:h-64 object-cover';
           mainImg.style.objectPosition = ph.pos || 'center';
           if (mainCap) mainCap.textContent = ph.caption;
           thumbBtns.forEach((b) => {
