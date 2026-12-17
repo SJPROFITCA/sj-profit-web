@@ -254,7 +254,7 @@
         'Supervisión técnica y ambiental permanente para garantizar calidad, puntualidad y cumplimiento normativo.',
       ],
       fotos: [
-        { src: '/public/images/campo/cuadrilla-1.jpg', caption: 'Cuadrilla operativa uniformada con EPP certificado y desmalezadoras listas para jornada' },
+        { src: '/public/images/campo/cuadrilla-epps.jpg', caption: 'Cuadrilla operativa uniformada con EPP certificado y desmalezadoras listas para jornada', pos: 'center 35%' },
         { src: '/public/images/campo/cuadrilla-2.jpg', caption: 'Charla diaria de seguridad SIAHO y Análisis de Riesgos en el Trabajo (ART) en campo' },
         { src: '/public/images/campo/cuadrilla-3.jpg', caption: 'Personal operativo junto a unidad Mazda BT-50 en inspección de área operacional' },
       ],
