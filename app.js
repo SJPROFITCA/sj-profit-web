@@ -190,9 +190,9 @@
         'Carga de material granular y soporte directo en frentes de obra en Guárico y Anzoátegui.',
       ],
       fotos: [
-        { src: '/public/images/campo/cat410d-1.jpg', caption: 'Retroexcavadora Caterpillar 410D propia en base operativa' },
-        { src: '/public/images/campo/cat410d-2.jpg', caption: 'Retroexcavadora Caterpillar 410D junto a unidad de carga pesada' },
-        { src: '/public/images/campo/saneamiento-2.jpg', caption: 'Retroexcavadora cargando material en jornada de saneamiento ambiental' },
+        { src: '/public/images/campo/cat-campo-1.jpg', caption: 'Retroexcavadora Caterpillar operando en movimiento de tierra junto a patio de tanques' },
+        { src: '/public/images/campo/saneamiento-cat.jpg', caption: 'Retroexcavadora Caterpillar cargando Camión Volteo Iveco en campo petrolero' },
+        { src: '/public/images/campo/cat-campo-3.jpg', caption: 'Retroexcavadora Caterpillar rotulada SJPROFIT en convoy junto al Volteo Iveco' },
       ],
       servicioRelacionado: 'Alquiler de Maquinaria Pesada, Transporte y Soporte Logístico',
     },
@@ -207,8 +207,8 @@
       ],
       fotos: [
         { src: '/public/images/campo/volteo-1.jpg', caption: 'Camión Volteo Iveco descargando material granular en frente de obra' },
-        { src: '/public/images/campo/volteo-2.jpg', caption: 'Volteo Iveco en conformación de vialidad y acceso en campo' },
-        { src: '/public/images/campo/saneamiento-5.jpg', caption: 'Volteo Iveco en carga mecanizada durante saneamiento en Distrito Guárico' },
+        { src: '/public/images/campo/volteo-2.jpg', caption: 'Camión Volteo Iveco en descarga supervisada bajo control SIAHO' },
+        { src: '/public/images/campo/volteo-3.jpg', caption: 'Camión Volteo Iveco desplegado junto a maquinaria y personal operativo en campo' },
       ],
       servicioRelacionado: 'Alquiler de Maquinaria Pesada, Transporte y Soporte Logístico',
     },
@@ -240,7 +240,7 @@
       fotos: [
         { src: '/public/images/campo/bt50-1.jpg', caption: 'Camioneta Mazda BT-50 rotulada SJPROFIT en estación de tanques petroleros' },
         { src: '/public/images/campo/bt50-2.jpg', caption: 'Vista trasera y lateral de Mazda BT-50 con identificación corporativa y cenefa vial' },
-        { src: '/public/images/campo/apoyo-cisterna.jpg', caption: 'Unidades operativas y soporte logístico desplegado en campo' },
+        { src: '/public/images/campo/bt50-3.jpg', caption: 'Camioneta Mazda BT-50 rotulada SJPROFIT en patio operacional petrolero', pos: 'center 72%' },
       ],
       servicioRelacionado: 'Alquiler de Maquinaria Pesada, Transporte y Soporte Logístico',
     },
@@ -415,7 +415,7 @@
               class="fleet-thumb ${idx === 0 ? 'is-active' : ''} rounded-lg overflow-hidden border-2 ${idx === 0 ? 'border-[#FFD100]' : 'border-transparent'} bg-[#0B2239] aspect-[16/10] focus:outline-none"
               aria-label="Ver fotografía ${idx + 1} de ${f.titulo}"
             >
-              <img src="${ph.src}" alt="${ph.caption}" class="w-full h-full object-cover" />
+              <img src="${ph.src}" alt="${ph.caption}" class="w-full h-full object-cover" style="object-position: ${ph.pos || 'center'};" />
             </button>
           `
         )
@@ -424,7 +424,7 @@
       const photoBlock = firstPhoto
         ? `<div class="space-y-2.5">
              <div class="rounded-xl overflow-hidden border border-[#DCE3EC] bg-[#0B2239]">
-               <img id="fleet-main-img" src="${firstPhoto.src}" alt="${firstPhoto.caption}" class="w-full h-56 sm:h-64 object-cover" />
+               <img id="fleet-main-img" src="${firstPhoto.src}" alt="${firstPhoto.caption}" class="w-full h-56 sm:h-64 object-cover" style="object-position: ${firstPhoto.pos || 'center'};" />
                <p id="fleet-main-caption" class="px-4 py-2.5 text-xs text-slate-200 bg-[#0B2239] text-left">${firstPhoto.caption}</p>
              </div>
              ${fotos.length > 1 ? `<div class="grid grid-cols-3 gap-2">${thumbsHtml}</div>` : ''}
@@ -474,6 +474,7 @@
           if (!ph || !mainImg) return;
           mainImg.src = ph.src;
           mainImg.alt = ph.caption;
+          mainImg.style.objectPosition = ph.pos || 'center';
           if (mainCap) mainCap.textContent = ph.caption;
           thumbBtns.forEach((b) => {
             const active = b === tb;
