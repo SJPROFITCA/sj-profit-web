@@ -5,16 +5,24 @@
 (function () {
   'use strict';
 
-  /* 1. Header con estado de scroll y Menú Móvil */
+  /* 1. Header con estado de scroll, Barra de Progreso y Menú Móvil */
   const header = document.getElementById('site-header');
+  const progressBar = document.getElementById('scroll-progress-bar');
   const menuBtn = document.getElementById('mobile-menu-btn');
   const mobileMenu = document.getElementById('mobile-menu');
   const iconOpen = document.getElementById('menu-icon-open');
   const iconClose = document.getElementById('menu-icon-close');
 
   function updateHeaderScroll() {
-    if (!header) return;
-    header.classList.toggle('is-scrolled', window.scrollY > 24);
+    if (header) {
+      header.classList.toggle('is-scrolled', window.scrollY > 24);
+    }
+    if (progressBar) {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressBar.style.width = `${pct.toFixed(1)}%`;
+    }
   }
 
   function setMobileMenu(open) {
@@ -152,12 +160,29 @@
         'Cumplimiento Decreto 2.635 y normativa vial / petrolera vigente',
       ],
     },
+    '06': {
+      etiqueta: 'Línea de Negocio 06',
+      titulo: 'Desmalezado y Mantenimiento de Áreas Operacionales',
+      selectValue: 'Desmalezado y Mantenimiento de Áreas Operacionales',
+      descripcion:
+        'Limpieza, desmalezado y poda de vegetación en áreas operacionales y en instalaciones de PDVSA Distrito Guárico, División Boyacá.',
+      alcances: [
+        'Desmalezado mecanizado y manual en estaciones de flujo, macollas, patios de tanques y áreas operacionales.',
+        'Poda técnica y control preventivo de vegetación alrededor de infraestructuras de producción y facilidades petroleras.',
+        'Recolección y disposición ordenada de restos vegetales bajo estrictos permisos de trabajo y supervisión SIAHO en sitio.',
+      ],
+      normativas: [
+        'Normativa SIAHO y permisos de trabajo PDVSA Distrito Guárico',
+        'LOPCYMAT y dotación de EPP certificado para cuadrillas',
+        'Regulaciones ambientales MINEC y control fitosanitario/vegetal',
+      ],
+    },
   };
 
   const FLOTA_DATA = {
     retro: {
       etiqueta: 'Maquinaria Pesada Propia',
-      titulo: 'Retroexcavadora John Deere 310G',
+      titulo: 'Retroexcavadora Caterpillar 410D',
       resumen: 'Equipo propio multipropósito de excavación, carga y movimiento de tierra para operaciones en campo petrolero y obras civiles.',
       aplicaciones: [
         'Excavación y remoción de suelos impactados en jornadas de saneamiento ambiental.',
@@ -165,7 +190,7 @@
         'Carga de material granular y soporte directo en frentes de obra en Guárico y Anzoátegui.',
       ],
       foto: null,
-      fotoEtiqueta: 'Espacio reservado para fotografía real de Retroexcavadora John Deere 310G',
+      fotoEtiqueta: 'Espacio reservado para fotografía real de Retroexcavadora Caterpillar 410D',
       servicioRelacionado: 'Alquiler de Maquinaria Pesada, Transporte y Soporte Logístico',
     },
     volteo: {

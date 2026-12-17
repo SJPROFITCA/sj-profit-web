@@ -115,14 +115,54 @@ body.modal-open {
   border-color: rgba(255, 209, 0, 0.7);
 }
 
-/* Header dinámico al hacer scroll */
+/* Header dinámico ancho completo (Estilo 5 con ancho del Estilo 2) */
 .site-header {
-  transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  background-color: rgba(11, 34, 57, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background-color 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.site-header .header-inner {
+  transition: height 0.28s ease;
+}
+
+.site-header .header-logo {
+  transition: height 0.28s ease;
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(11, 34, 57, 0.98);
-  box-shadow: 0 10px 30px rgba(7, 23, 40, 0.35);
+  background-color: rgba(11, 34, 57, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: rgba(255, 209, 0, 0.35);
+  box-shadow: 0 14px 36px rgba(4, 15, 28, 0.48);
+}
+
+.site-header.is-scrolled .header-inner {
+  height: 64px;
+}
+
+.site-header.is-scrolled .header-logo {
+  height: 42px;
+}
+
+/* Barra fina de progreso de lectura en #FFD100 */
+.scroll-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background-color: var(--sj-yellow);
+  transition: width 0.06s linear;
 }
 
 /* Enlace activo en navegación */
@@ -217,7 +257,7 @@ body.modal-open {
   pointer-events: none;
 }
 
-/* Ventana Emergente (Modal) Corporativa */
+/* Panel Lateral Deslizante (Drawer) Corporativo */
 .sj-modal-backdrop {
   background-color: rgba(7, 23, 40, 0.78);
   backdrop-filter: blur(4px);
@@ -225,7 +265,7 @@ body.modal-open {
 }
 
 .sj-modal-dialog {
-  animation: modalSlideUp 0.22s ease-out;
+  animation: drawerSlideIn 0.26s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes modalFadeIn {
@@ -233,9 +273,9 @@ body.modal-open {
   to { opacity: 1; }
 }
 
-@keyframes modalSlideUp {
-  from { opacity: 0; transform: translateY(14px) scale(0.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+@keyframes drawerSlideIn {
+  from { opacity: 0.75; transform: translateX(100%); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
 /* Animación sutil de entrada */
