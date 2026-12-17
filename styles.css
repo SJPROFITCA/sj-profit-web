@@ -313,13 +313,44 @@ body.modal-open {
 }
 
 .fleet-card {
-  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  position: relative;
+  overflow: hidden;
+  min-height: 256px;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
 }
 
 .fleet-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 18px 36px rgba(7, 23, 40, 0.30);
-  background-color: #112E4D;
+  box-shadow: 0 20px 38px rgba(7, 23, 40, 0.34);
+}
+
+.fleet-card .fleet-bg-photo {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fleet-card:hover .fleet-bg-photo {
+  transform: scale(1.07);
+}
+
+.fleet-photo-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(7, 23, 40, 0.28) 0%,
+    rgba(11, 34, 57, 0.50) 42%,
+    rgba(7, 23, 40, 0.88) 76%,
+    rgba(7, 23, 40, 0.97) 100%
+  );
+  transition: background 0.28s ease;
+}
+
+.fleet-card:hover .fleet-photo-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(7, 23, 40, 0.18) 0%,
+    rgba(11, 34, 57, 0.42) 42%,
+    rgba(7, 23, 40, 0.86) 76%,
+    rgba(7, 23, 40, 0.96) 100%
+  );
 }
 
 /* Resumen ejecutivo de máximo 2 líneas en tarjetas de servicios */
