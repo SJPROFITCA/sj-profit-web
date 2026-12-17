@@ -68,7 +68,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
 
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body class="bg-white text-[#102030] antialiased">
 
@@ -165,55 +165,115 @@
 
   <main>
     <!-- =====================================================================
-         1. INICIO: PORTADA HERO + BANDA DE CONFIANZA + 2 INDICADORES CLAVE
+         1. INICIO: PORTADA INTERACTIVA ZOOM-OUT 3x3 CON 9 FOTOS REALES
          ===================================================================== -->
-    <section id="inicio" class="hero-industrial-bg pt-20 pb-0 text-white overflow-hidden">
-      <div class="hero-photo-layer" aria-hidden="true"></div>
-      <div class="hero-photo-scrim" aria-hidden="true"></div>
-      <div class="hero-grid-overlay absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+    <section id="inicio" class="nabep-hero-track" aria-label="Portada interactiva SJ PROFIT, C.A.">
+      <div class="nabep-hero-sticky">
+        <!-- Mosaico 3x3 de 9 fotografías reales que arranca en scale(3.12) sobre la foto central -->
+        <div class="nabep-grid-stage" aria-hidden="true">
+          <div id="nabep-grid" class="nabep-grid">
+            <!-- 1. Arriba Izquierda: NKR rotulado + Cuadrilla + Balancín -->
+            <div class="nabep-tile">
+              <img src="/public/images/campo/nkr-1.jpg" alt="Unidad Chevrolet NKR rotulada SJPROFIT y cuadrilla en campo petrolero" />
+            </div>
 
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 lg:pt-24 lg:pb-28">
-        <div class="max-w-3xl text-left">
-          <!-- Etiqueta superior -->
-          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#071728]/80 backdrop-blur-sm border border-[#FFD100]/50 mb-6">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#FFD100] shrink-0"></span>
-            <span class="text-xs sm:text-sm font-semibold tracking-wide text-[#FFD100]">
-              Contratista Petrolera, Ambiental e Industrial
-            </span>
-          </div>
+            <!-- 2. Arriba Centro: Corredor de oleoducto desmalezado -->
+            <div class="nabep-tile">
+              <img src="/public/images/campo/corredores-1.jpg" alt="Limpieza de corredor de oleoductos y líneas de flujo" />
+            </div>
 
-          <!-- Título Principal (H1) -->
-          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.4rem] leading-[1.06] tracking-tight text-white mb-6 drop-shadow">
-            Soluciones Integrales en Saneamiento Ambiental, Mantenimiento de Corredores e Infraestructura Petrolera
-          </h1>
+            <!-- 3. Arriba Derecha: Payloader y volteo en saneamiento -->
+            <div class="nabep-tile">
+              <img src="/public/images/campo/saneamiento-3.jpg" alt="Maquinaria pesada en jornada de saneamiento ambiental" />
+            </div>
 
-          <!-- Subtítulo -->
-          <p class="text-base sm:text-lg text-slate-100 leading-relaxed text-left max-w-2xl mb-9 drop-shadow-sm">
-            Respaldamos la continuidad operativa de la industria energética en la Faja Petrolífera del Orinoco (División Boyacá – Distrito Guárico) y Oriente del país bajo estricto cumplimiento normativo MINEC (RACDA), RNC vigente y estándares SIAHO.
-          </p>
+            <!-- 4. Medio Izquierda: Mazda BT-50 rotulada frente a tanques -->
+            <div class="nabep-tile">
+              <img src="/public/images/campo/bt50-1.jpg" alt="Camioneta Mazda BT-50 rotulada SJPROFIT en estación petrolera" />
+            </div>
 
-          <!-- Botones de acción -->
-          <div class="flex flex-col sm:flex-row gap-4">
-            <a
-              href="#contacto"
-              class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-md bg-[#FFD100] hover:bg-[#E6BC00] text-[#0B2239] font-display font-extrabold text-sm sm:text-base uppercase tracking-wide shadow-lg transition-colors"
-            >
-              <span>Solicitar Cotización / Enviar Alcance</span>
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-              </svg>
-            </a>
-            <a
-              href="#trayectoria"
-              class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-md bg-[#071728]/70 hover:bg-[#0B2239] text-white border border-white/35 hover:border-[#FFD100] backdrop-blur-sm font-display font-bold text-sm sm:text-base uppercase tracking-wide transition-colors"
-            >
-              <span>Ver Contratos Ejecutados</span>
-            </a>
+            <!-- 5. CENTRO: Foto Principal del Hero a pantalla completa al inicio -->
+            <div class="nabep-tile">
+              <img src="/public/images/hero-campo-petrolero.jpg?v=2" alt="Cuadrilla SIAHO y unidad rotulada SJPROFIT frente a balancín petrolero" style="object-position: 68% 36%;" />
+            </div>
+
+            <!-- 6. Medio Derecha: Retroexcavadora + Volteo + NKR + Balancín -->
+            <div class="nabep-tile">
+              <img src="/public/images/campo/saneamiento-4.jpg" alt="Flota y retroexcavadora en operación de saneamiento en Distrito Guárico" />
+            </div>
+
+            <!-- 7. Abajo Izquierda: Cuadrilla completa con EPP y desmalezadoras -->
+            <div class="nabep-tile">
+              <img src="/public/images/campo/cuadrilla-1.jpg" alt="Cuadrilla operativa uniformada con EPP certificado y desmalezadoras" />
+            </div>
+
+            <!-- 8. Abajo Centro: Camión Volteo Iveco descargando material -->
+            <div class="nabep-tile">
+              <img src="/public/images/campo/volteo-1.jpg" alt="Camión Volteo Iveco descargando material granular en obra" />
+            </div>
+
+            <!-- 9. Abajo Derecha: Válvulas y área operacional desmalezada -->
+            <div class="nabep-tile">
+              <img src="/public/images/campo/corredores-3.jpg" alt="Mantenimiento y desmalezado de áreas operacionales petroleras" />
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- Sin Trust Bar duplicada arriba -->
+        <!-- Velo oscuro que se aclara progresivamente al bajar -->
+        <div id="nabep-overlay" class="nabep-overlay" aria-hidden="true"></div>
+
+        <!-- Texto y botones principales del Hero -->
+        <div id="nabep-content" class="nabep-content-layer">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="max-w-3xl text-left">
+              <!-- Etiqueta superior -->
+              <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#071728]/80 backdrop-blur-sm border border-[#FFD100]/50 mb-6">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#FFD100] shrink-0"></span>
+                <span class="text-xs sm:text-sm font-semibold tracking-wide text-[#FFD100]">
+                  Contratista Petrolera, Ambiental e Industrial
+                </span>
+              </div>
+
+              <!-- Título Principal (H1) -->
+              <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.4rem] leading-[1.06] tracking-tight text-white mb-6 drop-shadow">
+                Soluciones Integrales en Saneamiento Ambiental, Mantenimiento de Corredores e Infraestructura Petrolera
+              </h1>
+
+              <!-- Subtítulo -->
+              <p class="text-base sm:text-lg text-slate-100 leading-relaxed text-left max-w-2xl mb-9 drop-shadow-sm">
+                Respaldamos la continuidad operativa de la industria energética en la Faja Petrolífera del Orinoco (División Boyacá – Distrito Guárico) y Oriente del país bajo estricto cumplimiento normativo MINEC (RACDA), RNC vigente y estándares SIAHO.
+              </p>
+
+              <!-- Botones de acción -->
+              <div class="flex flex-col sm:flex-row gap-4">
+                <a
+                  href="#contacto"
+                  class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-md bg-[#FFD100] hover:bg-[#E6BC00] text-[#0B2239] font-display font-extrabold text-sm sm:text-base uppercase tracking-wide shadow-lg transition-colors"
+                >
+                  <span>Solicitar Cotización / Enviar Alcance</span>
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                  </svg>
+                </a>
+                <a
+                  href="#trayectoria"
+                  class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-md bg-[#071728]/70 hover:bg-[#0B2239] text-white border border-white/35 hover:border-[#FFD100] backdrop-blur-sm font-display font-bold text-sm sm:text-base uppercase tracking-wide transition-colors"
+                >
+                  <span>Ver Contratos Ejecutados</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Indicador sutil de desplazamiento -->
+        <div id="nabep-scroll-cue" class="nabep-scroll-cue flex flex-col items-center gap-1 text-white/80 pointer-events-none">
+          <span class="text-[11px] font-display font-bold uppercase tracking-[0.2em] text-[#FFD100]">Desliza para explorar</span>
+          <svg class="w-5 h-5 animate-bounce text-[#FFD100]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+          </svg>
+        </div>
+      </div>
     </section>
 
     <!-- Banner Compacto Horizontal (4 Bloques) + Cinta Integrada de Accesos Rápidos a Ancho Completo -->
@@ -563,94 +623,198 @@
           </button>
         </div>
 
-        <!-- Galería Fotográfica de Campo (Filtros + 3 Recuadros Elegantes) -->
+        <!-- Galería Fotográfica de Campo (12 Fotos Reales con Filtros y Visor Ampliado) -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-          <h3 class="font-display font-bold text-2xl text-[#0B2239]">Galería Fotográfica de Campo</h3>
+          <div class="text-left">
+            <h3 class="font-display font-bold text-2xl text-[#0B2239]">Galería Fotográfica de Campo</h3>
+            <p class="text-xs sm:text-sm text-[#4A5B6E] mt-0.5">Haz clic en cualquier fotografía para ampliarla.</p>
+          </div>
           <div class="flex flex-wrap gap-2" role="group" aria-label="Filtros de galería fotográfica">
-            <button type="button" data-filter="todos" aria-pressed="true" class="gallery-filter is-active px-4 py-2 rounded-md border border-[#DCE3EC] text-xs sm:text-sm font-semibold">
-              Todos
+            <button type="button" data-filter="todos" aria-pressed="true" class="gallery-filter is-active px-3.5 py-2 rounded-md border border-[#DCE3EC] text-xs sm:text-sm font-semibold">
+              Todos (12)
             </button>
-            <button type="button" data-filter="saneamiento" aria-pressed="false" class="gallery-filter px-4 py-2 rounded-md border border-[#DCE3EC] bg-white text-[#0B2239] hover:border-[#0B2239] text-xs sm:text-sm font-semibold">
+            <button type="button" data-filter="saneamiento" aria-pressed="false" class="gallery-filter px-3.5 py-2 rounded-md border border-[#DCE3EC] bg-white text-[#0B2239] hover:border-[#0B2239] text-xs sm:text-sm font-semibold">
               Saneamiento Ambiental
             </button>
-            <button type="button" data-filter="corredores" aria-pressed="false" class="gallery-filter px-4 py-2 rounded-md border border-[#DCE3EC] bg-white text-[#0B2239] hover:border-[#0B2239] text-xs sm:text-sm font-semibold">
+            <button type="button" data-filter="corredores" aria-pressed="false" class="gallery-filter px-3.5 py-2 rounded-md border border-[#DCE3EC] bg-white text-[#0B2239] hover:border-[#0B2239] text-xs sm:text-sm font-semibold">
               Corredores y Desmalezado
             </button>
-            <button type="button" data-filter="flota" aria-pressed="false" class="gallery-filter px-4 py-2 rounded-md border border-[#DCE3EC] bg-white text-[#0B2239] hover:border-[#0B2239] text-xs sm:text-sm font-semibold">
+            <button type="button" data-filter="flota" aria-pressed="false" class="gallery-filter px-3.5 py-2 rounded-md border border-[#DCE3EC] bg-white text-[#0B2239] hover:border-[#0B2239] text-xs sm:text-sm font-semibold">
               Maquinaria y Flota
+            </button>
+            <button type="button" data-filter="cuadrilla" aria-pressed="false" class="gallery-filter px-3.5 py-2 rounded-md border border-[#DCE3EC] bg-white text-[#0B2239] hover:border-[#0B2239] text-xs sm:text-sm font-semibold">
+              Cuadrillas SIAHO
             </button>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <!-- Recuadro 1: Saneamiento Ambiental -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- 1. Saneamiento Ambiental -->
           <figure class="gallery-card tech-card bg-white rounded-xl overflow-hidden border border-[#DCE3EC] text-left" data-category="saneamiento">
-            <div class="gallery-visual aspect-[16/10] flex flex-col justify-between p-5">
-              <div class="relative z-10 flex items-center justify-between">
-                <span class="px-2.5 py-1 rounded bg-[#FFD100] text-[#0B2239] text-[11px] font-display font-extrabold uppercase tracking-wider">
-                  Saneamiento Ambiental
-                </span>
-                <span class="px-2.5 py-1 rounded bg-white/10 text-slate-200 text-[11px] font-medium">
-                  Distrito Guárico • FPO
-                </span>
+            <button type="button" class="gallery-photo-btn block w-full text-left focus:outline-none" data-lightbox-src="/public/images/campo/saneamiento-1.jpg" data-lightbox-tag="Saneamiento Ambiental • Distrito Guárico" data-lightbox-title="Saneamiento en Facilidades de Producción" data-lightbox-desc="Limpieza manual y saneamiento ambiental de suelos y tuberías adyacentes a instalaciones de crudo bajo normativa MINEC y control SIAHO.">
+              <div class="gallery-visual aspect-[16/10] relative">
+                <img src="/public/images/campo/saneamiento-1.jpg" loading="lazy" alt="Saneamiento ambiental en tuberías y facilidades de producción" class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Saneamiento Ambiental</span>
               </div>
-              <div class="relative z-10 text-left">
-                <p class="text-xs font-semibold uppercase tracking-widest text-[#FFD100]/90">Archivo Fotográfico en Campo</p>
-                <p class="text-sm text-slate-200 mt-1">Espacio listo para registro fotográfico de jornadas de remediación de suelos y manejo RACDA.</p>
-              </div>
-            </div>
-            <figcaption class="p-5">
-              <h4 class="font-display font-bold text-base text-[#0B2239]">Remediación de Suelos y Manejo RACDA</h4>
-              <p class="text-xs text-[#4A5B6E] mt-1 leading-relaxed text-left">
-                Atención de derrames de hidrocarburos y recolección certificada bajo normativa MINEC en el Distrito Guárico.
-              </p>
-            </figcaption>
+              <figcaption class="p-4">
+                <h4 class="font-display font-bold text-base text-[#0B2239]">Saneamiento en Facilidades de Producción</h4>
+                <p class="text-xs text-[#4A5B6E] mt-1 leading-relaxed text-left">Atención de derrames junto a tanques y tuberías en Distrito Guárico.</p>
+              </figcaption>
+            </button>
           </figure>
 
-          <!-- Recuadro 2: Corredores y Desmalezado -->
+          <!-- 2. Saneamiento Ambiental -->
+          <figure class="gallery-card tech-card bg-white rounded-xl overflow-hidden border border-[#DCE3EC] text-left" data-category="saneamiento">
+            <button type="button" class="gallery-photo-btn block w-full text-left focus:outline-none" data-lightbox-src="/public/images/campo/saneamiento-2.jpg" data-lightbox-tag="Saneamiento Ambiental • FPO" data-lightbox-title="Remoción y Carga de Suelos Impactados" data-lightbox-desc="Excavación y carga mecanizada con maquinaria propia y camión volteo para remediación ambiental en la Faja Petrolífera del Orinoco.">
+              <div class="gallery-visual aspect-[16/10] relative">
+                <img src="/public/images/campo/saneamiento-2.jpg" loading="lazy" alt="Remoción y carga de suelos impactados con retroexcavadora y volteo" class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Saneamiento Ambiental</span>
+              </div>
+              <figcaption class="p-4">
+                <h4 class="font-display font-bold text-base text-[#0B2239]">Remoción y Carga de Suelos Impactados</h4>
+                <p class="text-xs text-[#4A5B6E] mt-1 leading-relaxed text-left">Operación conjunta de retroexcavadora y volteo bajo protocolo RACDA.</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <!-- 3. Saneamiento Ambiental -->
+          <figure class="gallery-card tech-card bg-white rounded-xl overflow-hidden border border-[#DCE3EC] text-left" data-category="saneamiento">
+            <button type="button" class="gallery-photo-btn block w-full text-left focus:outline-none" data-lightbox-src="/public/images/campo/saneamiento-3.jpg" data-lightbox-tag="Saneamiento Ambiental • Movimiento Pesado" data-lightbox-title="Saneamiento de Alto Volumen con Payloader" data-lightbox-desc="Despliegue de maquinaria pesada de carga para saneamiento integral de locaciones petroleras en el estado Guárico.">
+              <div class="gallery-visual aspect-[16/10] relative">
+                <img src="/public/images/campo/saneamiento-3.jpg" loading="lazy" alt="Payloader cargando camión volteo en saneamiento ambiental" class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Saneamiento Ambiental</span>
+              </div>
+              <figcaption class="p-4">
+                <h4 class="font-display font-bold text-base text-[#0B2239]">Saneamiento de Alto Volumen con Payloader</h4>
+                <p class="text-xs text-[#4A5B6E] mt-1 leading-relaxed text-left">Acarreo mecanizado en áreas de producción de crudo, División Boyacá.</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <!-- 4. Corredores y Desmalezado -->
           <figure class="gallery-card tech-card bg-white rounded-xl overflow-hidden border border-[#DCE3EC] text-left" data-category="corredores">
-            <div class="gallery-visual aspect-[16/10] flex flex-col justify-between p-5">
-              <div class="relative z-10 flex items-center justify-between">
-                <span class="px-2.5 py-1 rounded bg-[#FFD100] text-[#0B2239] text-[11px] font-display font-extrabold uppercase tracking-wider">
-                  Corredores y Desmalezado
-                </span>
-                <span class="px-2.5 py-1 rounded bg-white/10 text-slate-200 text-[11px] font-medium">
-                  Valle de la Pascua
-                </span>
+            <button type="button" class="gallery-photo-btn block w-full text-left focus:outline-none" data-lightbox-src="/public/images/campo/corredores-1.jpg" data-lightbox-tag="Corredores y Desmalezado • Valle de la Pascua" data-lightbox-title="Limpieza de Corredores de Oleoductos" data-lightbox-desc="Despeje técnico de derechos de vía y líneas de flujo ejecutado al 100% para EMX Petroguárico, S.A. en Valle de la Pascua, Edo. Guárico.">
+              <div class="gallery-visual aspect-[16/10] relative">
+                <img src="/public/images/campo/corredores-1.jpg" loading="lazy" alt="Corredor de oleoducto y línea de flujo despejado" class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Corredores y Desmalezado</span>
               </div>
-              <div class="relative z-10 text-left">
-                <p class="text-xs font-semibold uppercase tracking-widest text-[#FFD100]/90">Archivo Fotográfico en Campo</p>
-                <p class="text-sm text-slate-200 mt-1">Espacio listo para fotografías de limpieza de derechos de vía, oleoductos y líneas de flujo.</p>
-              </div>
-            </div>
-            <figcaption class="p-5">
-              <h4 class="font-display font-bold text-base text-[#0B2239]">Limpieza de Corredores y Desmalezado Industrial</h4>
-              <p class="text-xs text-[#4A5B6E] mt-1 leading-relaxed text-left">
-                Despeje mecanizado y manual de corredores de oleoductos, líneas de flujo y cercas perimetrales.
-              </p>
-            </figcaption>
+              <figcaption class="p-4">
+                <h4 class="font-display font-bold text-base text-[#0B2239]">Limpieza de Corredores de Oleoductos</h4>
+                <p class="text-xs text-[#4A5B6E] mt-1 leading-relaxed text-left">Despeje lineal de derechos de vía y líneas de flujo en Edo. Guárico.</p>
+              </figcaption>
+            </button>
           </figure>
 
-          <!-- Recuadro 3: Maquinaria y Flota (con fotografía real de SJ PROFIT) -->
-          <figure class="gallery-card tech-card bg-white rounded-xl overflow-hidden border border-[#DCE3EC] text-left" data-category="flota">
-            <div class="gallery-visual aspect-[16/10] relative">
-              <img
-                src="/public/images/galeria-flota-2.jpg"
-                alt="Flota operativa SJ PROFIT: camión volteo Iveco, Chevrolet NKR de cuadrilla, Retroexcavadora Caterpillar 410D y personal SIAHO"
-                class="w-full h-full object-cover"
-              />
-              <div class="absolute top-3 left-3 z-10">
-                <span class="px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[11px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">
-                  Maquinaria y Flota
-                </span>
+          <!-- 5. Corredores y Desmalezado -->
+          <figure class="gallery-card tech-card bg-white rounded-xl overflow-hidden border border-[#DCE3EC] text-left" data-category="corredores">
+            <button type="button" class="gallery-photo-btn block w-full text-left focus:outline-none" data-lightbox-src="/public/images/campo/corredores-2.jpg" data-lightbox-tag="Corredores y Desmalezado • Operación en Campo" data-lightbox-title="Desmalezado Mecanizado y Poda Selectiva" data-lightbox-desc="Personal dotado con EPP completo ejecutando desmalezado mecanizado en corredores y zonas adyacentes a facilidades petroleras.">
+              <div class="gallery-visual aspect-[16/10] relative">
+                <img src="/public/images/campo/corredores-2.jpg" loading="lazy" alt="Operador realizando desmalezado mecanizado con EPP completo" class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Corredores y Desmalezado</span>
               </div>
-            </div>
-            <figcaption class="p-5">
-              <h4 class="font-display font-bold text-base text-[#0B2239]">Flota Propia y Cuadrillas en Operación</h4>
-              <p class="text-xs text-[#4A5B6E] mt-1 leading-relaxed text-left">
-                Camión volteo Iveco, Chevrolet NKR de transporte de cuadrilla, Retroexcavadora Caterpillar 410D y personal con EPP certificado.
-              </p>
-            </figcaption>
+              <figcaption class="p-4">
+                <h4 class="font-display font-bold text-base text-[#0B2239]">Desmalezado Mecanizado y Poda Selectiva</h4>
+                <p class="text-xs text-[#4A5B6E] mt-1 leading-relaxed text-left">Control de vegetación con desmalezadoras y protección SIAHO en sitio.</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <!-- 6. Corredores y Desmalezado -->
+          <figure class="gallery-card tech-card bg-white rounded-xl overflow-hidden border border-[#DCE3EC] text-left" data-category="corredores">
+            <button type="button" class="gallery-photo-btn block w-full text-left focus:outline-none" data-lightbox-src="/public/images/campo/corredores-3.jpg" data-lightbox-tag="Corredores y Desmalezado • Áreas Operacionales" data-lightbox-title="Mantenimiento de Áreas de Válvulas y Facilidades" data-lightbox-desc="Limpieza de precisión alrededor de múltiples de válvulas, cercas y líneas de flujo para garantizar inspección segura y operación continua.">
+              <div class="gallery-visual aspect-[16/10] relative">
+                <img src="/public/images/campo/corredores-3.jpg" loading="lazy" alt="Área operacional y válvulas de tubería petrolera despejadas" class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Corredores y Desmalezado</span>
+              </div>
+              <figcaption class="p-4">
+                <h4 class="font-display font-bold text-base text-[#0B2239]">Mantenimiento de Áreas de Válvulas</h4>
+                <p class="text-xs text-[#4A5B6E] mt-1 leading-relaxed text-left">Desmalezado técnico en instalaciones de PDVSA Distrito Guárico.</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <!-- 7. Maquinaria y Flota -->
+          <figure class="gallery-card tech-card bg-white rounded-xl overflow-hidden border border-[#DCE3EC] text-left" data-category="flota">
+            <button type="button" class="gallery-photo-btn block w-full text-left focus:outline-none" data-lightbox-src="/public/images/campo/cat410d-1.jpg" data-lightbox-tag="Maquinaria y Flota • Equipo Propio" data-lightbox-title="Retroexcavadora Caterpillar 410D" data-lightbox-desc="Retroexcavadora Caterpillar 410D propia con mantenimiento preventivo vigente, lista para excavación, drenajes y saneamiento ambiental.">
+              <div class="gallery-visual aspect-[16/10] relative">
+                <img src="/public/images/campo/cat410d-1.jpg" loading="lazy" alt="Retroexcavadora Caterpillar 410D propia de SJ PROFIT, C.A." class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Maquinaria y Flota</span>
+              </div>
+              <figcaption class="p-4">
+                <h4 class="font-display font-bold text-base text-[#0B2239]">Retroexcavadora Caterpillar 410D</h4>
+                <p class="text-xs text-[#4A5B6E] mt-1 leading-relaxed text-left">Maquinaria pesada propia para saneamiento, zanjeo y obras civiles.</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <!-- 8. Maquinaria y Flota -->
+          <figure class="gallery-card tech-card bg-white rounded-xl overflow-hidden border border-[#DCE3EC] text-left" data-category="flota">
+            <button type="button" class="gallery-photo-btn block w-full text-left focus:outline-none" data-lightbox-src="/public/images/campo/volteo-1.jpg" data-lightbox-tag="Maquinaria y Flota • Carga Pesada" data-lightbox-title="Camión Volteo Iveco en Descarga de Granular" data-lightbox-desc="Camión Volteo Iveco propio operando en suministro y descarga de material granular para vialidad agrícola y accesos petroleros.">
+              <div class="gallery-visual aspect-[16/10] relative">
+                <img src="/public/images/campo/volteo-1.jpg" loading="lazy" alt="Camión Volteo Iveco descargando material granular" class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Maquinaria y Flota</span>
+              </div>
+              <figcaption class="p-4">
+                <h4 class="font-display font-bold text-base text-[#0B2239]">Camión Volteo Iveco en Operación</h4>
+                <p class="text-xs text-[#4A5B6E] mt-1 leading-relaxed text-left">Suministro de material granular y movimiento de tierra en campo.</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <!-- 9. Maquinaria y Flota -->
+          <figure class="gallery-card tech-card bg-white rounded-xl overflow-hidden border border-[#DCE3EC] text-left" data-category="flota">
+            <button type="button" class="gallery-photo-btn block w-full text-left focus:outline-none" data-lightbox-src="/public/images/campo/bt50-1.jpg" data-lightbox-tag="Maquinaria y Flota • Supervisión en Campo" data-lightbox-title="Camioneta Mazda BT-50 Rotulada en Estación" data-lightbox-desc="Unidad Mazda BT-50 con identificación corporativa SJ PROFIT, C.A. desplegada para supervisión técnica y soporte logístico en patio de tanques.">
+              <div class="gallery-visual aspect-[16/10] relative">
+                <img src="/public/images/campo/bt50-1.jpg" loading="lazy" alt="Camioneta Mazda BT-50 rotulada SJPROFIT frente a tanques petroleros" class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Maquinaria y Flota</span>
+              </div>
+              <figcaption class="p-4">
+                <h4 class="font-display font-bold text-base text-[#0B2239]">Unidad Mazda BT-50 en Instalaciones</h4>
+                <p class="text-xs text-[#4A5B6E] mt-1 leading-relaxed text-left">Supervisión técnica y soporte logístico en facilidades petroleras.</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <!-- 10. Cuadrillas SIAHO -->
+          <figure class="gallery-card tech-card bg-white rounded-xl overflow-hidden border border-[#DCE3EC] text-left" data-category="cuadrilla">
+            <button type="button" class="gallery-photo-btn block w-full text-left focus:outline-none" data-lightbox-src="/public/images/campo/cuadrilla-1.jpg" data-lightbox-tag="Cuadrillas SIAHO • Dotación EPP" data-lightbox-title="Cuadrilla Uniformada con Equipos de Desmalezado" data-lightbox-desc="Cuadrilla operativa dotada con EPP certificado e inspección previa de herramientas y desmalezadoras antes de ingresar al frente de trabajo.">
+              <div class="gallery-visual aspect-[16/10] relative">
+                <img src="/public/images/campo/cuadrilla-1.jpg" loading="lazy" alt="Cuadrilla SJ PROFIT con EPP certificado y desmalezadoras" class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Cuadrillas SIAHO</span>
+              </div>
+              <figcaption class="p-4">
+                <h4 class="font-display font-bold text-base text-[#0B2239]">Cuadrilla con EPP y Equipos Listos</h4>
+                <p class="text-xs text-[#4A5B6E] mt-1 leading-relaxed text-left">Dotación completa de seguridad industrial e inspección de equipos.</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <!-- 11. Cuadrillas SIAHO -->
+          <figure class="gallery-card tech-card bg-white rounded-xl overflow-hidden border border-[#DCE3EC] text-left" data-category="cuadrilla">
+            <button type="button" class="gallery-photo-btn block w-full text-left focus:outline-none" data-lightbox-src="/public/images/campo/nkr-1.jpg" data-lightbox-tag="Cuadrillas SIAHO • Transporte de Personal" data-lightbox-title="Unidad Chevrolet NKR y Charla SIAHO en Pozo" data-lightbox-desc="Unidad Chevrolet NKR de transporte de cuadrilla rotulada SJ PROFIT, C.A. junto al personal en charla de seguridad frente a balancín petrolero.">
+              <div class="gallery-visual aspect-[16/10] relative">
+                <img src="/public/images/campo/nkr-1.jpg" loading="lazy" alt="Unidad Chevrolet NKR rotulada SJPROFIT y cuadrilla junto a balancín" class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Cuadrillas SIAHO</span>
+              </div>
+              <figcaption class="p-4">
+                <h4 class="font-display font-bold text-base text-[#0B2239]">Unidad Chevrolet NKR y Cuadrilla en Pozo</h4>
+                <p class="text-xs text-[#4A5B6E] mt-1 leading-relaxed text-left">Movilización segura de personal hacia locaciones del Distrito Guárico.</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <!-- 12. Cuadrillas SIAHO -->
+          <figure class="gallery-card tech-card bg-white rounded-xl overflow-hidden border border-[#DCE3EC] text-left" data-category="cuadrilla">
+            <button type="button" class="gallery-photo-btn block w-full text-left focus:outline-none" data-lightbox-src="/public/images/campo/cuadrilla-2.jpg" data-lightbox-tag="Cuadrillas SIAHO • Cero Accidentes" data-lightbox-title="Charla Diaria de Seguridad SIAHO y ART" data-lightbox-desc="Evaluación diaria de riesgos en el trabajo (ART) y verificación de procedimientos seguros con todo el personal antes de cada jornada en campo.">
+              <div class="gallery-visual aspect-[16/10] relative">
+                <img src="/public/images/campo/cuadrilla-2.jpg" loading="lazy" alt="Charla de seguridad SIAHO y análisis de riesgos en campo" class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Cuadrillas SIAHO</span>
+              </div>
+              <figcaption class="p-4">
+                <h4 class="font-display font-bold text-base text-[#0B2239]">Charla Diaria de Seguridad SIAHO y ART</h4>
+                <p class="text-xs text-[#4A5B6E] mt-1 leading-relaxed text-left">Supervisión permanente y cultura preventiva de cero accidentes.</p>
+              </figcaption>
+            </button>
           </figure>
         </div>
       </div>
@@ -1342,6 +1506,6 @@
     <span class="hidden sm:inline">WhatsApp</span>
   </a>
 
-  <script src="app.js?v=3" defer></script>
+  <script src="app.js?v=4" defer></script>
 </body>
 </html>

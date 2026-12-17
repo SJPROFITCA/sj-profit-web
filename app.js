@@ -189,8 +189,11 @@
         'Apertura de zanjas, colocación de alcantarillas, drenajes y conformación de vías de acceso.',
         'Carga de material granular y soporte directo en frentes de obra en Guárico y Anzoátegui.',
       ],
-      foto: null,
-      fotoEtiqueta: 'Espacio reservado para fotografía real de Retroexcavadora Caterpillar 410D',
+      fotos: [
+        { src: '/public/images/campo/cat410d-1.jpg', caption: 'Retroexcavadora Caterpillar 410D propia en base operativa' },
+        { src: '/public/images/campo/cat410d-2.jpg', caption: 'Retroexcavadora Caterpillar 410D junto a unidad de carga pesada' },
+        { src: '/public/images/campo/saneamiento-2.jpg', caption: 'Retroexcavadora cargando material en jornada de saneamiento ambiental' },
+      ],
       servicioRelacionado: 'Alquiler de Maquinaria Pesada, Transporte y Soporte Logístico',
     },
     volteo: {
@@ -202,8 +205,11 @@
         'Acarreo de materiales de obra civil, escombros y soporte logístico a frentes de trabajo.',
         'Operación bajo inspecciones preoperacionales y protocolos SIAHO vigentes.',
       ],
-      foto: '/public/images/galeria-flota-2.jpg',
-      fotoEtiqueta: 'Camión Volteo Iveco y flota operativa en campo',
+      fotos: [
+        { src: '/public/images/campo/volteo-1.jpg', caption: 'Camión Volteo Iveco descargando material granular en frente de obra' },
+        { src: '/public/images/campo/volteo-2.jpg', caption: 'Volteo Iveco en conformación de vialidad y acceso en campo' },
+        { src: '/public/images/campo/saneamiento-5.jpg', caption: 'Volteo Iveco en carga mecanizada durante saneamiento en Distrito Guárico' },
+      ],
       servicioRelacionado: 'Alquiler de Maquinaria Pesada, Transporte y Soporte Logístico',
     },
     nkr: {
@@ -215,8 +221,11 @@
         'Transporte organizado de herramientas, señalización de seguridad y equipos de contención.',
         'Identificación corporativa SJ PROFIT, C.A. y cumplimiento de normativa de transporte en áreas petroleras.',
       ],
-      foto: '/public/images/galeria-flota-2.jpg',
-      fotoEtiqueta: 'Unidad Chevrolet NKR rotulada junto a la cuadrilla en campo',
+      fotos: [
+        { src: '/public/images/campo/nkr-1.jpg', caption: 'Unidad Chevrolet NKR rotulada SJPROFIT junto a la cuadrilla y balancín petrolero' },
+        { src: '/public/images/campo/cuadrilla-nkr.jpg', caption: 'Cuadrilla operativa reunida junto a la unidad NKR antes del inicio de faena' },
+        { src: '/public/images/campo/nkr-2.jpg', caption: 'Unidad Chevrolet NKR de transporte de personal rotulada con identidad oficial' },
+      ],
       servicioRelacionado: 'Alquiler de Maquinaria Pesada, Transporte y Soporte Logístico',
     },
     bt50: {
@@ -228,8 +237,11 @@
         'Traslado seguro de personal operativo entre la Base de Operaciones en Valle de la Pascua y locaciones de campo.',
         'Soporte ágil de suministros y respuesta inmediata ante requerimientos contractuales.',
       ],
-      foto: '/public/images/hero-campo-petrolero.jpg?v=2',
-      fotoEtiqueta: 'Camioneta operativa rotulada SJ PROFIT en campo petrolero',
+      fotos: [
+        { src: '/public/images/campo/bt50-1.jpg', caption: 'Camioneta Mazda BT-50 rotulada SJPROFIT en estación de tanques petroleros' },
+        { src: '/public/images/campo/bt50-2.jpg', caption: 'Vista trasera y lateral de Mazda BT-50 con identificación corporativa y cenefa vial' },
+        { src: '/public/images/campo/apoyo-cisterna.jpg', caption: 'Unidades operativas y soporte logístico desplegado en campo' },
+      ],
       servicioRelacionado: 'Alquiler de Maquinaria Pesada, Transporte y Soporte Logístico',
     },
     cuadrillas: {
@@ -241,8 +253,11 @@
         'Charlas diarias de seguridad SIAHO, análisis de riesgos en el trabajo (ART) y permisos de trabajo en sitio.',
         'Supervisión técnica y ambiental permanente para garantizar calidad, puntualidad y cumplimiento normativo.',
       ],
-      foto: '/public/images/hero-campo-petrolero.jpg?v=2',
-      fotoEtiqueta: 'Cuadrilla operativa SJ PROFIT en charla SIAHO en campo',
+      fotos: [
+        { src: '/public/images/campo/cuadrilla-1.jpg', caption: 'Cuadrilla operativa uniformada con EPP certificado y desmalezadoras listas para jornada' },
+        { src: '/public/images/campo/cuadrilla-2.jpg', caption: 'Charla diaria de seguridad SIAHO y Análisis de Riesgos en el Trabajo (ART) en campo' },
+        { src: '/public/images/campo/cuadrilla-3.jpg', caption: 'Personal operativo junto a unidad Mazda BT-50 en inspección de área operacional' },
+      ],
       servicioRelacionado: 'Saneamiento Ambiental y Manejo de Desechos Peligrosos',
     },
   };
@@ -382,29 +397,39 @@
     });
   });
 
-  // Tarjetas de Flota → Modal Ficha Técnica
+  // Tarjetas de Flota → Drawer Ficha Técnica con Galería Interactiva de Fotos Reales
   document.querySelectorAll('[data-fleet-modal]').forEach((card) => {
     card.addEventListener('click', () => {
       const key = card.dataset.fleetModal;
       const f = FLOTA_DATA[key];
       if (!f) return;
 
-      const photoBlock = f.foto
-        ? `<div class="rounded-xl overflow-hidden border border-[#DCE3EC] bg-[#0B2239]">
-             <img src="${f.foto}" alt="${f.titulo}" class="w-full h-56 sm:h-64 object-cover" />
-             <p class="px-4 py-2 text-xs text-slate-300 bg-[#0B2239] text-left">${f.fotoEtiqueta}</p>
-           </div>`
-        : `<div class="gallery-visual rounded-xl border border-[#DCE3EC] h-48 sm:h-56 flex flex-col items-center justify-center p-6 text-center">
-             <div class="relative z-10 flex flex-col items-center">
-               <div class="w-12 h-12 rounded-full bg-[#FFD100]/15 border border-[#FFD100]/45 text-[#FFD100] flex items-center justify-center mb-3">
-                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                   <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z" />
-                 </svg>
-               </div>
-               <span class="text-xs font-bold uppercase tracking-widest text-[#FFD100]">Fotografía de Ficha Técnica</span>
-               <span class="text-xs text-slate-300 mt-1 max-w-sm">${f.fotoEtiqueta}</span>
+      const fotos = f.fotos || [];
+      const firstPhoto = fotos[0];
+      const thumbsHtml = fotos
+        .map(
+          (ph, idx) => `
+            <button
+              type="button"
+              data-fleet-thumb="${idx}"
+              class="fleet-thumb ${idx === 0 ? 'is-active' : ''} rounded-lg overflow-hidden border-2 ${idx === 0 ? 'border-[#FFD100]' : 'border-transparent'} bg-[#0B2239] aspect-[16/10] focus:outline-none"
+              aria-label="Ver fotografía ${idx + 1} de ${f.titulo}"
+            >
+              <img src="${ph.src}" alt="${ph.caption}" class="w-full h-full object-cover" />
+            </button>
+          `
+        )
+        .join('');
+
+      const photoBlock = firstPhoto
+        ? `<div class="space-y-2.5">
+             <div class="rounded-xl overflow-hidden border border-[#DCE3EC] bg-[#0B2239]">
+               <img id="fleet-main-img" src="${firstPhoto.src}" alt="${firstPhoto.caption}" class="w-full h-56 sm:h-64 object-cover" />
+               <p id="fleet-main-caption" class="px-4 py-2.5 text-xs text-slate-200 bg-[#0B2239] text-left">${firstPhoto.caption}</p>
              </div>
-           </div>`;
+             ${fotos.length > 1 ? `<div class="grid grid-cols-3 gap-2">${thumbsHtml}</div>` : ''}
+           </div>`
+        : '';
 
       const appsHtml = f.aplicaciones
         .map(
@@ -437,6 +462,26 @@
             Cerrar
           </button>
         `,
+      });
+
+      const mainImg = document.getElementById('fleet-main-img');
+      const mainCap = document.getElementById('fleet-main-caption');
+      const thumbBtns = Array.from(document.querySelectorAll('[data-fleet-thumb]'));
+      thumbBtns.forEach((tb) => {
+        tb.addEventListener('click', () => {
+          const idx = Number(tb.dataset.fleetThumb);
+          const ph = fotos[idx];
+          if (!ph || !mainImg) return;
+          mainImg.src = ph.src;
+          mainImg.alt = ph.caption;
+          if (mainCap) mainCap.textContent = ph.caption;
+          thumbBtns.forEach((b) => {
+            const active = b === tb;
+            b.classList.toggle('is-active', active);
+            b.classList.toggle('border-[#FFD100]', active);
+            b.classList.toggle('border-transparent', !active);
+          });
+        });
       });
 
       const fleetCta = document.getElementById('modal-fleet-quote');
@@ -579,7 +624,7 @@
     });
   });
 
-  /* 5. Filtros de Galería de Campo */
+  /* 5. Filtros de Galería de Campo + Visor Ampliado (Lightbox en Drawer) */
   const filterBtns = Array.from(document.querySelectorAll('.gallery-filter'));
   const galleryCards = Array.from(document.querySelectorAll('.gallery-card'));
 
@@ -598,6 +643,87 @@
       });
     });
   });
+
+  document.querySelectorAll('[data-lightbox-src]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const src = btn.dataset.lightboxSrc;
+      const tag = btn.dataset.lightboxTag || 'Galería de Campo';
+      const title = btn.dataset.lightboxTitle || 'SJ PROFIT, C.A.';
+      const desc = btn.dataset.lightboxDesc || '';
+      openModal({
+        tag,
+        title,
+        bodyHtml: `
+          <div class="space-y-4 text-left">
+            <div class="rounded-xl overflow-hidden border border-[#DCE3EC] bg-[#0B2239]">
+              <img src="${src}" alt="${title}" class="w-full max-h-[60vh] object-contain bg-[#071728]" />
+            </div>
+            <p class="text-sm sm:text-base text-[#233447] leading-relaxed text-left">${desc}</p>
+          </div>
+        `,
+        footerHtml: `
+          <button type="button" id="modal-secondary-close" class="w-full sm:w-auto px-6 py-2.5 rounded-md bg-[#0B2239] hover:bg-[#133354] text-white font-display font-bold text-sm uppercase tracking-wide transition-colors">
+            Cerrar
+          </button>
+        `,
+      });
+      const secClose = document.getElementById('modal-secondary-close');
+      if (secClose) secClose.addEventListener('click', closeModal);
+    });
+  });
+
+  /* 5B. Animación Zoom-Out 3x3 de Portada al hacer Scroll (Estilo NABEP) */
+  const heroTrack = document.getElementById('inicio');
+  const heroGrid = document.getElementById('nabep-grid');
+  const heroOverlay = document.getElementById('nabep-overlay');
+  const heroContent = document.getElementById('nabep-content');
+  const heroCue = document.getElementById('nabep-scroll-cue');
+
+  if (heroTrack && heroGrid && heroOverlay && heroContent) {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced) {
+      let heroTicking = false;
+      const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+      const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+      function updateHeroEffect() {
+        heroTicking = false;
+        const rect = heroTrack.getBoundingClientRect();
+        const scrollable = Math.max(1, heroTrack.offsetHeight - window.innerHeight);
+        const p = clamp(-rect.top / scrollable, 0, 1);
+
+        const isMobile = window.innerWidth < 768;
+        const startScale = isMobile ? 2.35 : 3.12;
+        const scaleProgress = easeOutCubic(clamp(p / 0.92, 0, 1));
+        const currentScale = startScale + (1.0 - startScale) * scaleProgress;
+        heroGrid.style.transform = `scale3d(${currentScale.toFixed(4)}, ${currentScale.toFixed(4)}, 1)`;
+
+        const textAlpha = 1 - clamp(p / 0.36, 0, 1);
+        const textShift = clamp(p / 0.36, 0, 1) * -32;
+        heroContent.style.opacity = textAlpha.toFixed(3);
+        heroContent.style.transform = `translate3d(0, ${textShift.toFixed(1)}px, 0)`;
+        heroContent.style.pointerEvents = textAlpha < 0.08 ? 'none' : 'auto';
+
+        const overlayAlpha = 1 - clamp(p / 0.72, 0, 1);
+        heroOverlay.style.opacity = overlayAlpha.toFixed(3);
+
+        if (heroCue) {
+          heroCue.style.opacity = (1 - clamp(p / 0.14, 0, 1)).toFixed(3);
+        }
+      }
+
+      function onHeroScroll() {
+        if (!heroTicking) {
+          heroTicking = true;
+          window.requestAnimationFrame(updateHeroEffect);
+        }
+      }
+
+      window.addEventListener('scroll', onHeroScroll, { passive: true });
+      window.addEventListener('resize', updateHeroEffect, { passive: true });
+      updateHeroEffect();
+    }
+  }
 
   /* 6. Animación de aparición suave al hacer scroll */
   const revealEls = Array.from(document.querySelectorAll('.reveal'));

@@ -59,37 +59,138 @@ body.modal-open {
   background-size: 112px 24px;
 }
 
-/* Fondo técnico del Hero con fotografía real de SJ PROFIT, C.A. fundida sobre #0B2239 */
-.hero-industrial-bg {
-  background-color: var(--sj-navy);
+/* ==========================================================================
+   Portada Interactiva Zoom-Out 3x3 (Estilo NABEP adaptado a SJ PROFIT, C.A.)
+   ========================================================================== */
+.nabep-hero-track {
   position: relative;
+  height: 255vh;
+  background-color: #FFFFFF;
 }
 
-.hero-photo-layer {
+.nabep-hero-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background-color: #FFFFFF;
+}
+
+.nabep-grid-stage {
   position: absolute;
   inset: 0;
-  background-image: url('/public/images/hero-campo-petrolero.jpg?v=2');
-  background-size: cover;
-  background-position: 74% 38%;
-  background-repeat: no-repeat;
-  opacity: 0.92;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   pointer-events: none;
 }
 
-.hero-photo-scrim {
+.nabep-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 34vw);
+  grid-template-rows: repeat(3, 33.4vh);
+  gap: 16px;
+  transform-origin: center center;
+  transform: scale3d(3.12, 3.12, 1);
+  will-change: transform;
+}
+
+.nabep-tile {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: var(--sj-navy);
+  box-shadow: 0 8px 24px rgba(11, 34, 57, 0.16);
+}
+
+.nabep-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nabep-overlay {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(11, 34, 57, 0.98) 0%, rgba(11, 34, 57, 0.92) 38%, rgba(11, 34, 57, 0.56) 66%, rgba(11, 34, 57, 0.24) 100%),
-    linear-gradient(180deg, rgba(7, 23, 40, 0.58) 0%, rgba(11, 34, 57, 0.16) 45%, rgba(7, 23, 40, 0.86) 100%);
+    linear-gradient(90deg, rgba(11, 34, 57, 0.94) 0%, rgba(11, 34, 57, 0.84) 42%, rgba(11, 34, 57, 0.46) 75%, rgba(11, 34, 57, 0.28) 100%),
+    linear-gradient(180deg, rgba(7, 23, 40, 0.50) 0%, rgba(11, 34, 57, 0.16) 50%, rgba(7, 23, 40, 0.72) 100%);
+  opacity: 1;
+  will-change: opacity;
   pointer-events: none;
+  z-index: 2;
 }
 
-.hero-grid-overlay {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 48px 48px;
+.nabep-content-layer {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding-top: 72px;
+  will-change: opacity, transform;
+}
+
+.nabep-scroll-cue {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  will-change: opacity;
+}
+
+@media (max-width: 767px) {
+  .nabep-hero-track {
+    height: 215vh;
+  }
+  .nabep-grid {
+    grid-template-columns: repeat(3, 46vw);
+    grid-template-rows: repeat(3, 32vh);
+    gap: 10px;
+    transform: scale3d(2.35, 2.35, 1);
+  }
+  .nabep-tile {
+    border-radius: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nabep-hero-track {
+    height: auto;
+  }
+  .nabep-hero-sticky {
+    position: relative;
+    height: auto;
+    min-height: 85vh;
+  }
+  .nabep-grid {
+    transform: scale3d(3.12, 3.12, 1) !important;
+  }
+}
+
+/* Miniaturas interactivas en fichas de flota */
+.fleet-thumb {
+  transition: transform 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+  opacity: 0.72;
+}
+
+.fleet-thumb:hover,
+.fleet-thumb.is-active {
+  opacity: 1;
+  border-color: var(--sj-yellow);
+  transform: translateY(-1px);
+}
+
+/* Galería clicable con zoom sutil */
+.gallery-photo-btn img {
+  transition: transform 0.35s ease;
+}
+
+.gallery-photo-btn:hover img {
+  transform: scale(1.05);
 }
 
 /* Tarjetas KPI con barra corta de acento superior derecha */
