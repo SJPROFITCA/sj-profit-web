@@ -37,6 +37,15 @@ body.modal-open {
   font-family: 'Barlow', 'Inter', sans-serif;
 }
 
+/* Justificado editorial limpio para párrafos largos en español sin ríos de espacio */
+.sj-justify {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
+}
+
 /* Cenefa Corporativa Oficial SJ PROFIT, C.A.
    Doble fila de franjas diagonales paralelas alternadas en #FFD100 y #FFFFFF sobre #0B2239 */
 .sj-cenefa {

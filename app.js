@@ -366,7 +366,7 @@
         title: s.titulo,
         bodyHtml: `
           <div class="space-y-5 text-left">
-            <p class="text-sm sm:text-base text-[#233447] leading-relaxed text-left">${s.descripcion}</p>
+            <p class="text-sm sm:text-base text-[#233447] leading-relaxed sj-justify">${s.descripcion}</p>
             <div class="bg-[#F4F6F9] rounded-xl p-5 border border-[#DCE3EC]">
               <h4 class="font-display font-bold text-base text-[#0B2239] mb-3 uppercase tracking-wide">Alcance Técnico en Campo</h4>
               <ul class="space-y-2.5">${alcancesList}</ul>
@@ -447,7 +447,7 @@
         bodyHtml: `
           <div class="space-y-5 text-left">
             ${photoBlock}
-            <p class="text-sm sm:text-base text-[#233447] leading-relaxed text-left">${f.resumen}</p>
+            <p class="text-sm sm:text-base text-[#233447] leading-relaxed sj-justify">${f.resumen}</p>
             <div class="bg-[#F4F6F9] rounded-xl p-5 border border-[#DCE3EC]">
               <h4 class="font-display font-bold text-base text-[#0B2239] mb-3 uppercase tracking-wide">Aplicación en Campo</h4>
               <ul class="space-y-2.5">${appsHtml}</ul>
@@ -504,13 +504,13 @@
             <div class="space-y-5 text-left">
               <div class="bg-[#0B2239] text-white rounded-xl p-6 border-t-4 border-t-[#FFD100]">
                 <h4 class="font-display font-bold text-xl text-[#FFD100] mb-2.5">Misión</h4>
-                <p class="text-sm sm:text-base text-slate-200 leading-relaxed text-left">
+                <p class="text-sm sm:text-base text-slate-200 leading-relaxed sj-justify">
                   Ejecutar proyectos y servicios especializados en saneamiento ambiental, mantenimiento de corredores petroleros, obras civiles e ingeniería industrial, garantizando la máxima eficiencia operativa, seguridad laboral y preservación del entorno, mediante talento humano altamente calificado, flota propia y estricto apego a las normativas nacionales vigentes para superar las expectativas de nuestros clientes.
                 </p>
               </div>
               <div class="bg-[#F4F6F9] rounded-xl p-6 border border-[#DCE3EC] border-t-4 border-t-[#0B2239]">
                 <h4 class="font-display font-bold text-xl text-[#0B2239] mb-2.5">Visión</h4>
-                <p class="text-sm sm:text-base text-[#233447] leading-relaxed text-left">
+                <p class="text-sm sm:text-base text-[#233447] leading-relaxed sj-justify">
                   Consolidarnos como una empresa líder y referente a nivel nacional en soluciones ambientales, infraestructura y servicios petroleros, siendo reconocidos por nuestra capacidad de respuesta inmediata, solidez técnica, innovación operativa y compromiso inquebrantable con el desarrollo sostenible de las comunidades y la industria venezolana.
                 </p>
               </div>
@@ -553,7 +553,7 @@
                   <span class="w-6 h-6 rounded bg-[#0B2239] text-[#FFD100] font-display font-bold text-xs flex items-center justify-center shrink-0">0${idx + 1}</span>
                   <h4 class="font-display font-bold text-base text-[#0B2239]">${v.t}</h4>
                 </div>
-                <p class="text-sm text-[#35485C] leading-relaxed text-left">${v.d}</p>
+                <p class="text-sm text-[#35485C] leading-relaxed sj-justify">${v.d}</p>
               </div>
             `
           )
@@ -577,32 +577,32 @@
             <div class="space-y-5 text-left">
               <div class="bg-[#F4F6F9] rounded-xl p-5 border border-[#DCE3EC] border-l-4 border-l-[#FFD100]">
                 <h4 class="font-display font-bold text-lg text-[#0B2239] mb-2">Política SIAHO</h4>
-                <p class="text-sm text-[#233447] leading-relaxed text-left">
+                <p class="text-sm text-[#233447] leading-relaxed sj-justify">
                   En SJ PROFIT, C.A. consideramos la seguridad industrial, la higiene ocupacional y la protección ambiental como pilares fundamentales de todas nuestras operaciones. Nos comprometemos a identificar, evaluar y controlar los riesgos asociados a cada actividad en campo, dotando a nuestro personal de equipos de protección adecuados, promoviendo la capacitación continua y garantizando el cumplimiento estricto de la legislación venezolana vigente (LOPCYMAT, Decreto 2.635, normas PDVSA y regulaciones ambientales MINEC) para lograr cero accidentes y operaciones ambientalmente responsables.
                 </p>
               </div>
 
               <div class="bg-[#F4F6F9] rounded-xl p-5 border border-[#DCE3EC] border-l-4 border-l-[#0B2239]">
                 <h4 class="font-display font-bold text-lg text-[#0B2239] mb-2">Política y Objetivos de Calidad</h4>
-                <p class="text-sm text-[#233447] leading-relaxed text-left mb-4">
+                <p class="text-sm text-[#233447] leading-relaxed sj-justify mb-4">
                   Nos comprometemos a prestar servicios de saneamiento, construcción, mantenimiento y alquiler de maquinaria que cumplan con las especificaciones técnicas contractuales, optimizando nuestros procesos mediante la mejora continua, el mantenimiento preventivo de nuestra flota y la atención personalizada al cliente.
                 </p>
-                <div class="grid sm:grid-cols-2 gap-3">
+                <div class="space-y-2.5">
                   <div class="bg-white rounded-lg p-3.5 border border-[#DCE3EC] flex items-start gap-2.5">
                     <span class="w-6 h-6 rounded bg-[#0B2239] text-[#FFD100] font-display font-bold text-xs flex items-center justify-center shrink-0">1</span>
-                    <p class="text-xs sm:text-sm text-[#233447] text-left">Garantizar la ejecución segura y puntual de cada contrato y valuación;</p>
+                    <p class="text-xs sm:text-sm text-[#233447] leading-relaxed sj-justify">Garantizar la ejecución segura y puntual de cada contrato y valuación;</p>
                   </div>
                   <div class="bg-white rounded-lg p-3.5 border border-[#DCE3EC] flex items-start gap-2.5">
                     <span class="w-6 h-6 rounded bg-[#0B2239] text-[#FFD100] font-display font-bold text-xs flex items-center justify-center shrink-0">2</span>
-                    <p class="text-xs sm:text-sm text-[#233447] text-left">Mantener nuestra flota de maquinaria pesada y transporte en óptimas condiciones operativas;</p>
+                    <p class="text-xs sm:text-sm text-[#233447] leading-relaxed sj-justify">Mantener nuestra flota de maquinaria pesada y transporte en óptimas condiciones operativas;</p>
                   </div>
                   <div class="bg-white rounded-lg p-3.5 border border-[#DCE3EC] flex items-start gap-2.5">
                     <span class="w-6 h-6 rounded bg-[#0B2239] text-[#FFD100] font-display font-bold text-xs flex items-center justify-center shrink-0">3</span>
-                    <p class="text-xs sm:text-sm text-[#233447] text-left">Fomentar la formación y certificación técnica continua de nuestras cuadrillas y supervisores;</p>
+                    <p class="text-xs sm:text-sm text-[#233447] leading-relaxed sj-justify">Fomentar la formación y certificación técnica continua de nuestras cuadrillas y supervisores;</p>
                   </div>
                   <div class="bg-white rounded-lg p-3.5 border border-[#DCE3EC] flex items-start gap-2.5">
                     <span class="w-6 h-6 rounded bg-[#0B2239] text-[#FFD100] font-display font-bold text-xs flex items-center justify-center shrink-0">4</span>
-                    <p class="text-xs sm:text-sm text-[#233447] text-left">Asegurar la plena satisfacción del cliente mediante el cumplimiento normativo y técnico.</p>
+                    <p class="text-xs sm:text-sm text-[#233447] leading-relaxed sj-justify">Asegurar la plena satisfacción del cliente mediante el cumplimiento normativo y técnico.</p>
                   </div>
                 </div>
               </div>
@@ -659,7 +659,7 @@
             <div class="rounded-xl overflow-hidden border border-[#DCE3EC] bg-[#0B2239]">
               <img src="${src}" alt="${title}" class="w-full max-h-[60vh] object-contain bg-[#071728]" />
             </div>
-            <p class="text-sm sm:text-base text-[#233447] leading-relaxed text-left">${desc}</p>
+            <p class="text-sm sm:text-base text-[#233447] leading-relaxed sj-justify">${desc}</p>
           </div>
         `,
         footerHtml: `
