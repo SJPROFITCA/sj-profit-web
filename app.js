@@ -846,17 +846,70 @@
   }
 
   if (emailSendBtn && quoteForm) {
-    emailSendBtn.addEventListener('click', () => {
+    const emailBtnLabel = emailSendBtn.querySelector('span') || emailSendBtn;
+    const defaultEmailLabel = emailBtnLabel.textContent.trim();
+
+    emailSendBtn.addEventListener('click', async () => {
       if (!quoteForm.checkValidity()) {
         quoteForm.reportValidity();
-        showFeedback('Por favor complete todos los campos obligatorios para redactar el correo.', true);
+        showFeedback('Por favor complete todos los campos obligatorios antes de enviar su solicitud por correo.', true);
         return;
       }
+
       const d = getQuoteData();
-      const subject = encodeURIComponent(`Solicitud de Cotización — ${d.empresa} (${d.servicio})`);
-      const body = encodeURIComponent(buildMessageText(d));
-      showFeedback('Abriendo su cliente de correo para enviar la solicitud a sjprofit2025@gmail.com.', false);
-      window.location.href = `mailto:sjprofit2025@gmail.com?subject=${subject}&body=${body}`;
+      const honeyInput = quoteForm.querySelector('input[name="_honey"]');
+      const honeyVal = honeyInput ? honeyInput.value : '';
+
+      emailSendBtn.disabled = true;
+      emailSendBtn.classList.add('opacity-70', 'cursor-wait');
+      emailBtnLabel.textContent = 'Enviando...';
+      showFeedback('Enviando su solicitud directamente a sjprofit2025@gmail.com...', false);
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/sjprofit2025@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            Nombre: d.nombre,
+            'Empresa / Operadora': d.empresa,
+            Cargo: d.cargo || 'No especificado',
+            Teléfono: d.telefono,
+            Correo: d.correo,
+            'Línea de Servicio': d.servicio,
+            'Mensaje / Alcance': d.mensaje,
+            _subject: `Solicitud de Cotización — ${d.empresa} (${d.servicio})`,
+            _replyto: d.correo,
+            _template: 'table',
+            _captcha: 'false',
+            _honey: honeyVal,
+          }),
+        });
+
+        const result = await res.json().catch(() => ({}));
+        const ok = res.ok && (result.success === true || result.success === 'true');
+
+        if (ok) {
+          showFeedback(
+            '¡Solicitud enviada correctamente! Recibimos su requerimiento en sjprofit2025@gmail.com y nuestro equipo se pondrá en contacto a la brevedad.',
+            false
+          );
+          quoteForm.reset();
+        } else {
+          throw new Error(result.message || 'Respuesta no confirmada por el servicio de correo');
+        }
+      } catch (_err) {
+        showFeedback(
+          'No se pudo completar el envío automático en este momento. Puede intentarlo nuevamente, enviar por WhatsApp o escribir a sjprofit2025@gmail.com.',
+          true
+        );
+      } finally {
+        emailSendBtn.disabled = false;
+        emailSendBtn.classList.remove('opacity-70', 'cursor-wait');
+        emailBtnLabel.textContent = defaultEmailLabel;
+      }
     });
   }
 
