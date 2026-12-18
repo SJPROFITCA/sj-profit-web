@@ -845,7 +845,8 @@
   if (mapEl && typeof window.L !== 'undefined') {
     const sedePrincipal = {
       coords: [10.20728, -64.63325],
-      label: 'Sede Principal',
+      line1: 'Sede Principal',
+      line2: 'Puerto La Cruz',
       titulo: 'Sede Principal (Domicilio Fiscal)',
       direccion:
         'Av. Municipal Nro. 153, Edificio Diario El Tiempo, Piso 1, Oficina P1-9, Zona Centro, Puerto La Cruz, Edo. Anzoátegui.',
@@ -855,7 +856,8 @@
 
     const baseOperaciones = {
       coords: [9.2185, -66.026],
-      label: 'Base de Operaciones Valle de la Pascua',
+      line1: 'Base de Operaciones',
+      line2: 'Valle de la Pascua',
       titulo: 'Base de Operaciones Valle de la Pascua',
       direccion: 'Salida Chaguaramas, Km 2, Sector La Romana, Local S/N, Valle de la Pascua, Edo. Guárico.',
       mapsUrl:
@@ -888,6 +890,18 @@
       iconAnchor: [12, 12],
     });
 
+    function buildTooltipHtml(sede) {
+      return `
+        <div class="sj-map-marker-wrap">
+          <img src="/public/images/isotipo-sjprofit.png" alt="SJ PROFIT" class="sj-map-marker-logo" />
+          <div class="sj-map-marker-pill">
+            <div class="sj-map-marker-title">${sede.line1}</div>
+            <div class="sj-map-marker-sub">${sede.line2}</div>
+          </div>
+        </div>
+      `;
+    }
+
     function buildPopup(sede) {
       return `
         <div style="min-width:220px;max-width:260px;text-align:left;">
@@ -902,20 +916,20 @@
 
     const markerPrincipal = L.marker(sedePrincipal.coords, { icon: pinIcon })
       .addTo(map)
-      .bindTooltip(sedePrincipal.label, {
+      .bindTooltip(buildTooltipHtml(sedePrincipal), {
         permanent: true,
         direction: 'top',
-        offset: [0, -14],
+        offset: [0, -18],
         className: 'sj-map-tooltip',
       })
       .bindPopup(buildPopup(sedePrincipal));
 
     const markerBase = L.marker(baseOperaciones.coords, { icon: pinIcon })
       .addTo(map)
-      .bindTooltip(baseOperaciones.label, {
+      .bindTooltip(buildTooltipHtml(baseOperaciones), {
         permanent: true,
         direction: 'top',
-        offset: [0, -14],
+        offset: [0, -18],
         className: 'sj-map-tooltip',
       })
       .bindPopup(buildPopup(baseOperaciones));
@@ -932,8 +946,8 @@
     function fitBoth() {
       const isMobile = window.innerWidth < 640;
       map.fitBounds(bothBounds, {
-        paddingTopLeft: isMobile ? [95, 75] : [150, 95],
-        paddingBottomRight: isMobile ? [95, 110] : [150, 120],
+        paddingTopLeft: isMobile ? [100, 145] : [170, 155],
+        paddingBottomRight: isMobile ? [100, 75] : [170, 75],
         maxZoom: isMobile ? 7 : 8,
       });
     }
