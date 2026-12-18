@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Trayectoria PDVSA | SJ PROFIT, C.A.</title>
+  <link rel="icon" type="image/png" href="/public/images/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Barlow', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            sj: {
+              navy: '#0B2239',
+              navyLight: '#143352',
+              yellow: '#FFD100',
+              slate: '#4A5B6E',
+              light: '#F4F6F9',
+              border: '#DCE3EC',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="/styles.css?v=6" />
+</head>
+<body class="bg-[#F4F6F9] text-[#0B2239] font-sans antialiased">
+
+  <!-- Barra superior de navegación del Demo -->
+  <header class="sticky top-0 z-40 bg-[#0B2239] text-white border-b-2 border-[#FFD100] shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <img src="/public/images/isotipo-sjprofit.png" alt="SJ PROFIT" class="h-8 w-auto" />
+        <div>
+          <p class="font-display font-extrabold text-sm sm:text-base tracking-wide uppercase">Demo Visual — Logo PDVSA en Proyectos Destacados</p>
+          <p class="text-[11px] text-slate-300">Compara 2 tamaños del logo PDVSA sin alterar la estructura + espacio reservado para contrato en los 2 proyectos “POR EJECUTAR”</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs font-display font-bold uppercase tracking-wider">
+        <a href="#opcion-1" class="px-3 py-1.5 rounded bg-[#FFD100] text-[#0B2239] hover:bg-yellow-300 transition-colors">Opción 1 (Equilibrada)</a>
+        <a href="#opcion-2" class="px-3 py-1.5 rounded bg-white/10 text-white hover:bg-white/20 transition-colors border border-white/20">Opción 2 (Más Grande)</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         OPCIÓN 1: LOGO PDVSA EQUILIBRADO (h-[26px] alineado a la derecha bajo el estado)
+         ===================================================================== -->
+    <section id="opcion-1" class="py-14 bg-[#F4F6F9] border-b-2 border-dashed border-[#CBD5E1]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div class="max-w-3xl text-left">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B2239] text-[#FFD100] text-xs font-display font-bold uppercase tracking-wider mb-3">
+              Opción 1 • Recomendada (Logo h-26px alineado a la derecha)
+            </span>
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#0B2239] flex items-center gap-2 mb-2.5">
+              <span class="w-8 h-1 bg-[#FFD100] inline-block"></span>
+              Trayectoria Contractual
+            </p>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#0B2239] tracking-tight mb-2">
+              Experiencia Comprobada en Proyectos Destacados
+            </h2>
+            <p class="text-[#4A5B6E] text-sm sm:text-base text-left">
+              Contratos ejecutados, en ejecución y adjudicados con la industria petrolera nacional y el sector privado bajo estricto cumplimiento de plazos y estándares técnicos.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Proyecto 1 -->
+          <article class="tech-card bg-white rounded-xl p-5 border border-[#DCE3EC] border-l-4 border-l-emerald-600 shadow-sm flex flex-col text-left">
+            <div class="flex items-start justify-between gap-2 mb-2.5">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[#4A5B6E]">Cliente Operador</p>
+                <h3 class="font-display font-bold text-lg text-[#0B2239] mt-0.5 leading-snug">
+                  PDVSA Petróleo, S.A.
+                  <span class="block text-sm font-semibold text-[#35485C]">(División Boyacá FPO / Distrito Guárico)</span>
+                </h3>
+              </div>
+              <div class="flex flex-col items-end gap-2.5 shrink-0">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-display font-bold text-[10px] uppercase tracking-wider">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                  EN EJECUCIÓN
+                </span>
+                <img src="/public/images/logo-pdvsa.png" alt="Logo PDVSA" class="h-[26px] w-auto object-contain" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 mb-2.5">
+              <span class="px-2 py-0.5 rounded bg-[#0B2239] text-[#FFD100] text-[11px] font-mono font-semibold">
+                Contrato SICAC: 1B-186-008-D-26-S-0048
+              </span>
+            </div>
+
+            <p class="text-xs sm:text-[13px] text-[#233447] leading-relaxed sj-justify flex-1">
+              <strong class="text-[#0B2239]">Objeto:</strong> “Saneamiento ambiental de derrames en suelos y cuerpos de agua adyacentes a las infraestructuras y facilidades de producción de crudo del Distrito Guárico.”
+            </p>
+
+            <div class="mt-3.5 pt-3 border-t border-[#F4F6F9] flex flex-wrap items-center justify-between gap-1 text-xs text-[#4A5B6E]">
+              <span class="font-medium text-[#0B2239]">Ubicación y Plazo:</span>
+              <span>Chaguaramas, Edo. Guárico | <strong>180 días</strong></span>
+            </div>
+          </article>
+
+          <!-- Proyecto 2 (POR EJECUTAR — Limpieza y poda) -->
+          <article class="tech-card bg-white rounded-xl p-5 border border-[#DCE3EC] border-l-4 border-l-[#FFD100] shadow-sm flex flex-col text-left">
+            <div class="flex items-start justify-between gap-2 mb-2.5">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[#4A5B6E]">Cliente Operador</p>
+                <h3 class="font-display font-bold text-lg text-[#0B2239] mt-0.5 leading-snug">
+                  PDVSA Petróleo, S.A.
+                  <span class="block text-sm font-semibold text-[#35485C]">(División Boyacá FPO / Distrito Guárico)</span>
+                </h3>
+              </div>
+              <div class="flex flex-col items-end gap-2.5 shrink-0">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-display font-bold text-[10px] uppercase tracking-wider">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                  POR EJECUTAR
+                </span>
+                <img src="/public/images/logo-pdvsa.png" alt="Logo PDVSA" class="h-[26px] w-auto object-contain" />
+              </div>
+            </div>
+
+            <!-- Espacio reservado exacto para el número de contrato -->
+            <div class="h-[21px] mb-2.5" aria-hidden="true"></div>
+
+            <p class="text-xs sm:text-[13px] text-[#233447] leading-relaxed sj-justify flex-1">
+              <strong class="text-[#0B2239]">Objeto:</strong> “Limpieza y poda de vegetación en áreas operacionales y en instalaciones de PDVSA Distrito Guárico, División Boyacá.”
+            </p>
+
+            <div class="mt-3.5 pt-3 border-t border-[#F4F6F9] flex flex-wrap items-center justify-between gap-1 text-xs text-[#4A5B6E]">
+              <span class="font-medium text-[#0B2239]">Ubicación y Plazo:</span>
+              <span>Edo. Guárico | <strong>365 días</strong></span>
+            </div>
+          </article>
+
+          <!-- Proyecto 3 (POR EJECUTAR — Desmalezado instalaciones) -->
+          <article class="tech-card bg-white rounded-xl p-5 border border-[#DCE3EC] border-l-4 border-l-[#FFD100] shadow-sm flex flex-col text-left">
+            <div class="flex items-start justify-between gap-2 mb-2.5">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[#4A5B6E]">Cliente Operador</p>
+                <h3 class="font-display font-bold text-lg text-[#0B2239] mt-0.5 leading-snug">
+                  PDVSA Petróleo, S.A.
+                  <span class="block text-sm font-semibold text-[#35485C]">(División Boyacá FPO / Distrito Guárico)</span>
+                </h3>
+              </div>
+              <div class="flex flex-col items-end gap-2.5 shrink-0">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-display font-bold text-[10px] uppercase tracking-wider">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                  POR EJECUTAR
+                </span>
+                <img src="/public/images/logo-pdvsa.png" alt="Logo PDVSA" class="h-[26px] w-auto object-contain" />
+              </div>
+            </div>
+
+            <!-- Espacio reservado exacto para el número de contrato -->
+            <div class="h-[21px] mb-2.5" aria-hidden="true"></div>
+
+            <p class="text-xs sm:text-[13px] text-[#233447] leading-relaxed sj-justify flex-1">
+              <strong class="text-[#0B2239]">Objeto:</strong> “Desmalezado en las instalaciones de PDVSA Distrito Guárico, División Boyacá.”
+            </p>
+
+            <div class="mt-3.5 pt-3 border-t border-[#F4F6F9] flex flex-wrap items-center justify-between gap-1 text-xs text-[#4A5B6E]">
+              <span class="font-medium text-[#0B2239]">Ubicación y Plazo:</span>
+              <span>Edo. Guárico | <strong>365 días</strong></span>
+            </div>
+          </article>
+
+          <!-- Proyecto 4 (Petroguárico EMX PDVSA — con logo PDVSA) -->
+          <article class="tech-card bg-white rounded-xl p-5 border border-[#DCE3EC] border-l-4 border-l-[#0B2239] shadow-sm flex flex-col text-left">
+            <div class="flex items-start justify-between gap-2 mb-2.5">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[#4A5B6E]">Empresa Mixta</p>
+                <h3 class="font-display font-bold text-lg text-[#0B2239] mt-0.5 leading-snug">
+                  Petroguárico, S.A.
+                  <span class="block text-sm font-semibold text-[#35485C]">(EMX PDVSA)</span>
+                </h3>
+              </div>
+              <div class="flex flex-col items-end gap-2 shrink-0">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 border border-blue-300 font-display font-bold text-[10px] uppercase tracking-wider">
+                  <span class="w-1.5 h-1.5 rounded-full bg-blue-700"></span>
+                  EJECUTADO AL 100%
+                </span>
+                <img src="/public/images/logo-pdvsa.png" alt="Logo PDVSA" class="h-[26px] w-auto object-contain" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 mb-2.5">
+              <span class="px-2 py-0.5 rounded bg-[#0B2239] text-[#FFD100] text-[11px] font-mono font-semibold">
+                Contrato N°: 3E-061-017-D-26-S-0012
+              </span>
+            </div>
+
+            <p class="text-xs sm:text-[13px] text-[#233447] leading-relaxed sj-justify flex-1">
+              <strong class="text-[#0B2239]">Objeto:</strong> “Servicio de limpieza de corredores de oleoductos y líneas de flujo de la EMX Petroguárico, S.A.”
+            </p>
+
+            <div class="mt-3.5 pt-3 border-t border-[#F4F6F9] flex flex-wrap items-center justify-between gap-1 text-xs text-[#4A5B6E]">
+              <span class="font-medium text-[#0B2239]">Ubicación y Plazo:</span>
+              <span>Valle de la Pascua, Edo. Guárico | <strong>120 días</strong></span>
+            </div>
+          </article>
+
+          <!-- Proyecto 5 (Sin cambios) -->
+          <article class="tech-card bg-white rounded-xl p-5 border border-[#DCE3EC] border-l-4 border-l-[#0B2239] shadow-sm flex flex-col text-left">
+            <div class="flex items-start justify-between gap-2 mb-2.5">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[#4A5B6E]">Sector Privado / Vialidad</p>
+                <h3 class="font-display font-bold text-lg text-[#0B2239] mt-0.5 leading-snug">
+                  Building Construcciones, C.A.
+                </h3>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 border border-blue-300 font-display font-bold text-[10px] uppercase tracking-wider shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-700"></span>
+                EJECUTADO AL 100%
+              </span>
+            </div>
+
+            <p class="text-xs sm:text-[13px] text-[#233447] leading-relaxed sj-justify flex-1">
+              <strong class="text-[#0B2239]">Objeto:</strong> “Suministro de material granular con extendido y compactación en la construcción de vías agrícolas.”
+            </p>
+
+            <div class="mt-3.5 pt-3 border-t border-[#F4F6F9] flex flex-wrap items-center justify-between gap-1 text-xs text-[#4A5B6E]">
+              <span class="font-medium text-[#0B2239]">Plazo de Ejecución:</span>
+              <span><strong>180 días</strong></span>
+            </div>
+          </article>
+
+          <!-- Proyecto 6 (Sin cambios) -->
+          <article class="tech-card bg-white rounded-xl p-5 border border-[#DCE3EC] border-l-4 border-l-[#0B2239] shadow-sm flex flex-col text-left">
+            <div class="flex items-start justify-between gap-2 mb-2.5">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[#4A5B6E]">Obras Civiles y Drenajes</p>
+                <h3 class="font-display font-bold text-lg text-[#0B2239] mt-0.5 leading-snug">
+                  Inversiones Benebis, C.A.
+                </h3>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 border border-blue-300 font-display font-bold text-[10px] uppercase tracking-wider shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-700"></span>
+                EJECUTADO AL 100%
+              </span>
+            </div>
+
+            <p class="text-xs sm:text-[13px] text-[#233447] leading-relaxed sj-justify flex-1">
+              <strong class="text-[#0B2239]">Objeto:</strong> “Servicio de suministro, transporte, colocación de alcantarillas y construcción de losa de piso de alcantarillas en la vía principal de la población Bella Vista.”
+            </p>
+
+            <div class="mt-3.5 pt-3 border-t border-[#F4F6F9] flex flex-wrap items-center justify-between gap-1 text-xs text-[#4A5B6E]">
+              <span class="font-medium text-[#0B2239]">Ubicación y Plazo:</span>
+              <span>Municipio Anaco, Edo. Anzoátegui | <strong>45 días</strong></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         OPCIÓN 2: LOGO PDVSA UN POCO MÁS GRANDE (h-[31px] centrado bajo el pill)
+         ===================================================================== -->
+    <section id="opcion-2" class="py-14 bg-[#EEF2F6]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-6 text-left">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-[#0B2239] border border-[#DCE3EC] text-xs font-display font-bold uppercase tracking-wider mb-3">
+            Opción 2 • Logo ligeramente más grande (h-31px centrado bajo el estado)
+          </span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#0B2239] tracking-tight">
+            Comparativa con mayor tamaño del logotipo PDVSA
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Proyecto 1 -->
+          <article class="tech-card bg-white rounded-xl p-5 border border-[#DCE3EC] border-l-4 border-l-emerald-600 shadow-sm flex flex-col text-left">
+            <div class="flex items-start justify-between gap-2 mb-2.5">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[#4A5B6E]">Cliente Operador</p>
+                <h3 class="font-display font-bold text-lg text-[#0B2239] mt-0.5 leading-snug">
+                  PDVSA Petróleo, S.A.
+                  <span class="block text-sm font-semibold text-[#35485C]">(División Boyacá FPO / Distrito Guárico)</span>
+                </h3>
+              </div>
+              <div class="flex flex-col items-center gap-2.5 shrink-0">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-display font-bold text-[10px] uppercase tracking-wider">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                  EN EJECUCIÓN
+                </span>
+                <img src="/public/images/logo-pdvsa.png" alt="Logo PDVSA" class="h-[31px] w-auto object-contain" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 mb-2.5">
+              <span class="px-2 py-0.5 rounded bg-[#0B2239] text-[#FFD100] text-[11px] font-mono font-semibold">
+                Contrato SICAC: 1B-186-008-D-26-S-0048
+              </span>
+            </div>
+
+            <p class="text-xs sm:text-[13px] text-[#233447] leading-relaxed sj-justify flex-1">
+              <strong class="text-[#0B2239]">Objeto:</strong> “Saneamiento ambiental de derrames en suelos y cuerpos de agua adyacentes a las infraestructuras y facilidades de producción de crudo del Distrito Guárico.”
+            </p>
+
+            <div class="mt-3.5 pt-3 border-t border-[#F4F6F9] flex flex-wrap items-center justify-between gap-1 text-xs text-[#4A5B6E]">
+              <span class="font-medium text-[#0B2239]">Ubicación y Plazo:</span>
+              <span>Chaguaramas, Edo. Guárico | <strong>180 días</strong></span>
+            </div>
+          </article>
+
+          <!-- Proyecto 2 -->
+          <article class="tech-card bg-white rounded-xl p-5 border border-[#DCE3EC] border-l-4 border-l-[#FFD100] shadow-sm flex flex-col text-left">
+            <div class="flex items-start justify-between gap-2 mb-2.5">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[#4A5B6E]">Cliente Operador</p>
+                <h3 class="font-display font-bold text-lg text-[#0B2239] mt-0.5 leading-snug">
+                  PDVSA Petróleo, S.A.
+                  <span class="block text-sm font-semibold text-[#35485C]">(División Boyacá FPO / Distrito Guárico)</span>
+                </h3>
+              </div>
+              <div class="flex flex-col items-center gap-2.5 shrink-0">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-display font-bold text-[10px] uppercase tracking-wider">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                  POR EJECUTAR
+                </span>
+                <img src="/public/images/logo-pdvsa.png" alt="Logo PDVSA" class="h-[31px] w-auto object-contain" />
+              </div>
+            </div>
+
+            <!-- Espacio reservado exacto para el número de contrato -->
+            <div class="h-[21px] mb-2.5" aria-hidden="true"></div>
+
+            <p class="text-xs sm:text-[13px] text-[#233447] leading-relaxed sj-justify flex-1">
+              <strong class="text-[#0B2239]">Objeto:</strong> “Limpieza y poda de vegetación en áreas operacionales y en instalaciones de PDVSA Distrito Guárico, División Boyacá.”
+            </p>
+
+            <div class="mt-3.5 pt-3 border-t border-[#F4F6F9] flex flex-wrap items-center justify-between gap-1 text-xs text-[#4A5B6E]">
+              <span class="font-medium text-[#0B2239]">Ubicación y Plazo:</span>
+              <span>Edo. Guárico | <strong>365 días</strong></span>
+            </div>
+          </article>
+
+          <!-- Proyecto 3 -->
+          <article class="tech-card bg-white rounded-xl p-5 border border-[#DCE3EC] border-l-4 border-l-[#FFD100] shadow-sm flex flex-col text-left">
+            <div class="flex items-start justify-between gap-2 mb-2.5">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[#4A5B6E]">Cliente Operador</p>
+                <h3 class="font-display font-bold text-lg text-[#0B2239] mt-0.5 leading-snug">
+                  PDVSA Petróleo, S.A.
+                  <span class="block text-sm font-semibold text-[#35485C]">(División Boyacá FPO / Distrito Guárico)</span>
+                </h3>
+              </div>
+              <div class="flex flex-col items-center gap-2.5 shrink-0">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-display font-bold text-[10px] uppercase tracking-wider">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                  POR EJECUTAR
+                </span>
+                <img src="/public/images/logo-pdvsa.png" alt="Logo PDVSA" class="h-[31px] w-auto object-contain" />
+              </div>
+            </div>
+
+            <!-- Espacio reservado exacto para el número de contrato -->
+            <div class="h-[21px] mb-2.5" aria-hidden="true"></div>
+
+            <p class="text-xs sm:text-[13px] text-[#233447] leading-relaxed sj-justify flex-1">
+              <strong class="text-[#0B2239]">Objeto:</strong> “Desmalezado en las instalaciones de PDVSA Distrito Guárico, División Boyacá.”
+            </p>
+
+            <div class="mt-3.5 pt-3 border-t border-[#F4F6F9] flex flex-wrap items-center justify-between gap-1 text-xs text-[#4A5B6E]">
+              <span class="font-medium text-[#0B2239]">Ubicación y Plazo:</span>
+              <span>Edo. Guárico | <strong>365 días</strong></span>
+            </div>
+          </article>
+
+          <!-- Proyecto 4 -->
+          <article class="tech-card bg-white rounded-xl p-5 border border-[#DCE3EC] border-l-4 border-l-[#0B2239] shadow-sm flex flex-col text-left">
+            <div class="flex items-start justify-between gap-2 mb-2.5">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[#4A5B6E]">Empresa Mixta</p>
+                <h3 class="font-display font-bold text-lg text-[#0B2239] mt-0.5 leading-snug">
+                  Petroguárico, S.A.
+                  <span class="block text-sm font-semibold text-[#35485C]">(EMX PDVSA)</span>
+                </h3>
+              </div>
+              <div class="flex flex-col items-center gap-2 shrink-0">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 border border-blue-300 font-display font-bold text-[10px] uppercase tracking-wider">
+                  <span class="w-1.5 h-1.5 rounded-full bg-blue-700"></span>
+                  EJECUTADO AL 100%
+                </span>
+                <img src="/public/images/logo-pdvsa.png" alt="Logo PDVSA" class="h-[31px] w-auto object-contain" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 mb-2.5">
+              <span class="px-2 py-0.5 rounded bg-[#0B2239] text-[#FFD100] text-[11px] font-mono font-semibold">
+                Contrato N°: 3E-061-017-D-26-S-0012
+              </span>
+            </div>
+
+            <p class="text-xs sm:text-[13px] text-[#233447] leading-relaxed sj-justify flex-1">
+              <strong class="text-[#0B2239]">Objeto:</strong> “Servicio de limpieza de corredores de oleoductos y líneas de flujo de la EMX Petroguárico, S.A.”
+            </p>
+
+            <div class="mt-3.5 pt-3 border-t border-[#F4F6F9] flex flex-wrap items-center justify-between gap-1 text-xs text-[#4A5B6E]">
+              <span class="font-medium text-[#0B2239]">Ubicación y Plazo:</span>
+              <span>Valle de la Pascua, Edo. Guárico | <strong>120 días</strong></span>
+            </div>
+          </article>
+
+          <!-- Proyecto 5 -->
+          <article class="tech-card bg-white rounded-xl p-5 border border-[#DCE3EC] border-l-4 border-l-[#0B2239] shadow-sm flex flex-col text-left">
+            <div class="flex items-start justify-between gap-2 mb-2.5">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[#4A5B6E]">Sector Privado / Vialidad</p>
+                <h3 class="font-display font-bold text-lg text-[#0B2239] mt-0.5 leading-snug">
+                  Building Construcciones, C.A.
+                </h3>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 border border-blue-300 font-display font-bold text-[10px] uppercase tracking-wider shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-700"></span>
+                EJECUTADO AL 100%
+              </span>
+            </div>
+
+            <p class="text-xs sm:text-[13px] text-[#233447] leading-relaxed sj-justify flex-1">
+              <strong class="text-[#0B2239]">Objeto:</strong> “Suministro de material granular con extendido y compactación en la construcción de vías agrícolas.”
+            </p>
+
+            <div class="mt-3.5 pt-3 border-t border-[#F4F6F9] flex flex-wrap items-center justify-between gap-1 text-xs text-[#4A5B6E]">
+              <span class="font-medium text-[#0B2239]">Plazo de Ejecución:</span>
+              <span><strong>180 días</strong></span>
+            </div>
+          </article>
+
+          <!-- Proyecto 6 -->
+          <article class="tech-card bg-white rounded-xl p-5 border border-[#DCE3EC] border-l-4 border-l-[#0B2239] shadow-sm flex flex-col text-left">
+            <div class="flex items-start justify-between gap-2 mb-2.5">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[#4A5B6E]">Obras Civiles y Drenajes</p>
+                <h3 class="font-display font-bold text-lg text-[#0B2239] mt-0.5 leading-snug">
+                  Inversiones Benebis, C.A.
+                </h3>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 border border-blue-300 font-display font-bold text-[10px] uppercase tracking-wider shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-700"></span>
+                EJECUTADO AL 100%
+              </span>
+            </div>
+
+            <p class="text-xs sm:text-[13px] text-[#233447] leading-relaxed sj-justify flex-1">
+              <strong class="text-[#0B2239]">Objeto:</strong> “Servicio de suministro, transporte, colocación de alcantarillas y construcción de losa de piso de alcantarillas en la vía principal de la población Bella Vista.”
+            </p>
+
+            <div class="mt-3.5 pt-3 border-t border-[#F4F6F9] flex flex-wrap items-center justify-between gap-1 text-xs text-[#4A5B6E]">
+              <span class="font-medium text-[#0B2239]">Ubicación y Plazo:</span>
+              <span>Municipio Anaco, Edo. Anzoátegui | <strong>45 días</strong></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
