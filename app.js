@@ -12,6 +12,7 @@
   const mobileMenu = document.getElementById('mobile-menu');
   const iconOpen = document.getElementById('menu-icon-open');
   const iconClose = document.getElementById('menu-icon-close');
+  const menuChevron = document.getElementById('menu-chevron');
 
   function updateHeaderScroll() {
     if (header) {
@@ -33,6 +34,9 @@
       iconOpen.classList.toggle('hidden', open);
       iconClose.classList.toggle('hidden', !open);
     }
+    if (menuChevron) {
+      menuChevron.classList.toggle('rotate-180', open);
+    }
   }
 
   if (menuBtn && mobileMenu) {
@@ -44,14 +48,30 @@
     mobileMenu.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => setMobileMenu(false));
     });
+
+    document.addEventListener('click', (e) => {
+      if (
+        menuBtn.getAttribute('aria-expanded') === 'true' &&
+        !mobileMenu.contains(e.target) &&
+        !menuBtn.contains(e.target)
+      ) {
+        setMobileMenu(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+        setMobileMenu(false);
+      }
+    });
   }
 
   window.addEventListener('scroll', updateHeaderScroll, { passive: true });
   updateHeaderScroll();
 
   /* 2. Scrollspy para resaltar enlace activo del menú */
-  const navLinks = Array.from(document.querySelectorAll('.nav-link[href^="#"]'));
-  const observedSections = navLinks
+  const navLinks = Array.from(document.querySelectorAll('.nav-link[href^="#"], .mobile-nav-btn[href^="#"]'));
+  const observedSections = Array.from(document.querySelectorAll('.nav-link[href^="#"]'))
     .map((link) => document.querySelector(link.getAttribute('href')))
     .filter(Boolean);
 

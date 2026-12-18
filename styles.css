@@ -301,6 +301,13 @@ body.modal-open {
   color: var(--sj-yellow);
 }
 
+/* Botones del menú desplegable horizontal de Secciones */
+.mobile-nav-btn.is-active {
+  background-color: rgba(255, 209, 0, 0.14);
+  border-color: var(--sj-yellow);
+  color: var(--sj-yellow);
+}
+
 /* Tarjetas técnicas e interactivas */
 .tech-card {
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
