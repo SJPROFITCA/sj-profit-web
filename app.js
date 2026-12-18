@@ -324,17 +324,22 @@
 
   function goToQuoteWithService(serviceValue) {
     closeModal();
-    const servicioSelect = document.getElementById('servicio');
-    if (servicioSelect && serviceValue) {
-      servicioSelect.value = serviceValue;
+    if (serviceValue) {
+      const waBtn = document.getElementById('contacto-wa-btn');
+      if (waBtn) {
+        const waMsg = `Hola SJ PROFIT, C.A., deseo solicitar información o cotización sobre: ${serviceValue}.`;
+        waBtn.href = `https://wa.me/584223161980?text=${encodeURIComponent(waMsg)}`;
+      }
+      const mailBtn = document.getElementById('contacto-mail-btn');
+      if (mailBtn) {
+        const subj = `Solicitud de Cotización — ${serviceValue}`;
+        const body = `Estimados SJ PROFIT, C.A.,\n\nDeseo solicitar información o cotización sobre la línea de servicio: ${serviceValue}.\n\nSaludos cordiales.`;
+        mailBtn.href = `mailto:sjprofit2025@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+      }
     }
     const contactoSection = document.getElementById('contacto');
     if (contactoSection) {
-      contactoSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    const nombreInput = document.getElementById('nombre');
-    if (nombreInput) {
-      setTimeout(() => nombreInput.focus({ preventScroll: true }), 450);
+      contactoSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }
 
@@ -772,148 +777,7 @@
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }
 
-  /* 7. Formulario de Solicitud de Cotización (WhatsApp y Correo Corporativo) */
-  const quoteForm = document.getElementById('quote-form');
-  const formFeedback = document.getElementById('form-feedback');
-  const emailSendBtn = document.getElementById('send-email-btn');
-
-  function getQuoteData() {
-    if (!quoteForm) return null;
-    const data = new FormData(quoteForm);
-    return {
-      nombre: (data.get('nombre') || '').toString().trim(),
-      empresa: (data.get('empresa') || '').toString().trim(),
-      cargo: (data.get('cargo') || '').toString().trim(),
-      telefono: (data.get('telefono') || '').toString().trim(),
-      correo: (data.get('correo') || '').toString().trim(),
-      servicio: (data.get('servicio') || '').toString().trim(),
-      mensaje: (data.get('mensaje') || '').toString().trim(),
-    };
-  }
-
-  function buildMessageText(d) {
-    return [
-      'SOLICITUD DE COTIZACIÓN — SJ PROFIT, C.A.',
-      '----------------------------------------',
-      `Nombre: ${d.nombre}`,
-      `Empresa / Operadora: ${d.empresa}`,
-      `Cargo: ${d.cargo || 'No especificado'}`,
-      `Teléfono: ${d.telefono}`,
-      `Correo: ${d.correo}`,
-      `Línea de Servicio: ${d.servicio}`,
-      `Mensaje / Alcance: ${d.mensaje}`,
-    ].join('\n');
-  }
-
-  function showFeedback(message, isError) {
-    if (!formFeedback) return;
-    formFeedback.textContent = message;
-    formFeedback.classList.remove(
-      'hidden',
-      'bg-emerald-50',
-      'text-emerald-900',
-      'border-emerald-300',
-      'bg-red-50',
-      'text-red-900',
-      'border-red-300'
-    );
-    if (isError) {
-      formFeedback.classList.add('bg-red-50', 'text-red-900', 'border-red-300');
-    } else {
-      formFeedback.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-300');
-    }
-  }
-
-  if (quoteForm) {
-    quoteForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (!quoteForm.checkValidity()) {
-        quoteForm.reportValidity();
-        showFeedback('Por favor complete todos los campos obligatorios antes de enviar su solicitud.', true);
-        return;
-      }
-
-      const d = getQuoteData();
-      const text = encodeURIComponent(buildMessageText(d));
-      const waUrl = `https://wa.me/584223161980?text=${text}`;
-
-      showFeedback(
-        'Solicitud preparada correctamente. Se abrirá WhatsApp con su alcance listo para enviar a la Sede Administrativa de SJ PROFIT, C.A.',
-        false
-      );
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-    });
-  }
-
-  if (emailSendBtn && quoteForm) {
-    const emailBtnLabel = emailSendBtn.querySelector('span') || emailSendBtn;
-    const defaultEmailLabel = emailBtnLabel.textContent.trim();
-
-    emailSendBtn.addEventListener('click', async () => {
-      if (!quoteForm.checkValidity()) {
-        quoteForm.reportValidity();
-        showFeedback('Por favor complete todos los campos obligatorios antes de enviar su solicitud por correo.', true);
-        return;
-      }
-
-      const d = getQuoteData();
-      const honeyInput = quoteForm.querySelector('input[name="_honey"]');
-      const honeyVal = honeyInput ? honeyInput.value : '';
-
-      emailSendBtn.disabled = true;
-      emailSendBtn.classList.add('opacity-70', 'cursor-wait');
-      emailBtnLabel.textContent = 'Enviando...';
-      showFeedback('Enviando su solicitud directamente a sjprofit2025@gmail.com...', false);
-
-      try {
-        const res = await fetch('https://formsubmit.co/ajax/sjprofit2025@gmail.com', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            Nombre: d.nombre,
-            'Empresa / Operadora': d.empresa,
-            Cargo: d.cargo || 'No especificado',
-            Teléfono: d.telefono,
-            Correo: d.correo,
-            'Línea de Servicio': d.servicio,
-            'Mensaje / Alcance': d.mensaje,
-            _subject: `Solicitud de Cotización — ${d.empresa} (${d.servicio})`,
-            _replyto: d.correo,
-            _template: 'table',
-            _captcha: 'false',
-            _honey: honeyVal,
-          }),
-        });
-
-        const result = await res.json().catch(() => ({}));
-        const ok = res.ok && (result.success === true || result.success === 'true');
-
-        if (ok) {
-          showFeedback(
-            '¡Solicitud enviada correctamente! Recibimos su requerimiento en sjprofit2025@gmail.com y nuestro equipo se pondrá en contacto a la brevedad.',
-            false
-          );
-          quoteForm.reset();
-        } else {
-          throw new Error(result.message || 'Respuesta no confirmada por el servicio de correo');
-        }
-      } catch (_err) {
-        showFeedback(
-          'No se pudo completar el envío automático en este momento. Puede intentarlo nuevamente, enviar por WhatsApp o escribir a sjprofit2025@gmail.com.',
-          true
-        );
-      } finally {
-        emailSendBtn.disabled = false;
-        emailSendBtn.classList.remove('opacity-70', 'cursor-wait');
-        emailBtnLabel.textContent = defaultEmailLabel;
-      }
-    });
-  }
-
-  /* 8. Mapa Rectangular Interactivo de Google Maps con encuadre holgado para ambas sedes */
+  /* 7. Mapa Rectangular Interactivo de Google Maps con encuadre holgado para ambas sedes */
   const mapEl = document.getElementById('sj-sedes-map');
   if (mapEl && typeof window.L !== 'undefined') {
     const sedePrincipal = {
