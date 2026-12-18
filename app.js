@@ -202,7 +202,7 @@
   const FLOTA_DATA = {
     retro: {
       etiqueta: 'Maquinaria Pesada Propia',
-      titulo: 'Retroexcavadora Caterpillar 410D',
+      titulo: 'Retroexcavadora Caterpillar 416D',
       resumen: 'Equipo propio multipropósito de excavación, carga y movimiento de tierra para operaciones en campo petrolero y obras civiles.',
       aplicaciones: [
         'Excavación y remoción de suelos impactados en jornadas de saneamiento ambiental.',
