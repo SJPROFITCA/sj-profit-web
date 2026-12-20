@@ -1,3 +1,5 @@
 imagenes/
+public/images_originales_backup/
+mejorar_fotos.py
 .git/
 *.log

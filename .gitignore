@@ -9,6 +9,7 @@ out/
 
 # Carpetas locales de trabajo y capturas de revisión (los activos web van en /public/images)
 imagenes/
+public/images_originales_backup/
 
 # Variables de entorno
 .env
