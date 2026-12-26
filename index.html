@@ -106,7 +106,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
 
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body class="bg-white text-[#102030] antialiased">
 
@@ -607,141 +607,371 @@
           </p>
         </div>
 
-        <!-- 5 Tarjetas de Capacidad Operativa con Fotografía Real de Fondo y borde inferior #FFD100 (abren modal de ficha técnica) -->
-        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-16">
-          <button
-            type="button"
-            data-fleet-modal="retro"
-            class="fleet-card reveal bg-[#0B2239] text-white rounded-xl border-b-4 border-b-[#FFD100] text-left flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+        <!-- 5 Tarjetas de Capacidad Operativa — Variante B (Carrusel directo de 3 fotos con ‹ › + clic en imagen/letras abre ficha) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mb-16">
+          <!-- Unidad 1: Retroexcavadora Caterpillar 416D -->
+          <article
+            data-fleet-unit="retro"
+            data-fleet-idx="0"
+            class="fleet-carousel-card reveal group overflow-hidden rounded-xl bg-white text-[#0B2239] border border-[#DCE3EC] border-b-4 border-b-[#FFD100] flex flex-col shadow-sm"
           >
-            <img
-              src="/public/images/campo/cat-campo-1.jpg?v=3"
-              alt="Retroexcavadora Caterpillar operando en campo petrolero"
-              loading="lazy"
-              class="fleet-bg-photo absolute inset-0 w-full h-full object-cover"
-              style="object-position: center 52%;"
-            />
-            <div class="fleet-photo-scrim absolute inset-0" aria-hidden="true"></div>
-            <div class="relative z-10 p-4 flex items-center justify-between">
-              <div class="w-9 h-9 rounded-lg bg-[#0B2239]/80 backdrop-blur-sm border border-[#FFD100]/50 text-[#FFD100] flex items-center justify-center">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63" />
-                </svg>
+            <button
+              type="button"
+              data-fleet-open
+              aria-label="Ver ficha técnica de Retroexcavadora Caterpillar 416D"
+              class="fleet-photo-trigger relative aspect-[16/11] w-full bg-[#0B2239] overflow-hidden block text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+            >
+              <img
+                src="/public/images/campo/cat-campo-1.jpg?v=3"
+                alt="Retroexcavadora Caterpillar operando en campo petrolero"
+                loading="lazy"
+                class="js-fleet-img w-full h-full object-cover"
+                style="object-position: center 52%;"
+              />
+              <span class="js-fleet-counter absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold border border-[#FFD100]/45">1 / 3</span>
+              <div class="js-fleet-dots absolute bottom-2 inset-x-0 flex items-center justify-center gap-1.5 pointer-events-none" aria-hidden="true">
+                <span class="w-5 h-1.5 rounded-full bg-[#FFD100] shadow transition-all"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-white/65 shadow transition-all"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-white/65 shadow transition-all"></span>
               </div>
-              <span class="px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">3 fotos</span>
-            </div>
-            <div class="relative z-10 p-4 pt-12">
-              <p class="font-display font-bold text-base text-white leading-snug drop-shadow">Retroexcavadora Caterpillar 416D</p>
-              <span class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#FFD100]">Ver ficha técnica →</span>
-            </div>
-          </button>
+            </button>
 
-          <button
-            type="button"
-            data-fleet-modal="volteo"
-            class="fleet-card reveal bg-[#0B2239] text-white rounded-xl border-b-4 border-b-[#FFD100] text-left flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
-          >
-            <img
-              src="/public/images/campo/volteo-1.jpg?v=3"
-              alt="Camión Volteo Iveco descargando material granular en obra"
-              loading="lazy"
-              class="fleet-bg-photo absolute inset-0 w-full h-full object-cover"
-            />
-            <div class="fleet-photo-scrim absolute inset-0" aria-hidden="true"></div>
-            <div class="relative z-10 p-4 flex items-center justify-between">
-              <div class="w-9 h-9 rounded-lg bg-[#0B2239]/80 backdrop-blur-sm border border-[#FFD100]/50 text-[#FFD100] flex items-center justify-center">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25" />
-                </svg>
-              </div>
-              <span class="px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">3 fotos</span>
-            </div>
-            <div class="relative z-10 p-4 pt-12">
-              <p class="font-display font-bold text-base text-white leading-snug drop-shadow">Camión Volteo Iveco / Unidades de carga pesada</p>
-              <span class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#FFD100]">Ver ficha técnica →</span>
-            </div>
-          </button>
+            <button
+              type="button"
+              data-fleet-open
+              class="p-3.5 pb-2.5 flex-1 flex flex-col justify-start text-left cursor-pointer focus:outline-none"
+            >
+              <p class="font-display font-bold text-[15px] xl:text-[14.5px] text-[#0B2239] leading-snug group-hover:text-[#133354] transition-colors">
+                Retroexcavadora Caterpillar 416D
+              </p>
+              <p class="js-fleet-cap text-xs text-[#4A5B6E] mt-1.5 leading-snug line-clamp-2">
+                Operando junto a patio de tanques
+              </p>
+            </button>
 
-          <button
-            type="button"
-            data-fleet-modal="nkr"
-            class="fleet-card reveal bg-[#0B2239] text-white rounded-xl border-b-4 border-b-[#FFD100] text-left flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
-          >
-            <img
-              src="/public/images/campo/nkr-1.jpg?v=3"
-              alt="Unidad Chevrolet NKR rotulada SJPROFIT junto a cuadrilla y balancín petrolero"
-              loading="lazy"
-              class="fleet-bg-photo absolute inset-0 w-full h-full object-cover"
-              style="object-position: center 38%;"
-            />
-            <div class="fleet-photo-scrim absolute inset-0" aria-hidden="true"></div>
-            <div class="relative z-10 p-4 flex items-center justify-between">
-              <div class="w-9 h-9 rounded-lg bg-[#0B2239]/80 backdrop-blur-sm border border-[#FFD100]/50 text-[#FFD100] flex items-center justify-center">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
-                </svg>
+            <div class="px-3 xl:px-2.5 pb-3 pt-2 border-t border-[#EEF2F6] flex items-center justify-between gap-1.5">
+              <div class="inline-flex items-center gap-1.5 xl:gap-1 shrink-0">
+                <button
+                  type="button"
+                  data-fleet-dir="-1"
+                  aria-label="Foto anterior de Retroexcavadora Caterpillar 416D"
+                  class="fleet-arrow-btn w-10 h-9 sm:w-9 sm:h-8 xl:w-7 xl:h-7 rounded-lg bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+                >
+                  <svg class="w-4 h-4 xl:w-3.5 xl:h-3.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  data-fleet-dir="1"
+                  aria-label="Siguiente foto de Retroexcavadora Caterpillar 416D"
+                  class="fleet-arrow-btn w-10 h-9 sm:w-9 sm:h-8 xl:w-7 xl:h-7 rounded-lg bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+                >
+                  <svg class="w-4 h-4 xl:w-3.5 xl:h-3.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                  </svg>
+                </button>
               </div>
-              <span class="px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">3 fotos</span>
+              <button
+                type="button"
+                data-fleet-open
+                class="inline-flex items-center text-xs xl:text-[11px] font-display font-extrabold text-[#0B2239] hover:text-[#133354] whitespace-nowrap shrink-0 cursor-pointer transition-colors py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100] rounded"
+              >
+                <span class="underline decoration-[#FFD100] decoration-2 underline-offset-4">Ver ficha técnica →</span>
+              </button>
             </div>
-            <div class="relative z-10 p-4 pt-12">
-              <p class="font-display font-bold text-base text-white leading-snug drop-shadow">Unidad Chevrolet NKR para transporte de cuadrilla de personal</p>
-              <span class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#FFD100]">Ver ficha técnica →</span>
-            </div>
-          </button>
+          </article>
 
-          <button
-            type="button"
-            data-fleet-modal="bt50"
-            class="fleet-card reveal bg-[#0B2239] text-white rounded-xl border-b-4 border-b-[#FFD100] text-left flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+          <!-- Unidad 2: Camión Volteo Iveco -->
+          <article
+            data-fleet-unit="volteo"
+            data-fleet-idx="0"
+            class="fleet-carousel-card reveal group overflow-hidden rounded-xl bg-white text-[#0B2239] border border-[#DCE3EC] border-b-4 border-b-[#FFD100] flex flex-col shadow-sm"
           >
-            <img
-              src="/public/images/campo/bt50-1.jpg?v=3"
-              alt="Camioneta Mazda BT-50 rotulada SJPROFIT en estación de tanques petroleros"
-              loading="lazy"
-              class="fleet-bg-photo absolute inset-0 w-full h-full object-cover"
-              style="object-position: center 58%;"
-            />
-            <div class="fleet-photo-scrim absolute inset-0" aria-hidden="true"></div>
-            <div class="relative z-10 p-4 flex items-center justify-between">
-              <div class="w-9 h-9 rounded-lg bg-[#0B2239]/80 backdrop-blur-sm border border-[#FFD100]/50 text-[#FFD100] flex items-center justify-center">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
-                </svg>
+            <button
+              type="button"
+              data-fleet-open
+              aria-label="Ver ficha técnica de Camión Volteo Iveco"
+              class="fleet-photo-trigger relative aspect-[16/11] w-full bg-[#0B2239] overflow-hidden block text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+            >
+              <img
+                src="/public/images/campo/volteo-1.jpg?v=3"
+                alt="Camión Volteo Iveco descargando material granular en obra"
+                loading="lazy"
+                class="js-fleet-img w-full h-full object-cover"
+              />
+              <span class="js-fleet-counter absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold border border-[#FFD100]/45">1 / 3</span>
+              <div class="js-fleet-dots absolute bottom-2 inset-x-0 flex items-center justify-center gap-1.5 pointer-events-none" aria-hidden="true">
+                <span class="w-5 h-1.5 rounded-full bg-[#FFD100] shadow transition-all"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-white/65 shadow transition-all"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-white/65 shadow transition-all"></span>
               </div>
-              <span class="px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">3 fotos</span>
-            </div>
-            <div class="relative z-10 p-4 pt-12">
-              <p class="font-display font-bold text-base text-white leading-snug drop-shadow">Camioneta Mazda BT-50 4x2 y unidad de transporte de personal Chevrolet Express Van</p>
-              <span class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#FFD100]">Ver ficha técnica →</span>
-            </div>
-          </button>
+            </button>
 
-          <button
-            type="button"
-            data-fleet-modal="cuadrillas"
-            class="fleet-card reveal bg-[#0B2239] text-white rounded-xl border-b-4 border-b-[#FFD100] text-left flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
-          >
-            <img
-              src="/public/images/campo/cuadrilla-epps.jpg?v=3"
-              alt="Cuadrilla operativa dotada con EPP certificado y supervisión SIAHO"
-              loading="lazy"
-              class="fleet-bg-photo absolute inset-0 w-full h-full object-cover"
-              style="object-position: center 35%;"
-            />
-            <div class="fleet-photo-scrim absolute inset-0" aria-hidden="true"></div>
-            <div class="relative z-10 p-4 flex items-center justify-between">
-              <div class="w-9 h-9 rounded-lg bg-[#0B2239]/80 backdrop-blur-sm border border-[#FFD100]/50 text-[#FFD100] flex items-center justify-center">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
-                </svg>
+            <button
+              type="button"
+              data-fleet-open
+              class="p-3.5 pb-2.5 flex-1 flex flex-col justify-start text-left cursor-pointer focus:outline-none"
+            >
+              <p class="font-display font-bold text-[15px] xl:text-[14.5px] text-[#0B2239] leading-snug group-hover:text-[#133354] transition-colors">
+                Camión Volteo Iveco / Unidades de carga pesada
+              </p>
+              <p class="js-fleet-cap text-xs text-[#4A5B6E] mt-1.5 leading-snug line-clamp-2">
+                Descargando material granular
+              </p>
+            </button>
+
+            <div class="px-3 xl:px-2.5 pb-3 pt-2 border-t border-[#EEF2F6] flex items-center justify-between gap-1.5">
+              <div class="inline-flex items-center gap-1.5 xl:gap-1 shrink-0">
+                <button
+                  type="button"
+                  data-fleet-dir="-1"
+                  aria-label="Foto anterior de Camión Volteo Iveco"
+                  class="fleet-arrow-btn w-10 h-9 sm:w-9 sm:h-8 xl:w-7 xl:h-7 rounded-lg bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+                >
+                  <svg class="w-4 h-4 xl:w-3.5 xl:h-3.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  data-fleet-dir="1"
+                  aria-label="Siguiente foto de Camión Volteo Iveco"
+                  class="fleet-arrow-btn w-10 h-9 sm:w-9 sm:h-8 xl:w-7 xl:h-7 rounded-lg bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+                >
+                  <svg class="w-4 h-4 xl:w-3.5 xl:h-3.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                  </svg>
+                </button>
               </div>
-              <span class="px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">3 fotos</span>
+              <button
+                type="button"
+                data-fleet-open
+                class="inline-flex items-center text-xs xl:text-[11px] font-display font-extrabold text-[#0B2239] hover:text-[#133354] whitespace-nowrap shrink-0 cursor-pointer transition-colors py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100] rounded"
+              >
+                <span class="underline decoration-[#FFD100] decoration-2 underline-offset-4">Ver ficha técnica →</span>
+              </button>
             </div>
-            <div class="relative z-10 p-4 pt-12">
-              <p class="font-display font-bold text-base text-white leading-snug drop-shadow">Cuadrillas operativas dotadas con EPP certificado y supervisión SIAHO permanente.</p>
-              <span class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#FFD100]">Ver ficha técnica →</span>
+          </article>
+
+          <!-- Unidad 3: Chevrolet NKR -->
+          <article
+            data-fleet-unit="nkr"
+            data-fleet-idx="0"
+            class="fleet-carousel-card reveal group overflow-hidden rounded-xl bg-white text-[#0B2239] border border-[#DCE3EC] border-b-4 border-b-[#FFD100] flex flex-col shadow-sm"
+          >
+            <button
+              type="button"
+              data-fleet-open
+              aria-label="Ver ficha técnica de Unidad Chevrolet NKR"
+              class="fleet-photo-trigger relative aspect-[16/11] w-full bg-[#0B2239] overflow-hidden block text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+            >
+              <img
+                src="/public/images/campo/nkr-1.jpg?v=3"
+                alt="Unidad Chevrolet NKR rotulada SJPROFIT junto a cuadrilla y balancín petrolero"
+                loading="lazy"
+                class="js-fleet-img w-full h-full object-cover"
+                style="object-position: center 38%;"
+              />
+              <span class="js-fleet-counter absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold border border-[#FFD100]/45">1 / 3</span>
+              <div class="js-fleet-dots absolute bottom-2 inset-x-0 flex items-center justify-center gap-1.5 pointer-events-none" aria-hidden="true">
+                <span class="w-5 h-1.5 rounded-full bg-[#FFD100] shadow transition-all"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-white/65 shadow transition-all"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-white/65 shadow transition-all"></span>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              data-fleet-open
+              class="p-3.5 pb-2.5 flex-1 flex flex-col justify-start text-left cursor-pointer focus:outline-none"
+            >
+              <p class="font-display font-bold text-[15px] xl:text-[14.5px] text-[#0B2239] leading-snug group-hover:text-[#133354] transition-colors">
+                Unidad Chevrolet NKR para transporte de cuadrilla de personal
+              </p>
+              <p class="js-fleet-cap text-xs text-[#4A5B6E] mt-1.5 leading-snug line-clamp-2">
+                Rotulada SJPROFIT junto a balancín
+              </p>
+            </button>
+
+            <div class="px-3 xl:px-2.5 pb-3 pt-2 border-t border-[#EEF2F6] flex items-center justify-between gap-1.5">
+              <div class="inline-flex items-center gap-1.5 xl:gap-1 shrink-0">
+                <button
+                  type="button"
+                  data-fleet-dir="-1"
+                  aria-label="Foto anterior de Unidad Chevrolet NKR"
+                  class="fleet-arrow-btn w-10 h-9 sm:w-9 sm:h-8 xl:w-7 xl:h-7 rounded-lg bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+                >
+                  <svg class="w-4 h-4 xl:w-3.5 xl:h-3.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  data-fleet-dir="1"
+                  aria-label="Siguiente foto de Unidad Chevrolet NKR"
+                  class="fleet-arrow-btn w-10 h-9 sm:w-9 sm:h-8 xl:w-7 xl:h-7 rounded-lg bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+                >
+                  <svg class="w-4 h-4 xl:w-3.5 xl:h-3.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                  </svg>
+                </button>
+              </div>
+              <button
+                type="button"
+                data-fleet-open
+                class="inline-flex items-center text-xs xl:text-[11px] font-display font-extrabold text-[#0B2239] hover:text-[#133354] whitespace-nowrap shrink-0 cursor-pointer transition-colors py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100] rounded"
+              >
+                <span class="underline decoration-[#FFD100] decoration-2 underline-offset-4">Ver ficha técnica →</span>
+              </button>
             </div>
-          </button>
+          </article>
+
+          <!-- Unidad 4: Mazda BT-50 y Chevrolet Express Van -->
+          <article
+            data-fleet-unit="bt50"
+            data-fleet-idx="0"
+            class="fleet-carousel-card reveal group overflow-hidden rounded-xl bg-white text-[#0B2239] border border-[#DCE3EC] border-b-4 border-b-[#FFD100] flex flex-col shadow-sm"
+          >
+            <button
+              type="button"
+              data-fleet-open
+              aria-label="Ver ficha técnica de Camioneta Mazda BT-50 4x2 y Chevrolet Express Van"
+              class="fleet-photo-trigger relative aspect-[16/11] w-full bg-[#0B2239] overflow-hidden block text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+            >
+              <img
+                src="/public/images/campo/bt50-1.jpg?v=3"
+                alt="Camioneta Mazda BT-50 rotulada SJPROFIT en estación de tanques petroleros"
+                loading="lazy"
+                class="js-fleet-img w-full h-full object-cover"
+                style="object-position: center 58%;"
+              />
+              <span class="js-fleet-counter absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold border border-[#FFD100]/45">1 / 3</span>
+              <div class="js-fleet-dots absolute bottom-2 inset-x-0 flex items-center justify-center gap-1.5 pointer-events-none" aria-hidden="true">
+                <span class="w-5 h-1.5 rounded-full bg-[#FFD100] shadow transition-all"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-white/65 shadow transition-all"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-white/65 shadow transition-all"></span>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              data-fleet-open
+              class="p-3.5 pb-2.5 flex-1 flex flex-col justify-start text-left cursor-pointer focus:outline-none"
+            >
+              <p class="font-display font-bold text-[15px] xl:text-[14.5px] text-[#0B2239] leading-snug group-hover:text-[#133354] transition-colors">
+                Camioneta Mazda BT-50 4x2 y unidad de transporte de personal Chevrolet Express Van
+              </p>
+              <p class="js-fleet-cap text-xs text-[#4A5B6E] mt-1.5 leading-snug line-clamp-2">
+                Mazda BT-50 en estación de tanques
+              </p>
+            </button>
+
+            <div class="px-3 xl:px-2.5 pb-3 pt-2 border-t border-[#EEF2F6] flex items-center justify-between gap-1.5">
+              <div class="inline-flex items-center gap-1.5 xl:gap-1 shrink-0">
+                <button
+                  type="button"
+                  data-fleet-dir="-1"
+                  aria-label="Foto anterior de Camioneta Mazda BT-50"
+                  class="fleet-arrow-btn w-10 h-9 sm:w-9 sm:h-8 xl:w-7 xl:h-7 rounded-lg bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+                >
+                  <svg class="w-4 h-4 xl:w-3.5 xl:h-3.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  data-fleet-dir="1"
+                  aria-label="Siguiente foto de Camioneta Mazda BT-50"
+                  class="fleet-arrow-btn w-10 h-9 sm:w-9 sm:h-8 xl:w-7 xl:h-7 rounded-lg bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+                >
+                  <svg class="w-4 h-4 xl:w-3.5 xl:h-3.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                  </svg>
+                </button>
+              </div>
+              <button
+                type="button"
+                data-fleet-open
+                class="inline-flex items-center text-xs xl:text-[11px] font-display font-extrabold text-[#0B2239] hover:text-[#133354] whitespace-nowrap shrink-0 cursor-pointer transition-colors py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100] rounded"
+              >
+                <span class="underline decoration-[#FFD100] decoration-2 underline-offset-4">Ver ficha técnica →</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Unidad 5: Cuadrillas operativas SIAHO -->
+          <article
+            data-fleet-unit="cuadrillas"
+            data-fleet-idx="0"
+            class="fleet-carousel-card reveal group overflow-hidden rounded-xl bg-white text-[#0B2239] border border-[#DCE3EC] border-b-4 border-b-[#FFD100] flex flex-col shadow-sm"
+          >
+            <button
+              type="button"
+              data-fleet-open
+              aria-label="Ver ficha técnica de Cuadrillas operativas SIAHO"
+              class="fleet-photo-trigger relative aspect-[16/11] w-full bg-[#0B2239] overflow-hidden block text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+            >
+              <img
+                src="/public/images/campo/cuadrilla-epps.jpg?v=3"
+                alt="Cuadrilla operativa dotada con EPP certificado y supervisión SIAHO"
+                loading="lazy"
+                class="js-fleet-img w-full h-full object-cover"
+                style="object-position: center 35%;"
+              />
+              <span class="js-fleet-counter absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold border border-[#FFD100]/45">1 / 3</span>
+              <div class="js-fleet-dots absolute bottom-2 inset-x-0 flex items-center justify-center gap-1.5 pointer-events-none" aria-hidden="true">
+                <span class="w-5 h-1.5 rounded-full bg-[#FFD100] shadow transition-all"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-white/65 shadow transition-all"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-white/65 shadow transition-all"></span>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              data-fleet-open
+              class="p-3.5 pb-2.5 flex-1 flex flex-col justify-start text-left cursor-pointer focus:outline-none"
+            >
+              <p class="font-display font-bold text-[15px] xl:text-[14.5px] text-[#0B2239] leading-snug group-hover:text-[#133354] transition-colors">
+                Cuadrillas operativas dotadas con EPP certificado y supervisión SIAHO permanente.
+              </p>
+              <p class="js-fleet-cap text-xs text-[#4A5B6E] mt-1.5 leading-snug line-clamp-2">
+                Uniformada con EPP y desmalezadoras
+              </p>
+            </button>
+
+            <div class="px-3 xl:px-2.5 pb-3 pt-2 border-t border-[#EEF2F6] flex items-center justify-between gap-1.5">
+              <div class="inline-flex items-center gap-1.5 xl:gap-1 shrink-0">
+                <button
+                  type="button"
+                  data-fleet-dir="-1"
+                  aria-label="Foto anterior de Cuadrillas operativas SIAHO"
+                  class="fleet-arrow-btn w-10 h-9 sm:w-9 sm:h-8 xl:w-7 xl:h-7 rounded-lg bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+                >
+                  <svg class="w-4 h-4 xl:w-3.5 xl:h-3.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  data-fleet-dir="1"
+                  aria-label="Siguiente foto de Cuadrillas operativas SIAHO"
+                  class="fleet-arrow-btn w-10 h-9 sm:w-9 sm:h-8 xl:w-7 xl:h-7 rounded-lg bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+                >
+                  <svg class="w-4 h-4 xl:w-3.5 xl:h-3.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                  </svg>
+                </button>
+              </div>
+              <button
+                type="button"
+                data-fleet-open
+                class="inline-flex items-center text-xs xl:text-[11px] font-display font-extrabold text-[#0B2239] hover:text-[#133354] whitespace-nowrap shrink-0 cursor-pointer transition-colors py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100] rounded"
+              >
+                <span class="underline decoration-[#FFD100] decoration-2 underline-offset-4">Ver ficha técnica →</span>
+              </button>
+            </div>
+          </article>
         </div>
 
         <!-- Galería Fotográfica de Campo (15 Fotos Reales con Filtros y Visor Ampliado) -->
@@ -1553,6 +1783,6 @@
     <span class="hidden sm:inline">WhatsApp</span>
   </a>
 
-  <script src="app.js?v=15" defer></script>
+  <script src="app.js?v=16" defer></script>
 </body>
 </html>

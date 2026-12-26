@@ -210,9 +210,9 @@
         'Carga de material granular y soporte directo en frentes de obra en Guárico y Anzoátegui.',
       ],
       fotos: [
-        { src: '/public/images/campo/cat-campo-1.jpg?v=3', caption: 'Retroexcavadora Caterpillar operando en movimiento de tierra junto a patio de tanques' },
-        { src: '/public/images/campo/saneamiento-cat.jpg?v=3', caption: 'Retroexcavadora Caterpillar cargando Camión Volteo Iveco en campo petrolero' },
-        { src: '/public/images/campo/cat-campo-3.jpg?v=3', caption: 'Retroexcavadora Caterpillar rotulada SJPROFIT en convoy junto al Volteo Iveco' },
+        { src: '/public/images/campo/cat-campo-1.jpg?v=3', pos: 'center 52%', short: 'Operando junto a patio de tanques', caption: 'Retroexcavadora Caterpillar operando en movimiento de tierra junto a patio de tanques' },
+        { src: '/public/images/campo/saneamiento-cat.jpg?v=3', pos: 'center center', short: 'Cargando Camión Volteo Iveco en campo', caption: 'Retroexcavadora Caterpillar cargando Camión Volteo Iveco en campo petrolero' },
+        { src: '/public/images/campo/cat-campo-3.jpg?v=3', pos: 'center center', short: 'Rotulada SJPROFIT en convoy con Volteo', caption: 'Retroexcavadora Caterpillar rotulada SJPROFIT en convoy junto al Volteo Iveco' },
       ],
       servicioRelacionado: 'Alquiler de Maquinaria Pesada, Transporte y Soporte Logístico',
     },
@@ -226,9 +226,9 @@
         'Operación bajo inspecciones preoperacionales y protocolos SIAHO vigentes.',
       ],
       fotos: [
-        { src: '/public/images/campo/volteo-1.jpg?v=3', caption: 'Camión Volteo Iveco descargando material granular en frente de obra' },
-        { src: '/public/images/campo/volteo-2.jpg?v=3', caption: 'Camión Volteo Iveco en descarga supervisada bajo control SIAHO' },
-        { src: '/public/images/campo/volteo-3.jpg?v=3', caption: 'Camión Volteo Iveco desplegado junto a maquinaria y personal operativo en campo' },
+        { src: '/public/images/campo/volteo-1.jpg?v=3', pos: 'center center', short: 'Descargando material granular', caption: 'Camión Volteo Iveco descargando material granular en frente de obra' },
+        { src: '/public/images/campo/volteo-2.jpg?v=3', pos: 'center center', short: 'Descarga supervisada bajo control SIAHO', caption: 'Camión Volteo Iveco en descarga supervisada bajo control SIAHO' },
+        { src: '/public/images/campo/volteo-3.jpg?v=3', pos: 'center center', short: 'Desplegado junto a maquinaria en campo', caption: 'Camión Volteo Iveco desplegado junto a maquinaria y personal operativo en campo' },
       ],
       servicioRelacionado: 'Alquiler de Maquinaria Pesada, Transporte y Soporte Logístico',
     },
@@ -242,9 +242,9 @@
         'Identificación corporativa SJ PROFIT, C.A. y cumplimiento de normativa de transporte en áreas petroleras.',
       ],
       fotos: [
-        { src: '/public/images/campo/nkr-1.jpg?v=3', caption: 'Unidad Chevrolet NKR rotulada SJPROFIT junto a la cuadrilla y balancín petrolero' },
-        { src: '/public/images/campo/cuadrilla-nkr.jpg?v=3', caption: 'Cuadrilla operativa reunida junto a la unidad NKR antes del inicio de faena' },
-        { src: '/public/images/campo/nkr-2.jpg?v=3', caption: 'Unidad Chevrolet NKR de transporte de personal rotulada con identidad oficial' },
+        { src: '/public/images/campo/nkr-1.jpg?v=3', pos: 'center 38%', short: 'Rotulada SJPROFIT junto a balancín', caption: 'Unidad Chevrolet NKR rotulada SJPROFIT junto a la cuadrilla y balancín petrolero' },
+        { src: '/public/images/campo/cuadrilla-nkr.jpg?v=3', pos: 'center center', short: 'Cuadrilla reunida antes de inicio de faena', caption: 'Cuadrilla operativa reunida junto a la unidad NKR antes del inicio de faena' },
+        { src: '/public/images/campo/nkr-2.jpg?v=3', pos: 'center center', short: 'Unidad NKR con identidad oficial', caption: 'Unidad Chevrolet NKR de transporte de personal rotulada con identidad oficial' },
       ],
       servicioRelacionado: 'Alquiler de Maquinaria Pesada, Transporte y Soporte Logístico',
     },
@@ -258,9 +258,9 @@
         'Soporte ágil de suministros y respuesta inmediata ante requerimientos contractuales.',
       ],
       fotos: [
-        { src: '/public/images/campo/bt50-1.jpg?v=3', caption: 'Camioneta Mazda BT-50 rotulada SJPROFIT en estación de tanques petroleros' },
-        { src: '/public/images/campo/bt50-2.jpg?v=3', caption: 'Vista trasera y lateral de Mazda BT-50 con identificación corporativa y cenefa vial' },
-        { src: '/public/images/campo/bt50-3.jpg?v=3', caption: 'Camioneta Mazda BT-50 rotulada SJPROFIT en patio operacional petrolero', fit: 'contain', pos: 'center 40%' },
+        { src: '/public/images/campo/bt50-1.jpg?v=3', pos: 'center 58%', short: 'Mazda BT-50 en estación de tanques', caption: 'Camioneta Mazda BT-50 rotulada SJPROFIT en estación de tanques petroleros' },
+        { src: '/public/images/campo/bt50-2.jpg?v=3', pos: 'center center', short: 'Vista lateral con cenefa corporativa', caption: 'Vista trasera y lateral de Mazda BT-50 con identificación corporativa y cenefa vial' },
+        { src: '/public/images/campo/bt50-3.jpg?v=3', short: 'En patio operacional petrolero', caption: 'Camioneta Mazda BT-50 rotulada SJPROFIT en patio operacional petrolero', fit: 'contain', pos: 'center 40%' },
       ],
       servicioRelacionado: 'Alquiler de Maquinaria Pesada, Transporte y Soporte Logístico',
     },
@@ -274,9 +274,9 @@
         'Supervisión técnica y ambiental permanente para garantizar calidad, puntualidad y cumplimiento normativo.',
       ],
       fotos: [
-        { src: '/public/images/campo/cuadrilla-epps.jpg?v=3', caption: 'Cuadrilla operativa uniformada con EPP certificado y desmalezadoras listas para jornada', pos: 'center 35%' },
-        { src: '/public/images/campo/cuadrilla-charla-siaho.jpg?v=3', caption: 'Charla diaria de seguridad SIAHO y Análisis de Riesgos en el Trabajo (ART) en campo' },
-        { src: '/public/images/campo/cuadrilla-3.jpg?v=3', caption: 'Personal operativo junto a unidad Mazda BT-50 en inspección de área operacional' },
+        { src: '/public/images/campo/cuadrilla-epps.jpg?v=3', short: 'Uniformada con EPP y desmalezadoras', caption: 'Cuadrilla operativa uniformada con EPP certificado y desmalezadoras listas para jornada', pos: 'center 35%' },
+        { src: '/public/images/campo/cuadrilla-charla-siaho.jpg?v=3', pos: 'center center', short: 'Charla diaria de seguridad SIAHO y ART', caption: 'Charla diaria de seguridad SIAHO y Análisis de Riesgos en el Trabajo (ART) en campo' },
+        { src: '/public/images/campo/cuadrilla-3.jpg?v=3', pos: 'center center', short: 'Inspección operativa junto a BT-50', caption: 'Personal operativo junto a unidad Mazda BT-50 en inspección de área operacional' },
       ],
       servicioRelacionado: 'Saneamiento Ambiental y Manejo de Desechos Peligrosos',
     },
@@ -422,106 +422,196 @@
     });
   });
 
-  // Tarjetas de Flota → Drawer Ficha Técnica con Galería Interactiva de Fotos Reales
-  document.querySelectorAll('[data-fleet-modal]').forEach((card) => {
-    card.addEventListener('click', () => {
-      const key = card.dataset.fleetModal;
-      const f = FLOTA_DATA[key];
-      if (!f) return;
+  // Tarjetas de Flota → Carrusel Directo de 3 Fotos + Drawer Ficha Técnica (Imagen, Título o Enlace)
+  function openFleetModal(key, initialIdx = 0) {
+    const f = FLOTA_DATA[key];
+    if (!f) return;
 
-      const fotos = f.fotos || [];
-      const firstPhoto = fotos[0];
-      const thumbsHtml = fotos
-        .map(
-          (ph, idx) => `
-            <button
-              type="button"
-              data-fleet-thumb="${idx}"
-              class="fleet-thumb ${idx === 0 ? 'is-active' : ''} rounded-lg overflow-hidden border-2 ${idx === 0 ? 'border-[#FFD100]' : 'border-transparent'} bg-[#0B2239] aspect-[16/10] focus:outline-none"
-              aria-label="Ver fotografía ${idx + 1} de ${f.titulo}"
-            >
-              <img src="${ph.src}" alt="${ph.caption}" class="w-full h-full object-cover" style="object-position: ${ph.pos || 'center'};" />
-            </button>
-          `
-        )
-        .join('');
+    const fotos = f.fotos || [];
+    const startIdx = fotos.length ? ((initialIdx % fotos.length) + fotos.length) % fotos.length : 0;
+    const activePhoto = fotos[startIdx];
+    const thumbsHtml = fotos
+      .map(
+        (ph, idx) => `
+          <button
+            type="button"
+            data-fleet-thumb="${idx}"
+            class="fleet-thumb ${idx === startIdx ? 'is-active' : ''} rounded-lg overflow-hidden border-2 ${idx === startIdx ? 'border-[#FFD100]' : 'border-transparent'} bg-[#0B2239] aspect-[16/10] focus:outline-none"
+            aria-label="Ver fotografía ${idx + 1} de ${f.titulo}"
+          >
+            <img src="${ph.src}" alt="${ph.caption}" class="w-full h-full object-cover" style="object-position: ${ph.pos || 'center'};" />
+          </button>
+        `
+      )
+      .join('');
 
-      const mainImgBaseClass = firstPhoto && firstPhoto.fit === 'contain'
-        ? 'w-full h-72 sm:h-80 object-contain bg-[#071728]'
-        : 'w-full h-56 sm:h-64 object-cover';
+    const mainImgBaseClass = activePhoto && activePhoto.fit === 'contain'
+      ? 'w-full h-72 sm:h-80 object-contain bg-[#071728]'
+      : 'w-full h-56 sm:h-64 object-cover';
 
-      const photoBlock = firstPhoto
-        ? `<div class="space-y-2.5">
-             <div class="rounded-xl overflow-hidden border border-[#DCE3EC] bg-[#0B2239]">
-               <img id="fleet-main-img" src="${firstPhoto.src}" alt="${firstPhoto.caption}" class="${mainImgBaseClass}" style="object-position: ${firstPhoto.pos || 'center'};" />
-               <p id="fleet-main-caption" class="px-4 py-2.5 text-xs text-slate-200 bg-[#0B2239] text-left">${firstPhoto.caption}</p>
-             </div>
-             ${fotos.length > 1 ? `<div class="grid grid-cols-3 gap-2">${thumbsHtml}</div>` : ''}
-           </div>`
-        : '';
+    const photoBlock = activePhoto
+      ? `<div class="space-y-2.5">
+           <div class="rounded-xl overflow-hidden border border-[#DCE3EC] bg-[#0B2239]">
+             <img id="fleet-main-img" src="${activePhoto.src}" alt="${activePhoto.caption}" class="${mainImgBaseClass}" style="object-position: ${activePhoto.pos || 'center'};" />
+             <p id="fleet-main-caption" class="px-4 py-2.5 text-xs text-slate-200 bg-[#0B2239] text-left">${activePhoto.caption}</p>
+           </div>
+           ${fotos.length > 1 ? `<div class="grid grid-cols-3 gap-2">${thumbsHtml}</div>` : ''}
+         </div>`
+      : '';
 
-      const appsHtml = f.aplicaciones
-        .map(
-          (item) =>
-            `<li class="flex items-start gap-2.5 text-sm text-[#233447] text-left">
-              <span class="w-2 h-2 rounded-full bg-[#FFD100] mt-2 shrink-0"></span>
-              <span>${item}</span>
-            </li>`
-        )
-        .join('');
+    const appsHtml = f.aplicaciones
+      .map(
+        (item) =>
+          `<li class="flex items-start gap-2.5 text-sm text-[#233447] text-left">
+            <span class="w-2 h-2 rounded-full bg-[#FFD100] mt-2 shrink-0"></span>
+            <span>${item}</span>
+          </li>`
+      )
+      .join('');
 
-      openModal({
-        tag: f.etiqueta,
-        title: f.titulo,
-        bodyHtml: `
-          <div class="space-y-5 text-left">
-            ${photoBlock}
-            <p class="text-sm sm:text-base text-[#233447] leading-relaxed sj-justify">${f.resumen}</p>
-            <div class="bg-[#F4F6F9] rounded-xl p-5 border border-[#DCE3EC]">
-              <h4 class="font-display font-bold text-base text-[#0B2239] mb-3 uppercase tracking-wide">Aplicación en Campo</h4>
-              <ul class="space-y-2.5">${appsHtml}</ul>
-            </div>
+    openModal({
+      tag: f.etiqueta,
+      title: f.titulo,
+      bodyHtml: `
+        <div class="space-y-5 text-left">
+          ${photoBlock}
+          <p class="text-sm sm:text-base text-[#233447] leading-relaxed sj-justify">${f.resumen}</p>
+          <div class="bg-[#F4F6F9] rounded-xl p-5 border border-[#DCE3EC]">
+            <h4 class="font-display font-bold text-base text-[#0B2239] mb-3 uppercase tracking-wide">Aplicación en Campo</h4>
+            <ul class="space-y-2.5">${appsHtml}</ul>
           </div>
-        `,
-        footerHtml: `
-          <button type="button" id="modal-fleet-quote" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-[#FFD100] hover:bg-[#E6BC00] text-[#0B2239] font-display font-extrabold text-sm uppercase tracking-wide shadow-sm transition-colors">
-            <span>Consultar disponibilidad / cotizar</span>
-          </button>
-          <button type="button" id="modal-secondary-close" class="w-full sm:w-auto px-5 py-3 rounded-md border border-[#DCE3EC] bg-white hover:bg-[#F4F6F9] text-[#0B2239] font-semibold text-sm transition-colors">
-            Cerrar
-          </button>
-        `,
-      });
+        </div>
+      `,
+      footerHtml: `
+        <button type="button" id="modal-fleet-quote" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-[#FFD100] hover:bg-[#E6BC00] text-[#0B2239] font-display font-extrabold text-sm uppercase tracking-wide shadow-sm transition-colors">
+          <span>Consultar disponibilidad / cotizar</span>
+        </button>
+        <button type="button" id="modal-secondary-close" class="w-full sm:w-auto px-5 py-3 rounded-md border border-[#DCE3EC] bg-white hover:bg-[#F4F6F9] text-[#0B2239] font-semibold text-sm transition-colors">
+          Cerrar
+        </button>
+      `,
+    });
 
-      const mainImg = document.getElementById('fleet-main-img');
-      const mainCap = document.getElementById('fleet-main-caption');
-      const thumbBtns = Array.from(document.querySelectorAll('[data-fleet-thumb]'));
-      thumbBtns.forEach((tb) => {
-        tb.addEventListener('click', () => {
-          const idx = Number(tb.dataset.fleetThumb);
-          const ph = fotos[idx];
-          if (!ph || !mainImg) return;
-          mainImg.src = ph.src;
-          mainImg.alt = ph.caption;
-          mainImg.className = ph.fit === 'contain'
-            ? 'w-full h-72 sm:h-80 object-contain bg-[#071728]'
-            : 'w-full h-56 sm:h-64 object-cover';
-          mainImg.style.objectPosition = ph.pos || 'center';
-          if (mainCap) mainCap.textContent = ph.caption;
-          thumbBtns.forEach((b) => {
-            const active = b === tb;
-            b.classList.toggle('is-active', active);
-            b.classList.toggle('border-[#FFD100]', active);
-            b.classList.toggle('border-transparent', !active);
-          });
+    const mainImg = document.getElementById('fleet-main-img');
+    const mainCap = document.getElementById('fleet-main-caption');
+    const thumbBtns = Array.from(document.querySelectorAll('[data-fleet-thumb]'));
+    thumbBtns.forEach((tb) => {
+      tb.addEventListener('click', () => {
+        const idx = Number(tb.dataset.fleetThumb);
+        const ph = fotos[idx];
+        if (!ph || !mainImg) return;
+        mainImg.src = ph.src;
+        mainImg.alt = ph.caption;
+        mainImg.className = ph.fit === 'contain'
+          ? 'w-full h-72 sm:h-80 object-contain bg-[#071728]'
+          : 'w-full h-56 sm:h-64 object-cover';
+        mainImg.style.objectPosition = ph.pos || 'center';
+        if (mainCap) mainCap.textContent = ph.caption;
+        thumbBtns.forEach((b) => {
+          const active = b === tb;
+          b.classList.toggle('is-active', active);
+          b.classList.toggle('border-[#FFD100]', active);
+          b.classList.toggle('border-transparent', !active);
         });
       });
-
-      const fleetCta = document.getElementById('modal-fleet-quote');
-      if (fleetCta) fleetCta.addEventListener('click', () => goToQuoteWithService(f.servicioRelacionado));
-      const secClose = document.getElementById('modal-secondary-close');
-      if (secClose) secClose.addEventListener('click', closeModal);
     });
+
+    const fleetCta = document.getElementById('modal-fleet-quote');
+    if (fleetCta) fleetCta.addEventListener('click', () => goToQuoteWithService(f.servicioRelacionado));
+    const secClose = document.getElementById('modal-secondary-close');
+    if (secClose) secClose.addEventListener('click', closeModal);
+  }
+
+  function updateFleetCardPhoto(card, nextIdx) {
+    const key = card.dataset.fleetUnit;
+    const f = FLOTA_DATA[key];
+    if (!f || !f.fotos || !f.fotos.length) return;
+
+    const total = f.fotos.length;
+    const idx = ((nextIdx % total) + total) % total;
+    card.dataset.fleetIdx = String(idx);
+    const ph = f.fotos[idx];
+
+    const img = card.querySelector('.js-fleet-img');
+    if (img) {
+      img.style.opacity = '0.45';
+      setTimeout(() => {
+        img.src = ph.src;
+        img.alt = ph.caption;
+        img.style.objectPosition = ph.pos || 'center';
+        img.style.opacity = '1';
+      }, 90);
+    }
+
+    const counter = card.querySelector('.js-fleet-counter');
+    if (counter) counter.textContent = `${idx + 1} / ${total}`;
+
+    const cap = card.querySelector('.js-fleet-cap');
+    if (cap) cap.textContent = ph.short || ph.caption;
+
+    const dots = card.querySelectorAll('.js-fleet-dots span');
+    dots.forEach((dot, i) => {
+      if (i === idx) {
+        dot.classList.remove('w-1.5', 'bg-white/65');
+        dot.classList.add('w-5', 'bg-[#FFD100]');
+      } else {
+        dot.classList.remove('w-5', 'bg-[#FFD100]');
+        dot.classList.add('w-1.5', 'bg-white/65');
+      }
+    });
+  }
+
+  document.querySelectorAll('.fleet-carousel-card[data-fleet-unit]').forEach((card) => {
+    const key = card.dataset.fleetUnit;
+
+    card.querySelectorAll('[data-fleet-dir]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const cur = parseInt(card.dataset.fleetIdx || '0', 10);
+        const dir = parseInt(btn.dataset.fleetDir, 10);
+        updateFleetCardPhoto(card, cur + dir);
+      });
+    });
+
+    // Deslizamiento táctil (swipe) en celular sobre la fotografía
+    let touchStartX = null;
+    let didSwipe = false;
+    const photoTrigger = card.querySelector('.fleet-photo-trigger');
+    if (photoTrigger) {
+      photoTrigger.addEventListener('touchstart', (e) => {
+        touchStartX = e.touches[0].clientX;
+        didSwipe = false;
+      }, { passive: true });
+      photoTrigger.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 36) {
+          didSwipe = true;
+          const cur = parseInt(card.dataset.fleetIdx || '0', 10);
+          updateFleetCardPhoto(card, cur + (dx < 0 ? 1 : -1));
+          setTimeout(() => { didSwipe = false; }, 250);
+        }
+      }, { passive: true });
+      photoTrigger.addEventListener('click', (e) => {
+        if (didSwipe) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+        }
+      }, true);
+    }
+
+    card.querySelectorAll('[data-fleet-open]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const cur = parseInt(card.dataset.fleetIdx || '0', 10);
+        openFleetModal(key, cur);
+      });
+    });
+  });
+
+  // Compatibilidad con botones simples [data-fleet-modal]
+  document.querySelectorAll('[data-fleet-modal]').forEach((card) => {
+    card.addEventListener('click', () => openFleetModal(card.dataset.fleetModal, 0));
   });
 
   // Tarjetas de Nosotros → 3 Modales (Misión y Visión / Valores / Políticas SIAHO y Calidad)
