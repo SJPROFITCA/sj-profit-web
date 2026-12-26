@@ -19,6 +19,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
+  touch-action: manipulation;
 }
 
 body {
@@ -27,6 +28,12 @@ body {
   background-color: var(--sj-white);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  touch-action: manipulation;
+}
+
+button,
+a {
+  touch-action: manipulation;
 }
 
 body.modal-open {
@@ -363,6 +370,7 @@ body.modal-open {
 /* Tarjetas de Flota con Carrusel Directo de 3 Fotos (Variante B) */
 .fleet-carousel-card {
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  touch-action: manipulation;
 }
 
 .fleet-carousel-card:hover {
@@ -374,13 +382,17 @@ body.modal-open {
   transition: opacity 0.2s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.fleet-carousel-card .fleet-photo-trigger:hover .js-fleet-img {
-  transform: scale(1.05);
+@media (hover: hover) {
+  .fleet-carousel-card .fleet-photo-trigger:hover .js-fleet-img {
+    transform: scale(1.05);
+  }
 }
 
 .fleet-arrow-btn {
   user-select: none;
+  -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   cursor: pointer;
 }
 
