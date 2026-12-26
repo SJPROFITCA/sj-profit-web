@@ -334,7 +334,7 @@
       if (mailBtn) {
         const subj = `Solicitud de Cotización — ${serviceValue}`;
         const body = `Estimados SJ PROFIT, C.A.,\n\nDeseo solicitar información o cotización sobre la línea de servicio: ${serviceValue}.\n\nSaludos cordiales.`;
-        mailBtn.href = `mailto:sjprofit2025@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+        mailBtn.href = `mailto:administracion@sjprofit.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
       }
     }
     const contactoSection = document.getElementById('contacto');
