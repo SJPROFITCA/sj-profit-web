@@ -4,14 +4,14 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "sjprofit.com"
         }
       ],
-      "destination": "https://www.sjprofit.com/:path*",
+      "destination": "https://www.sjprofit.com/$1",
       "permanent": true
     }
   ],
