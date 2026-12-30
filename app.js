@@ -920,7 +920,7 @@
     function buildTooltipHtml(sede) {
       return `
         <div class="sj-map-marker-wrap">
-          <img src="/public/images/isotipo-sjprofit.png" alt="SJ PROFIT" class="sj-map-marker-logo" />
+          <img src="/public/images/isotipo-sjprofit.png?v=2" alt="SJ PROFIT" class="sj-map-marker-logo" />
           <div class="sj-map-marker-pill">
             <div class="sj-map-marker-title">${sede.line1}</div>
             <div class="sj-map-marker-sub">${sede.line2}</div>
