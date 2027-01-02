@@ -107,91 +107,91 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
 
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body class="bg-white text-[#102030] antialiased">
 
   <!-- =======================================================================
-       HEADER FIJO — NUEVO ORDEN DE NAVEGACIÓN
+       HEADER FLOTANTE TIPO CÁPSULA CON MORPHING AL SCROLL (AZUL MARINO CRISTAL)
        ======================================================================= -->
-  <header id="site-header" class="site-header fixed top-0 inset-x-0 z-50 border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="header-inner flex items-center justify-between h-20">
-        <!-- Logo Corporativo -->
-        <a href="#inicio" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100] rounded" aria-label="SJ PROFIT, C.A. — Ir al inicio">
-          <img
-            src="/public/images/logo-sjprofit.png?v=2"
-            alt="Logotipo oficial SJ PROFIT, C.A. — RIF J-50720637-8"
-            class="header-logo h-12 sm:h-14 w-auto object-contain"
-          />
-          <span class="sr-only">SJ PROFIT, C.A.</span>
+  <header id="site-header" class="sj-pill-shell">
+    <div class="sj-pill-bar">
+      <!-- Logo 3D Corporativo -->
+      <a href="#inicio" class="sj-pill-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100] rounded-full" aria-label="SJ PROFIT, C.A. — Ir al inicio">
+        <img
+          src="/public/images/logo-sjprofit.png?v=2"
+          alt="Logotipo oficial SJ PROFIT, C.A. — RIF J-50720637-8"
+          class="sj-pill-logo"
+        />
+        <span class="sr-only">SJ PROFIT, C.A.</span>
+      </a>
+
+      <!-- Navegación Escritorio (abierta arriba, se contrae en cápsula al bajar > 85px) -->
+      <nav class="sj-pill-nav" aria-label="Navegación principal">
+        <a href="#inicio" class="sj-pill-link is-active" data-pill-link>Inicio</a>
+        <a href="#servicios" class="sj-pill-link" data-pill-link>Servicios</a>
+        <a href="#flota" class="sj-pill-link" data-pill-link>Flota</a>
+        <a href="#trayectoria" class="sj-pill-link" data-pill-link>Trayectoria</a>
+        <a href="#nosotros" class="sj-pill-link" data-pill-link>Nosotros</a>
+        <a href="#sedes" class="sj-pill-link" data-pill-link>Sedes</a>
+        <a href="#contacto" class="sj-pill-link" data-pill-link>Contacto</a>
+      </nav>
+
+      <!-- Indicador compacto de sección activa (visible al contraerse con scroll) -->
+      <div class="sj-pill-section-chip" aria-live="polite">
+        <span class="sj-pill-dot" aria-hidden="true"></span>
+        <span id="sj-pill-active-label">Inicio</span>
+      </div>
+
+      <!-- Acciones derecha: CTA + Botón Menú -->
+      <div class="sj-pill-actions">
+        <a href="#contacto" class="sj-pill-cta">
+          <span>Cotizar</span>
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
         </a>
 
-        <!-- Navegación Escritorio (Orden exacto: Inicio, Servicios, Flota, Trayectoria, Nosotros, Sedes, Contacto) -->
-        <nav class="hidden xl:flex items-center gap-7" aria-label="Navegación principal">
-          <a href="#inicio" class="nav-link is-active text-sm font-medium text-white hover:text-[#FFD100]">Inicio</a>
-          <a href="#servicios" class="nav-link text-sm font-medium text-slate-200 hover:text-[#FFD100]">Servicios</a>
-          <a href="#flota" class="nav-link text-sm font-medium text-slate-200 hover:text-[#FFD100]">Flota y Capacidad</a>
-          <a href="#trayectoria" class="nav-link text-sm font-medium text-slate-200 hover:text-[#FFD100]">Trayectoria</a>
-          <a href="#nosotros" class="nav-link text-sm font-medium text-slate-200 hover:text-[#FFD100]">Nosotros</a>
-          <a href="#sedes" class="nav-link text-sm font-medium text-slate-200 hover:text-[#FFD100]">Sedes</a>
-          <a href="#contacto" class="nav-link text-sm font-medium text-slate-200 hover:text-[#FFD100]">Contacto</a>
-        </nav>
+        <button
+          id="sj-pill-menu-btn"
+          type="button"
+          class="sj-pill-menu-btn focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+          aria-expanded="false"
+          aria-controls="sj-pill-dropdown"
+          aria-label="Abrir menú de secciones"
+        >
+          <svg id="sj-pill-ico-open" class="w-4 h-4 text-[#FFD100] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+          <svg id="sj-pill-ico-close" class="w-4 h-4 text-[#FFD100] shrink-0 hidden" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+          <span>Menú</span>
+        </button>
+      </div>
 
-        <!-- Botón CTA y Menú Móvil -->
-        <div class="flex items-center gap-3">
-          <a
-            href="#contacto"
-            class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#FFD100] hover:bg-[#E6BC00] text-[#0B2239] font-display font-bold text-sm tracking-wide uppercase shadow-sm transition-colors"
-          >
-            <span>Solicitar Cotización</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-            </svg>
-          </a>
-
-          <button
-            id="mobile-menu-btn"
-            type="button"
-            class="xl:hidden inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg bg-[#102B46] border border-[#FFD100]/80 text-white hover:border-[#FFD100] font-display font-bold text-xs sm:text-sm uppercase tracking-wider focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100] transition-colors"
-            aria-controls="mobile-menu"
-            aria-expanded="false"
-            aria-label="Abrir menú de secciones"
-          >
-            <svg id="menu-icon-open" class="w-5 h-5 shrink-0 text-[#FFD100]" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-            </svg>
-            <svg id="menu-icon-close" class="w-5 h-5 shrink-0 text-[#FFD100] hidden" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-            <span class="inline-flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#FFD100]"></span>
-              <span>Secciones</span>
-              <svg id="menu-chevron" class="w-3.5 h-3.5 text-[#FFD100] transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-              </svg>
-            </span>
-          </button>
-        </div>
+      <!-- Línea fina dorada de progreso de scroll dentro de la cápsula -->
+      <div class="sj-pill-progress-wrap" aria-hidden="true">
+        <div id="scroll-progress-bar" class="sj-pill-progress-fill"></div>
       </div>
     </div>
 
-    <!-- Menú Desplegable Horizontal de Secciones -->
-    <div id="mobile-menu" class="hidden xl:hidden bg-[#071728]/95 backdrop-blur-md border-t border-[#FFD100]/30 shadow-xl">
-      <nav aria-label="Secciones del sitio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-center gap-2">
-        <a href="#inicio" class="mobile-nav-btn is-active px-3.5 py-1.5 rounded-md bg-white/[0.06] border border-white/15 text-xs sm:text-sm font-medium text-white hover:border-[#FFD100] hover:text-[#FFD100] whitespace-nowrap transition-colors">Inicio</a>
-        <a href="#servicios" class="mobile-nav-btn px-3.5 py-1.5 rounded-md bg-white/[0.06] border border-white/15 text-xs sm:text-sm font-medium text-slate-200 hover:border-[#FFD100] hover:text-[#FFD100] whitespace-nowrap transition-colors">Servicios</a>
-        <a href="#flota" class="mobile-nav-btn px-3.5 py-1.5 rounded-md bg-white/[0.06] border border-white/15 text-xs sm:text-sm font-medium text-slate-200 hover:border-[#FFD100] hover:text-[#FFD100] whitespace-nowrap transition-colors">Flota y Capacidad</a>
-        <a href="#trayectoria" class="mobile-nav-btn px-3.5 py-1.5 rounded-md bg-white/[0.06] border border-white/15 text-xs sm:text-sm font-medium text-slate-200 hover:border-[#FFD100] hover:text-[#FFD100] whitespace-nowrap transition-colors">Trayectoria</a>
-        <a href="#nosotros" class="mobile-nav-btn px-3.5 py-1.5 rounded-md bg-white/[0.06] border border-white/15 text-xs sm:text-sm font-medium text-slate-200 hover:border-[#FFD100] hover:text-[#FFD100] whitespace-nowrap transition-colors">Nosotros</a>
-        <a href="#sedes" class="mobile-nav-btn px-3.5 py-1.5 rounded-md bg-white/[0.06] border border-white/15 text-xs sm:text-sm font-medium text-slate-200 hover:border-[#FFD100] hover:text-[#FFD100] whitespace-nowrap transition-colors">Sedes</a>
-        <a href="#contacto" class="mobile-nav-btn px-3.5 py-1.5 rounded-md bg-white/[0.06] border border-white/15 text-xs sm:text-sm font-medium text-slate-200 hover:border-[#FFD100] hover:text-[#FFD100] whitespace-nowrap transition-colors">Contacto</a>
-      </nav>
-    </div>
-    <!-- Barra amarilla de progreso de scroll -->
-    <div class="scroll-progress-track absolute inset-x-0 bottom-0 h-[3px] bg-white/10 pointer-events-none" aria-hidden="true">
-      <div id="scroll-progress-bar" class="scroll-progress-bar h-full w-0 bg-[#FFD100]"></div>
-    </div>
+    <!-- Tarjeta desplegable flotante con efecto Glassmorphism -->
+    <nav id="sj-pill-dropdown" class="sj-pill-dropdown" aria-label="Secciones del sitio">
+      <div class="sj-pill-drop-grid">
+        <a href="#inicio" class="sj-pill-drop-link is-active" data-pill-link><span>Inicio</span><span>→</span></a>
+        <a href="#servicios" class="sj-pill-drop-link" data-pill-link><span>Servicios</span><span>→</span></a>
+        <a href="#flota" class="sj-pill-drop-link" data-pill-link><span>Flota y Capacidad</span><span>→</span></a>
+        <a href="#trayectoria" class="sj-pill-drop-link" data-pill-link><span>Trayectoria</span><span>→</span></a>
+        <a href="#nosotros" class="sj-pill-drop-link" data-pill-link><span>Nosotros</span><span>→</span></a>
+        <a href="#sedes" class="sj-pill-drop-link" data-pill-link><span>Sedes</span><span>→</span></a>
+        <a href="#contacto" class="sj-pill-drop-link col-span-2" data-pill-link><span>Contacto y Solicitud de Cotización</span><span>→</span></a>
+      </div>
+      <div class="sj-pill-drop-meta">
+        <span>SJ PROFIT, C.A. · RIF: J-50720637-8</span>
+        <span class="text-[#FFD100] font-bold">gerencia@sjprofit.com</span>
+      </div>
+    </nav>
   </header>
 
   <main>
@@ -275,20 +275,20 @@
                 Respaldamos la continuidad operativa de la industria energética en la Faja Petrolífera del Orinoco (División Boyacá – Distrito Guárico) y Oriente del país bajo estricto cumplimiento normativo MINEC (RACDA), RNC vigente y estándares SIAHO.
               </p>
 
-              <!-- Botones de acción -->
+              <!-- Botones de acción (Cápsula unificada) -->
               <div class="flex flex-col sm:flex-row gap-4">
                 <a
                   href="#contacto"
-                  class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-md bg-[#FFD100] hover:bg-[#E6BC00] text-[#0B2239] font-display font-extrabold text-sm sm:text-base uppercase tracking-wide shadow-lg transition-colors"
+                  class="sj-hero-cta-primary inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#FFD100] hover:bg-[#E6BC00] text-[#0B2239] font-display font-extrabold text-sm sm:text-base uppercase tracking-wide shadow-lg"
                 >
                   <span>Solicitar Cotización / Enviar Alcance</span>
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                  <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                   </svg>
                 </a>
                 <a
                   href="#trayectoria"
-                  class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-md bg-[#071728]/70 hover:bg-[#0B2239] text-white border border-white/35 hover:border-[#FFD100] backdrop-blur-sm font-display font-bold text-sm sm:text-base uppercase tracking-wide transition-colors"
+                  class="sj-hero-cta-secondary inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#071728]/70 hover:bg-[#0B2239] text-white border border-white/35 hover:border-[#FFD100] backdrop-blur-md font-display font-bold text-sm sm:text-base uppercase tracking-wide"
                 >
                   <span>Ver Contratos Ejecutados</span>
                 </a>
@@ -629,7 +629,7 @@
                 class="js-fleet-img w-full h-full object-cover"
                 style="object-position: center 52%;"
               />
-              <span class="js-fleet-counter absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold border border-[#FFD100]/45">1 / 3</span>
+              <span class="js-fleet-counter absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold border border-[#FFD100]/45">1 / 3</span>
               <div class="js-fleet-dots absolute bottom-2 inset-x-0 flex items-center justify-center gap-1.5 pointer-events-none" aria-hidden="true">
                 <span class="w-5 h-1.5 rounded-full bg-[#FFD100] shadow transition-all"></span>
                 <span class="w-1.5 h-1.5 rounded-full bg-white/65 shadow transition-all"></span>
@@ -663,7 +663,7 @@
                   type="button"
                   data-fleet-dir="-1"
                   aria-label="Foto anterior de Retroexcavadora Caterpillar 416D"
-                  class="fleet-arrow-btn w-14 h-10 sm:w-11 sm:h-9 xl:w-9 xl:h-8 rounded-lg bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+                  class="fleet-arrow-btn w-14 h-10 sm:w-11 sm:h-9 xl:w-9 xl:h-8 rounded-full bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
                 >
                   <svg class="w-4 h-4 xl:w-3.5 xl:h-3.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
@@ -673,7 +673,7 @@
                   type="button"
                   data-fleet-dir="1"
                   aria-label="Siguiente foto de Retroexcavadora Caterpillar 416D"
-                  class="fleet-arrow-btn w-14 h-10 sm:w-11 sm:h-9 xl:w-9 xl:h-8 rounded-lg bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+                  class="fleet-arrow-btn w-14 h-10 sm:w-11 sm:h-9 xl:w-9 xl:h-8 rounded-full bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
                 >
                   <svg class="w-4 h-4 xl:w-3.5 xl:h-3.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
@@ -701,7 +701,7 @@
                 loading="lazy"
                 class="js-fleet-img w-full h-full object-cover"
               />
-              <span class="js-fleet-counter absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold border border-[#FFD100]/45">1 / 3</span>
+              <span class="js-fleet-counter absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold border border-[#FFD100]/45">1 / 3</span>
               <div class="js-fleet-dots absolute bottom-2 inset-x-0 flex items-center justify-center gap-1.5 pointer-events-none" aria-hidden="true">
                 <span class="w-5 h-1.5 rounded-full bg-[#FFD100] shadow transition-all"></span>
                 <span class="w-1.5 h-1.5 rounded-full bg-white/65 shadow transition-all"></span>
@@ -735,7 +735,7 @@
                   type="button"
                   data-fleet-dir="-1"
                   aria-label="Foto anterior de Camión Volteo Iveco"
-                  class="fleet-arrow-btn w-14 h-10 sm:w-11 sm:h-9 xl:w-9 xl:h-8 rounded-lg bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+                  class="fleet-arrow-btn w-14 h-10 sm:w-11 sm:h-9 xl:w-9 xl:h-8 rounded-full bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
                 >
                   <svg class="w-4 h-4 xl:w-3.5 xl:h-3.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
@@ -745,7 +745,7 @@
                   type="button"
                   data-fleet-dir="1"
                   aria-label="Siguiente foto de Camión Volteo Iveco"
-                  class="fleet-arrow-btn w-14 h-10 sm:w-11 sm:h-9 xl:w-9 xl:h-8 rounded-lg bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+                  class="fleet-arrow-btn w-14 h-10 sm:w-11 sm:h-9 xl:w-9 xl:h-8 rounded-full bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
                 >
                   <svg class="w-4 h-4 xl:w-3.5 xl:h-3.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
@@ -774,7 +774,7 @@
                 class="js-fleet-img w-full h-full object-cover"
                 style="object-position: center 38%;"
               />
-              <span class="js-fleet-counter absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold border border-[#FFD100]/45">1 / 3</span>
+              <span class="js-fleet-counter absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold border border-[#FFD100]/45">1 / 3</span>
               <div class="js-fleet-dots absolute bottom-2 inset-x-0 flex items-center justify-center gap-1.5 pointer-events-none" aria-hidden="true">
                 <span class="w-5 h-1.5 rounded-full bg-[#FFD100] shadow transition-all"></span>
                 <span class="w-1.5 h-1.5 rounded-full bg-white/65 shadow transition-all"></span>
@@ -808,7 +808,7 @@
                   type="button"
                   data-fleet-dir="-1"
                   aria-label="Foto anterior de Unidad Chevrolet NKR"
-                  class="fleet-arrow-btn w-14 h-10 sm:w-11 sm:h-9 xl:w-9 xl:h-8 rounded-lg bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+                  class="fleet-arrow-btn w-14 h-10 sm:w-11 sm:h-9 xl:w-9 xl:h-8 rounded-full bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
                 >
                   <svg class="w-4 h-4 xl:w-3.5 xl:h-3.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
@@ -818,7 +818,7 @@
                   type="button"
                   data-fleet-dir="1"
                   aria-label="Siguiente foto de Unidad Chevrolet NKR"
-                  class="fleet-arrow-btn w-14 h-10 sm:w-11 sm:h-9 xl:w-9 xl:h-8 rounded-lg bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+                  class="fleet-arrow-btn w-14 h-10 sm:w-11 sm:h-9 xl:w-9 xl:h-8 rounded-full bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
                 >
                   <svg class="w-4 h-4 xl:w-3.5 xl:h-3.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
@@ -847,7 +847,7 @@
                 class="js-fleet-img w-full h-full object-cover"
                 style="object-position: center 58%;"
               />
-              <span class="js-fleet-counter absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold border border-[#FFD100]/45">1 / 3</span>
+              <span class="js-fleet-counter absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold border border-[#FFD100]/45">1 / 3</span>
               <div class="js-fleet-dots absolute bottom-2 inset-x-0 flex items-center justify-center gap-1.5 pointer-events-none" aria-hidden="true">
                 <span class="w-5 h-1.5 rounded-full bg-[#FFD100] shadow transition-all"></span>
                 <span class="w-1.5 h-1.5 rounded-full bg-white/65 shadow transition-all"></span>
@@ -881,7 +881,7 @@
                   type="button"
                   data-fleet-dir="-1"
                   aria-label="Foto anterior de Camioneta Mazda BT-50"
-                  class="fleet-arrow-btn w-14 h-10 sm:w-11 sm:h-9 xl:w-9 xl:h-8 rounded-lg bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+                  class="fleet-arrow-btn w-14 h-10 sm:w-11 sm:h-9 xl:w-9 xl:h-8 rounded-full bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
                 >
                   <svg class="w-4 h-4 xl:w-3.5 xl:h-3.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
@@ -891,7 +891,7 @@
                   type="button"
                   data-fleet-dir="1"
                   aria-label="Siguiente foto de Camioneta Mazda BT-50"
-                  class="fleet-arrow-btn w-14 h-10 sm:w-11 sm:h-9 xl:w-9 xl:h-8 rounded-lg bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+                  class="fleet-arrow-btn w-14 h-10 sm:w-11 sm:h-9 xl:w-9 xl:h-8 rounded-full bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
                 >
                   <svg class="w-4 h-4 xl:w-3.5 xl:h-3.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
@@ -920,7 +920,7 @@
                 class="js-fleet-img w-full h-full object-cover"
                 style="object-position: center 35%;"
               />
-              <span class="js-fleet-counter absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold border border-[#FFD100]/45">1 / 3</span>
+              <span class="js-fleet-counter absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold border border-[#FFD100]/45">1 / 3</span>
               <div class="js-fleet-dots absolute bottom-2 inset-x-0 flex items-center justify-center gap-1.5 pointer-events-none" aria-hidden="true">
                 <span class="w-5 h-1.5 rounded-full bg-[#FFD100] shadow transition-all"></span>
                 <span class="w-1.5 h-1.5 rounded-full bg-white/65 shadow transition-all"></span>
@@ -954,7 +954,7 @@
                   type="button"
                   data-fleet-dir="-1"
                   aria-label="Foto anterior de Cuadrillas operativas SIAHO"
-                  class="fleet-arrow-btn w-14 h-10 sm:w-11 sm:h-9 xl:w-9 xl:h-8 rounded-lg bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+                  class="fleet-arrow-btn w-14 h-10 sm:w-11 sm:h-9 xl:w-9 xl:h-8 rounded-full bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
                 >
                   <svg class="w-4 h-4 xl:w-3.5 xl:h-3.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
@@ -964,7 +964,7 @@
                   type="button"
                   data-fleet-dir="1"
                   aria-label="Siguiente foto de Cuadrillas operativas SIAHO"
-                  class="fleet-arrow-btn w-14 h-10 sm:w-11 sm:h-9 xl:w-9 xl:h-8 rounded-lg bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+                  class="fleet-arrow-btn w-14 h-10 sm:w-11 sm:h-9 xl:w-9 xl:h-8 rounded-full bg-[#0B2239] hover:bg-[#FFD100] text-[#FFD100] hover:text-[#0B2239] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
                 >
                   <svg class="w-4 h-4 xl:w-3.5 xl:h-3.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
@@ -982,19 +982,19 @@
             <p class="text-xs sm:text-sm text-[#4A5B6E] mt-0.5">Haz clic en cualquier fotografía para ampliarla.</p>
           </div>
           <div class="flex flex-wrap gap-2" role="group" aria-label="Filtros de galería fotográfica">
-            <button type="button" data-filter="todos" aria-pressed="true" class="gallery-filter is-active px-3.5 py-2 rounded-md border border-[#DCE3EC] text-xs sm:text-sm font-semibold">
+            <button type="button" data-filter="todos" aria-pressed="true" class="gallery-filter is-active px-4 py-2 rounded-full border border-[#DCE3EC] text-xs sm:text-sm font-semibold">
               Todos (15)
             </button>
-            <button type="button" data-filter="saneamiento" aria-pressed="false" class="gallery-filter px-3.5 py-2 rounded-md border border-[#DCE3EC] bg-white text-[#0B2239] hover:border-[#0B2239] text-xs sm:text-sm font-semibold">
+            <button type="button" data-filter="saneamiento" aria-pressed="false" class="gallery-filter px-4 py-2 rounded-full border border-[#DCE3EC] bg-white text-[#0B2239] hover:border-[#0B2239] text-xs sm:text-sm font-semibold">
               Saneamiento Ambiental
             </button>
-            <button type="button" data-filter="corredores" aria-pressed="false" class="gallery-filter px-3.5 py-2 rounded-md border border-[#DCE3EC] bg-white text-[#0B2239] hover:border-[#0B2239] text-xs sm:text-sm font-semibold">
+            <button type="button" data-filter="corredores" aria-pressed="false" class="gallery-filter px-4 py-2 rounded-full border border-[#DCE3EC] bg-white text-[#0B2239] hover:border-[#0B2239] text-xs sm:text-sm font-semibold">
               Corredores y Desmalezado
             </button>
-            <button type="button" data-filter="flota" aria-pressed="false" class="gallery-filter px-3.5 py-2 rounded-md border border-[#DCE3EC] bg-white text-[#0B2239] hover:border-[#0B2239] text-xs sm:text-sm font-semibold">
+            <button type="button" data-filter="flota" aria-pressed="false" class="gallery-filter px-4 py-2 rounded-full border border-[#DCE3EC] bg-white text-[#0B2239] hover:border-[#0B2239] text-xs sm:text-sm font-semibold">
               Maquinaria y Flota
             </button>
-            <button type="button" data-filter="cuadrilla" aria-pressed="false" class="gallery-filter px-3.5 py-2 rounded-md border border-[#DCE3EC] bg-white text-[#0B2239] hover:border-[#0B2239] text-xs sm:text-sm font-semibold">
+            <button type="button" data-filter="cuadrilla" aria-pressed="false" class="gallery-filter px-4 py-2 rounded-full border border-[#DCE3EC] bg-white text-[#0B2239] hover:border-[#0B2239] text-xs sm:text-sm font-semibold">
               Cuadrillas SIAHO
             </button>
           </div>
@@ -1006,7 +1006,7 @@
             <button type="button" class="gallery-photo-btn block w-full text-left focus:outline-none" data-lightbox-src="/public/images/campo/saneamiento-1.jpg?v=3" data-lightbox-tag="Saneamiento Ambiental • Distrito Guárico" data-lightbox-title="Saneamiento en Facilidades de Producción" data-lightbox-desc="Limpieza manual y saneamiento ambiental de suelos y tuberías adyacentes a instalaciones de crudo bajo normativa MINEC y control SIAHO.">
               <div class="gallery-visual aspect-[16/10] relative">
                 <img src="/public/images/campo/saneamiento-1.jpg?v=3" loading="lazy" alt="Saneamiento ambiental en tuberías y facilidades de producción" class="w-full h-full object-cover" />
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Saneamiento Ambiental</span>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Saneamiento Ambiental</span>
               </div>
               <figcaption class="p-4">
                 <h4 class="font-display font-bold text-base text-[#0B2239]">Saneamiento en Facilidades de Producción</h4>
@@ -1020,7 +1020,7 @@
             <button type="button" class="gallery-photo-btn block w-full text-left focus:outline-none" data-lightbox-src="/public/images/campo/saneamiento-cat.jpg?v=3" data-lightbox-tag="Saneamiento Ambiental • FPO" data-lightbox-title="Remoción y Carga de Suelos Impactados" data-lightbox-desc="Excavación y carga mecanizada con retroexcavadora Caterpillar y camión volteo Iveco para remediación ambiental en la Faja Petrolífera del Orinoco.">
               <div class="gallery-visual aspect-[16/10] relative">
                 <img src="/public/images/campo/saneamiento-cat.jpg?v=3" loading="lazy" alt="Retroexcavadora Caterpillar cargando camión volteo Iveco en saneamiento ambiental" class="w-full h-full object-cover" />
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Saneamiento Ambiental</span>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Saneamiento Ambiental</span>
               </div>
               <figcaption class="p-4">
                 <h4 class="font-display font-bold text-base text-[#0B2239]">Remoción y Carga de Suelos Impactados</h4>
@@ -1034,7 +1034,7 @@
             <button type="button" class="gallery-photo-btn block w-full text-left focus:outline-none" data-lightbox-src="/public/images/campo/saneamiento-3.jpg?v=3" data-lightbox-tag="Saneamiento Ambiental • Movimiento Pesado" data-lightbox-title="Saneamiento de Alto Volumen con Payloader" data-lightbox-desc="Despliegue de maquinaria pesada de carga para saneamiento integral de locaciones petroleras en el estado Guárico.">
               <div class="gallery-visual aspect-[16/10] relative">
                 <img src="/public/images/campo/saneamiento-3.jpg?v=3" loading="lazy" alt="Payloader cargando camión volteo en saneamiento ambiental" class="w-full h-full object-cover" />
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Saneamiento Ambiental</span>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Saneamiento Ambiental</span>
               </div>
               <figcaption class="p-4">
                 <h4 class="font-display font-bold text-base text-[#0B2239]">Saneamiento de Alto Volumen con Payloader</h4>
@@ -1048,7 +1048,7 @@
             <button type="button" class="gallery-photo-btn block w-full text-left focus:outline-none" data-lightbox-src="/public/images/campo/saneamiento-balancin.jpg?v=3" data-lightbox-tag="Saneamiento Ambiental • Cabezal de Pozo" data-lightbox-title="Saneamiento Manual en Cabezal de Pozo" data-lightbox-desc="Cuadrilla especializada realizando recolección manual de suelos impactados por derrames de crudo directamente en la base de balancín y facilidades de producción en el Distrito Guárico bajo control SIAHO y RACDA.">
               <div class="gallery-visual aspect-[16/10] relative">
                 <img src="/public/images/campo/saneamiento-balancin.jpg?v=3" loading="lazy" alt="Cuadrilla ejecutando saneamiento ambiental manual junto a balancín petrolero" class="w-full h-full object-cover" style="object-position: center 38%;" />
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Saneamiento Ambiental</span>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Saneamiento Ambiental</span>
               </div>
               <figcaption class="p-4">
                 <h4 class="font-display font-bold text-base text-[#0B2239]">Saneamiento Manual en Cabezal de Pozo</h4>
@@ -1062,7 +1062,7 @@
             <button type="button" class="gallery-photo-btn block w-full text-left focus:outline-none" data-lightbox-src="/public/images/campo/saneamiento-cauce-cat.jpg?v=3" data-lightbox-tag="Saneamiento Ambiental • Cauces y Drenajes" data-lightbox-title="Saneamiento Mecanizado en Cauces y Drenajes" data-lightbox-desc="Excavación y remediación mecanizada de drenajes y cuerpos de agua impactados por hidrocarburos con brazo retroexcavador Caterpillar identificado SJ PROFIT, C.A. bajo normativa MINEC (RACDA).">
               <div class="gallery-visual aspect-[16/10] relative">
                 <img src="/public/images/campo/saneamiento-cauce-cat.jpg?v=3" loading="lazy" alt="Brazo retroexcavador Caterpillar rotulado SJPROFIT en saneamiento de drenaje con hidrocarburos" class="w-full h-full object-cover" style="object-position: center 68%;" />
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Saneamiento Ambiental</span>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Saneamiento Ambiental</span>
               </div>
               <figcaption class="p-4">
                 <h4 class="font-display font-bold text-base text-[#0B2239]">Saneamiento Mecanizado en Cauces</h4>
@@ -1076,7 +1076,7 @@
             <button type="button" class="gallery-photo-btn block w-full text-left focus:outline-none" data-lightbox-src="/public/images/campo/corredores-1.jpg?v=3" data-lightbox-tag="Corredores y Desmalezado • Valle de la Pascua" data-lightbox-title="Limpieza de Corredores de Oleoductos" data-lightbox-desc="Despeje técnico de derechos de vía y líneas de flujo ejecutado al 100% para EMX Petroguárico, S.A. en Valle de la Pascua, Edo. Guárico.">
               <div class="gallery-visual aspect-[16/10] relative">
                 <img src="/public/images/campo/corredores-1.jpg?v=3" loading="lazy" alt="Corredor de oleoducto y línea de flujo despejado" class="w-full h-full object-cover" />
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Corredores y Desmalezado</span>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Corredores y Desmalezado</span>
               </div>
               <figcaption class="p-4">
                 <h4 class="font-display font-bold text-base text-[#0B2239]">Limpieza de Corredores de Oleoductos</h4>
@@ -1090,7 +1090,7 @@
             <button type="button" class="gallery-photo-btn block w-full text-left focus:outline-none" data-lightbox-src="/public/images/campo/corredores-2.jpg?v=3" data-lightbox-tag="Corredores y Desmalezado • Operación en Campo" data-lightbox-title="Desmalezado Mecanizado y Poda Selectiva" data-lightbox-desc="Personal dotado con EPP completo ejecutando desmalezado mecanizado en corredores y zonas adyacentes a facilidades petroleras.">
               <div class="gallery-visual aspect-[16/10] relative">
                 <img src="/public/images/campo/corredores-2.jpg?v=3" loading="lazy" alt="Operador realizando desmalezado mecanizado con EPP completo" class="w-full h-full object-cover" />
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Corredores y Desmalezado</span>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Corredores y Desmalezado</span>
               </div>
               <figcaption class="p-4">
                 <h4 class="font-display font-bold text-base text-[#0B2239]">Desmalezado Mecanizado y Poda Selectiva</h4>
@@ -1104,7 +1104,7 @@
             <button type="button" class="gallery-photo-btn block w-full text-left focus:outline-none" data-lightbox-src="/public/images/campo/corredores-puente.jpg?v=3" data-lightbox-tag="Corredores y Desmalezado • Accesos y Puentes" data-lightbox-title="Rehabilitación de Accesos y Corredores de Tuberías" data-lightbox-desc="Despeje integral de vegetación, señalización vial en puente operacional y mantenimiento de accesos junto a puentes de tuberías en Distrito Guárico.">
               <div class="gallery-visual aspect-[16/10] relative">
                 <img src="/public/images/campo/corredores-puente.jpg?v=3" loading="lazy" alt="Puente operacional señalizado en amarillo y negro y corredor de tuberías despejado" class="w-full h-full object-cover" />
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Corredores y Desmalezado</span>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Corredores y Desmalezado</span>
               </div>
               <figcaption class="p-4">
                 <h4 class="font-display font-bold text-base text-[#0B2239]">Accesos y Corredores Operacionales</h4>
@@ -1118,7 +1118,7 @@
             <button type="button" class="gallery-photo-btn block w-full text-left focus:outline-none" data-lightbox-src="/public/images/campo/corredores-poda.jpg?v=3" data-lightbox-tag="Corredores y Desmalezado • Poda Selectiva" data-lightbox-title="Poda Selectiva y Despeje de Tuberías" data-lightbox-desc="Cuadrilla especializada ejecutando poda selectiva, tala controlada y retiro de vegetación sobre líneas de flujo y corredores de oleoductos bajo estrictas normas SIAHO.">
               <div class="gallery-visual aspect-[16/10] relative">
                 <img src="/public/images/campo/corredores-poda.jpg?v=3" loading="lazy" alt="Cuadrilla ejecutando poda selectiva y despeje sobre línea de flujo" class="w-full h-full object-cover" style="object-position: center 42%;" />
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Corredores y Desmalezado</span>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Corredores y Desmalezado</span>
               </div>
               <figcaption class="p-4">
                 <h4 class="font-display font-bold text-base text-[#0B2239]">Poda Selectiva y Despeje de Tuberías</h4>
@@ -1132,7 +1132,7 @@
             <button type="button" class="gallery-photo-btn block w-full text-left focus:outline-none" data-lightbox-src="/public/images/campo/cat-campo-1.jpg?v=3" data-lightbox-tag="Maquinaria y Flota • Equipo Propio" data-lightbox-title="Retroexcavadora Caterpillar en Campo Petrolero" data-lightbox-desc="Retroexcavadora Caterpillar propia operando en movimiento de tierra y adecuación de área frente a patio de tanques en el estado Guárico.">
               <div class="gallery-visual aspect-[16/10] relative">
                 <img src="/public/images/campo/cat-campo-1.jpg?v=3" loading="lazy" alt="Retroexcavadora Caterpillar propia trabajando frente a patio de tanques petroleros" class="w-full h-full object-cover" />
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Maquinaria y Flota</span>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Maquinaria y Flota</span>
               </div>
               <figcaption class="p-4">
                 <h4 class="font-display font-bold text-base text-[#0B2239]">Retroexcavadora Caterpillar en Operación</h4>
@@ -1146,7 +1146,7 @@
             <button type="button" class="gallery-photo-btn block w-full text-left focus:outline-none" data-lightbox-src="/public/images/campo/volteo-1.jpg?v=3" data-lightbox-tag="Maquinaria y Flota • Carga Pesada" data-lightbox-title="Camión Volteo Iveco en Descarga de Granular" data-lightbox-desc="Camión Volteo Iveco propio operando en suministro y descarga de material granular para vialidad agrícola y accesos petroleros.">
               <div class="gallery-visual aspect-[16/10] relative">
                 <img src="/public/images/campo/volteo-1.jpg?v=3" loading="lazy" alt="Camión Volteo Iveco descargando material granular" class="w-full h-full object-cover" />
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Maquinaria y Flota</span>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Maquinaria y Flota</span>
               </div>
               <figcaption class="p-4">
                 <h4 class="font-display font-bold text-base text-[#0B2239]">Camión Volteo Iveco en Operación</h4>
@@ -1160,7 +1160,7 @@
             <button type="button" class="gallery-photo-btn block w-full text-left focus:outline-none" data-lightbox-src="/public/images/campo/bt50-1.jpg?v=3" data-lightbox-tag="Maquinaria y Flota • Supervisión en Campo" data-lightbox-title="Camioneta Mazda BT-50 Rotulada en Estación" data-lightbox-desc="Unidad Mazda BT-50 con identificación corporativa SJ PROFIT, C.A. desplegada para supervisión técnica y soporte logístico en patio de tanques.">
               <div class="gallery-visual aspect-[16/10] relative">
                 <img src="/public/images/campo/bt50-1.jpg?v=3" loading="lazy" alt="Camioneta Mazda BT-50 rotulada SJPROFIT frente a tanques petroleros" class="w-full h-full object-cover" />
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Maquinaria y Flota</span>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Maquinaria y Flota</span>
               </div>
               <figcaption class="p-4">
                 <h4 class="font-display font-bold text-base text-[#0B2239]">Unidad Mazda BT-50 en Instalaciones</h4>
@@ -1174,7 +1174,7 @@
             <button type="button" class="gallery-photo-btn block w-full text-left focus:outline-none" data-lightbox-src="/public/images/campo/cuadrilla-1.jpg?v=3" data-lightbox-tag="Cuadrillas SIAHO • Dotación EPP" data-lightbox-title="Cuadrilla Uniformada con Equipos de Desmalezado" data-lightbox-desc="Cuadrilla operativa dotada con EPP certificado e inspección previa de herramientas y desmalezadoras antes de ingresar al frente de trabajo.">
               <div class="gallery-visual aspect-[16/10] relative">
                 <img src="/public/images/campo/cuadrilla-1.jpg?v=3" loading="lazy" alt="Cuadrilla SJ PROFIT con EPP certificado y desmalezadoras" class="w-full h-full object-cover" />
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Cuadrillas SIAHO</span>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Cuadrillas SIAHO</span>
               </div>
               <figcaption class="p-4">
                 <h4 class="font-display font-bold text-base text-[#0B2239]">Cuadrilla con EPP y Equipos Listos</h4>
@@ -1188,7 +1188,7 @@
             <button type="button" class="gallery-photo-btn block w-full text-left focus:outline-none" data-lightbox-src="/public/images/campo/saneamiento-4.jpg?v=3" data-lightbox-tag="Cuadrillas SIAHO • Transporte de Personal" data-lightbox-title="Unidad Chevrolet NKR y Charla SIAHO en Pozo" data-lightbox-desc="Unidad Chevrolet NKR de transporte de cuadrilla rotulada SJ PROFIT, C.A. junto al personal en charla de seguridad frente a balancín petrolero.">
               <div class="gallery-visual aspect-[16/10] relative">
                 <img src="/public/images/campo/saneamiento-4.jpg?v=3" loading="lazy" alt="Unidad Chevrolet NKR rotulada SJPROFIT y cuadrilla junto a balancín" class="w-full h-full object-cover" />
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Cuadrillas SIAHO</span>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Cuadrillas SIAHO</span>
               </div>
               <figcaption class="p-4">
                 <h4 class="font-display font-bold text-base text-[#0B2239]">Unidad Chevrolet NKR y Cuadrilla en Pozo</h4>
@@ -1202,7 +1202,7 @@
             <button type="button" class="gallery-photo-btn block w-full text-left focus:outline-none" data-lightbox-src="/public/images/campo/cuadrilla-charla-siaho.jpg?v=3" data-lightbox-tag="Cuadrillas SIAHO • Cero Accidentes" data-lightbox-title="Charla Diaria de Seguridad SIAHO y ART" data-lightbox-desc="Evaluación diaria de riesgos en el trabajo (ART) y verificación de procedimientos seguros con todo el personal antes de cada jornada en campo.">
               <div class="gallery-visual aspect-[16/10] relative">
                 <img src="/public/images/campo/cuadrilla-charla-siaho.jpg?v=3" loading="lazy" alt="Charla de seguridad SIAHO y análisis de riesgos en campo" class="w-full h-full object-cover" />
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Cuadrillas SIAHO</span>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#0B2239]/90 text-[#FFD100] text-[10px] font-display font-extrabold uppercase tracking-wider border border-[#FFD100]/40">Cuadrillas SIAHO</span>
               </div>
               <figcaption class="p-4">
                 <h4 class="font-display font-bold text-base text-[#0B2239]">Charla Diaria de Seguridad SIAHO y ART</h4>
@@ -1567,20 +1567,20 @@
               <h3 class="font-display font-bold text-lg text-white">Cobertura Operativa: Sede Principal y Base de Operaciones Valle de la Pascua</h3>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <button type="button" data-map-focus="ambas" class="sj-map-btn is-active px-3 py-1.5 rounded-md border border-white/20 text-xs font-bold uppercase tracking-wide text-white">
+              <button type="button" data-map-focus="ambas" class="sj-map-btn is-active px-3.5 py-1.5 rounded-full border border-white/20 text-xs font-bold uppercase tracking-wide text-white">
                 Ver Ambas Sedes
               </button>
-              <button type="button" data-map-focus="principal" class="sj-map-btn px-3 py-1.5 rounded-md border border-white/20 text-xs font-bold uppercase tracking-wide text-white hover:border-[#FFD100]">
+              <button type="button" data-map-focus="principal" class="sj-map-btn px-3.5 py-1.5 rounded-full border border-white/20 text-xs font-bold uppercase tracking-wide text-white hover:border-[#FFD100]">
                 Sede Principal
               </button>
-              <button type="button" data-map-focus="operaciones" class="sj-map-btn px-3 py-1.5 rounded-md border border-white/20 text-xs font-bold uppercase tracking-wide text-white hover:border-[#FFD100]">
+              <button type="button" data-map-focus="operaciones" class="sj-map-btn px-3.5 py-1.5 rounded-full border border-white/20 text-xs font-bold uppercase tracking-wide text-white hover:border-[#FFD100]">
                 Base Valle de la Pascua
               </button>
               <span class="hidden sm:inline text-white/20 mx-1">|</span>
-              <button type="button" data-map-layer="mapa" class="sj-map-btn is-active px-2.5 py-1.5 rounded-md border border-white/20 text-xs font-semibold text-white">
+              <button type="button" data-map-layer="mapa" class="sj-map-btn is-active px-3.5 py-1.5 rounded-full border border-white/20 text-xs font-semibold text-white">
                 Mapa
               </button>
-              <button type="button" data-map-layer="satelite" class="sj-map-btn px-2.5 py-1.5 rounded-md border border-white/20 text-xs font-semibold text-white hover:border-[#FFD100]">
+              <button type="button" data-map-layer="satelite" class="sj-map-btn px-3.5 py-1.5 rounded-full border border-white/20 text-xs font-semibold text-white hover:border-[#FFD100]">
                 Satélite
               </button>
             </div>
@@ -1624,14 +1624,14 @@
               </div>
             </div>
 
-            <!-- 2 Botones directos (WhatsApp + Cliente de Correo) -->
+            <!-- 2 Botones directos (WhatsApp + Cliente de Correo — Cápsula unificada) -->
             <div class="grid sm:grid-cols-2 gap-3">
               <a
                 id="contacto-wa-btn"
                 href="https://wa.me/584223161980?text=Hola%20SJ%20PROFIT%2C%20C.A.%2C%20deseo%20solicitar%20informaci%C3%B3n%20o%20cotizaci%C3%B3n%20de%20servicios."
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-md bg-[#FFD100] hover:bg-[#E6BC00] text-[#0B2239] font-display font-extrabold text-sm uppercase tracking-wider shadow-sm transition-colors"
+                class="sj-contact-pill inline-flex items-center justify-center gap-2.5 px-5 sm:px-7 py-3.5 rounded-full bg-[#FFD100] hover:bg-[#E6BC00] text-[#0B2239] font-display font-extrabold text-[13px] sm:text-sm uppercase tracking-wider shadow-sm whitespace-nowrap"
               >
                 <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12.031 2c-5.516 0-9.999 4.482-9.999 9.998 0 1.763.46 3.485 1.335 5.004L2 22l5.134-1.347a9.95 9.95 0 004.897 1.281h.004c5.515 0 9.998-4.483 9.998-9.998A9.93 9.93 0 0019.104 4.93 9.937 9.937 0 0012.031 2zm5.815 14.129c-.246.693-1.433 1.324-1.979 1.407-.505.076-1.147.108-1.851-.116-.426-.135-.974-.316-1.676-.618-2.948-1.272-4.873-4.244-5.02-4.44-.146-.195-1.198-1.594-1.198-3.041 0-1.448.758-2.159 1.028-2.454.27-.295.588-.368.784-.368.195 0 .392.002.563.01.181.009.423-.069.662.505.246.59.834 2.036.908 2.184.073.147.122.319.024.515-.098.195-.147.318-.294.49-.147.171-.309.383-.441.514-.147.147-.3.306-.129.601.171.294.761 1.257 1.635 2.035 1.123 1.001 2.07 1.312 2.364 1.459.295.147.466.122.638-.074.172-.196.736-.859.932-1.153.196-.295.392-.246.662-.148.27.098 1.717.81 2.011.957.295.147.491.221.564.343.074.123.074.712-.172 1.405z" />
@@ -1641,7 +1641,7 @@
               <a
                 id="contacto-mail-btn"
                 href="mailto:gerencia@sjprofit.com?subject=Solicitud%20de%20Informaci%C3%B3n%20%E2%80%94%20SJ%20PROFIT%2C%20C.A."
-                class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-md bg-[#0B2239] hover:bg-[#133354] text-white font-display font-bold text-sm uppercase tracking-wider transition-colors"
+                class="sj-contact-pill inline-flex items-center justify-center gap-2.5 px-5 sm:px-7 py-3.5 rounded-full bg-[#0B2239] hover:bg-[#133354] text-white font-display font-bold text-[13px] sm:text-sm uppercase tracking-wider whitespace-nowrap"
               >
                 <svg class="w-5 h-5 text-[#FFD100] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
@@ -1675,12 +1675,12 @@
           </p>
           <div class="space-y-2">
             <div class="flex flex-wrap gap-2 text-xs font-semibold">
-              <span class="px-2.5 py-1 rounded bg-white/10 text-white">RIF: J-50720637-8</span>
-              <span class="px-2.5 py-1 rounded bg-white/10 text-[#FFD100]">RNC Habilitado</span>
+              <span class="px-3 py-1 rounded-full bg-white/10 text-white">RIF: J-50720637-8</span>
+              <span class="px-3 py-1 rounded-full bg-white/10 text-[#FFD100]">RNC Habilitado</span>
             </div>
             <div class="flex flex-wrap gap-2 text-xs font-semibold">
-              <span class="px-2.5 py-1 rounded bg-white/10 text-white">RACDA GENERADOR</span>
-              <span class="px-2.5 py-1 rounded bg-white/10 text-[#FFD100]">RACDA MANEJADOR</span>
+              <span class="px-3 py-1 rounded-full bg-white/10 text-white">RACDA GENERADOR</span>
+              <span class="px-3 py-1 rounded-full bg-white/10 text-[#FFD100]">RACDA MANEJADOR</span>
             </div>
           </div>
         </div>
@@ -1729,7 +1729,7 @@
               rel="noopener noreferrer"
               title="Compartir www.sjprofit.com por WhatsApp"
               aria-label="Compartir www.sjprofit.com con un contacto de WhatsApp"
-              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/5 hover:bg-[#25D366]/20 border border-white/15 hover:border-[#25D366]/60 text-[#FFD100] hover:text-white font-semibold transition-colors"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 hover:bg-[#25D366]/20 border border-white/15 hover:border-[#25D366]/60 text-[#FFD100] hover:text-white font-semibold transition-colors"
             >
               <svg class="w-3.5 h-3.5 text-[#25D366] fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12.031 2c-5.516 0-9.999 4.482-9.999 9.998 0 1.763.46 3.485 1.335 5.004L2 22l5.134-1.347a9.95 9.95 0 004.897 1.281h.004c5.515 0 9.998-4.483 9.998-9.998A9.93 9.93 0 0019.104 4.93 9.937 9.937 0 0012.031 2zm5.815 14.129c-.246.693-1.433 1.324-1.979 1.407-.505.076-1.147.108-1.851-.116-.426-.135-.974-.316-1.676-.618-2.948-1.272-4.873-4.244-5.02-4.44-.146-.195-1.198-1.594-1.198-3.041 0-1.448.758-2.159 1.028-2.454.27-.295.588-.368.784-.368.195 0 .392.002.563.01.181.009.423-.069.662.505.246.59.834 2.036.908 2.184.073.147.122.319.024.515-.098.195-.147.318-.294.49-.147.171-.309.383-.441.514-.147.147-.3.306-.129.601.171.294.761 1.257 1.635 2.035 1.123 1.001 2.07 1.312 2.364 1.459.295.147.466.122.638-.074.172-.196.736-.859.932-1.153.196-.295.392-.246.662-.148.27.098 1.717.81 2.011.957.295.147.491.221.564.343.074.123.074.712-.172 1.405z" />
@@ -1771,7 +1771,7 @@
           id="sj-modal-close"
           type="button"
           aria-label="Cerrar ventana"
-          class="p-2 rounded-lg text-slate-300 hover:text-[#0B2239] hover:bg-[#FFD100] transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
+          class="p-2 rounded-full text-slate-300 hover:text-[#0B2239] hover:bg-[#FFD100] transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD100]"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -1803,6 +1803,6 @@
     <span class="hidden sm:inline">WhatsApp</span>
   </a>
 
-  <script src="app.js?v=19" defer></script>
+  <script src="app.js?v=20" defer></script>
 </body>
 </html>

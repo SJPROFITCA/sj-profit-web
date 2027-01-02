@@ -5,63 +5,75 @@
 (function () {
   'use strict';
 
-  /* 1. Header con estado de scroll, Barra de Progreso y Menú Móvil */
+  /* 1. Header Flotante Tipo Cápsula con Morphing al Scroll, Progreso y Menú */
   const header = document.getElementById('site-header');
   const progressBar = document.getElementById('scroll-progress-bar');
-  const menuBtn = document.getElementById('mobile-menu-btn');
-  const mobileMenu = document.getElementById('mobile-menu');
-  const iconOpen = document.getElementById('menu-icon-open');
-  const iconClose = document.getElementById('menu-icon-close');
-  const menuChevron = document.getElementById('menu-chevron');
+  const menuBtn = document.getElementById('sj-pill-menu-btn');
+  const dropdown = document.getElementById('sj-pill-dropdown');
+  const iconOpen = document.getElementById('sj-pill-ico-open');
+  const iconClose = document.getElementById('sj-pill-ico-close');
+  const activeLabel = document.getElementById('sj-pill-active-label');
+  const pillLinks = Array.from(document.querySelectorAll('[data-pill-link]'));
+
+  const SECTION_NAMES = {
+    '#inicio': 'Inicio',
+    '#servicios': 'Servicios',
+    '#flota': 'Flota y Capacidad',
+    '#trayectoria': 'Trayectoria',
+    '#nosotros': 'Nosotros',
+    '#sedes': 'Sedes',
+    '#contacto': 'Contacto',
+  };
+
+  function setDropdown(open) {
+    if (!dropdown || !menuBtn) return;
+    dropdown.classList.toggle('is-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    if (iconOpen && iconClose) {
+      iconOpen.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
+    }
+  }
 
   function updateHeaderScroll() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const morphed = scrollTop > 85;
     if (header) {
-      header.classList.toggle('is-scrolled', window.scrollY > 24);
+      header.classList.toggle('is-morphed', morphed);
+    }
+    if (!morphed && window.innerWidth >= 960 && dropdown && dropdown.classList.contains('is-open')) {
+      setDropdown(false);
     }
     if (progressBar) {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
       progressBar.style.width = `${pct.toFixed(1)}%`;
     }
   }
 
-  function setMobileMenu(open) {
-    if (!mobileMenu || !menuBtn) return;
-    mobileMenu.classList.toggle('hidden', !open);
-    menuBtn.setAttribute('aria-expanded', String(open));
-    if (iconOpen && iconClose) {
-      iconOpen.classList.toggle('hidden', open);
-      iconClose.classList.toggle('hidden', !open);
-    }
-    if (menuChevron) {
-      menuChevron.classList.toggle('rotate-180', open);
-    }
-  }
-
-  if (menuBtn && mobileMenu) {
-    menuBtn.addEventListener('click', () => {
-      const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
-      setMobileMenu(!isOpen);
+  if (menuBtn && dropdown) {
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setDropdown(!dropdown.classList.contains('is-open'));
     });
 
-    mobileMenu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => setMobileMenu(false));
+    pillLinks.forEach((link) => {
+      link.addEventListener('click', () => setDropdown(false));
     });
 
     document.addEventListener('click', (e) => {
       if (
-        menuBtn.getAttribute('aria-expanded') === 'true' &&
-        !mobileMenu.contains(e.target) &&
-        !menuBtn.contains(e.target)
+        dropdown.classList.contains('is-open') &&
+        header &&
+        !header.contains(e.target)
       ) {
-        setMobileMenu(false);
+        setDropdown(false);
       }
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
-        setMobileMenu(false);
+      if (e.key === 'Escape' && dropdown.classList.contains('is-open')) {
+        setDropdown(false);
       }
     });
   }
@@ -69,10 +81,9 @@
   window.addEventListener('scroll', updateHeaderScroll, { passive: true });
   updateHeaderScroll();
 
-  /* 2. Scrollspy para resaltar enlace activo del menú */
-  const navLinks = Array.from(document.querySelectorAll('.nav-link[href^="#"], .mobile-nav-btn[href^="#"]'));
-  const observedSections = Array.from(document.querySelectorAll('.nav-link[href^="#"]'))
-    .map((link) => document.querySelector(link.getAttribute('href')))
+  /* 2. Scrollspy para resaltar enlace activo y etiqueta de sección */
+  const observedSections = Object.keys(SECTION_NAMES)
+    .map((id) => document.querySelector(id))
     .filter(Boolean);
 
   if ('IntersectionObserver' in window && observedSections.length) {
@@ -81,13 +92,14 @@
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const id = `#${entry.target.id}`;
-            navLinks.forEach((link) => {
+            if (activeLabel) activeLabel.textContent = SECTION_NAMES[id] || 'Inicio';
+            pillLinks.forEach((link) => {
               link.classList.toggle('is-active', link.getAttribute('href') === id);
             });
           }
         });
       },
-      { rootMargin: '-35% 0px -55% 0px', threshold: 0.01 }
+      { rootMargin: '-32% 0px -58% 0px', threshold: 0.01 }
     );
     observedSections.forEach((sec) => navObserver.observe(sec));
   }
@@ -382,7 +394,7 @@
       const normativasChips = s.normativas
         .map(
           (norm) =>
-            `<span class="inline-flex items-center px-3 py-1.5 rounded-md bg-[#0B2239] text-[#FFD100] text-xs font-semibold">${norm}</span>`
+            `<span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#0B2239] text-[#FFD100] text-xs font-semibold">${norm}</span>`
         )
         .join('');
 
@@ -403,13 +415,13 @@
           </div>
         `,
         footerHtml: `
-          <button type="button" id="modal-quote-cta" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-[#FFD100] hover:bg-[#E6BC00] text-[#0B2239] font-display font-extrabold text-sm uppercase tracking-wide shadow-sm transition-colors">
+          <button type="button" id="modal-quote-cta" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#FFD100] hover:bg-[#E6BC00] text-[#0B2239] font-display font-extrabold text-sm uppercase tracking-wide shadow-sm transition-colors">
             <span>Solicitar cotización de este servicio</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
             </svg>
           </button>
-          <button type="button" id="modal-secondary-close" class="w-full sm:w-auto px-5 py-3 rounded-md border border-[#DCE3EC] bg-white hover:bg-[#F4F6F9] text-[#0B2239] font-semibold text-sm transition-colors">
+          <button type="button" id="modal-secondary-close" class="w-full sm:w-auto px-6 py-3 rounded-full border border-[#DCE3EC] bg-white hover:bg-[#F4F6F9] text-[#0B2239] font-semibold text-sm transition-colors">
             Cerrar
           </button>
         `,
@@ -483,10 +495,10 @@
         </div>
       `,
       footerHtml: `
-        <button type="button" id="modal-fleet-quote" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-[#FFD100] hover:bg-[#E6BC00] text-[#0B2239] font-display font-extrabold text-sm uppercase tracking-wide shadow-sm transition-colors">
+        <button type="button" id="modal-fleet-quote" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#FFD100] hover:bg-[#E6BC00] text-[#0B2239] font-display font-extrabold text-sm uppercase tracking-wide shadow-sm transition-colors">
           <span>Consultar disponibilidad / cotizar</span>
         </button>
-        <button type="button" id="modal-secondary-close" class="w-full sm:w-auto px-5 py-3 rounded-md border border-[#DCE3EC] bg-white hover:bg-[#F4F6F9] text-[#0B2239] font-semibold text-sm transition-colors">
+        <button type="button" id="modal-secondary-close" class="w-full sm:w-auto px-6 py-3 rounded-full border border-[#DCE3EC] bg-white hover:bg-[#F4F6F9] text-[#0B2239] font-semibold text-sm transition-colors">
           Cerrar
         </button>
       `,
@@ -639,7 +651,7 @@
             </div>
           `,
           footerHtml: `
-            <button type="button" id="modal-secondary-close" class="w-full sm:w-auto px-6 py-2.5 rounded-md bg-[#0B2239] hover:bg-[#133354] text-white font-display font-bold text-sm uppercase tracking-wide transition-colors">
+            <button type="button" id="modal-secondary-close" class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-[#0B2239] hover:bg-[#133354] text-white font-display font-bold text-sm uppercase tracking-wide transition-colors">
               Cerrar
             </button>
           `,
@@ -686,7 +698,7 @@
           title: 'Valores Centrales',
           bodyHtml: `<div class="space-y-3.5 text-left">${itemsHtml}</div>`,
           footerHtml: `
-            <button type="button" id="modal-secondary-close" class="w-full sm:w-auto px-6 py-2.5 rounded-md bg-[#0B2239] hover:bg-[#133354] text-white font-display font-bold text-sm uppercase tracking-wide transition-colors">
+            <button type="button" id="modal-secondary-close" class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-[#0B2239] hover:bg-[#133354] text-white font-display font-bold text-sm uppercase tracking-wide transition-colors">
               Cerrar
             </button>
           `,
@@ -735,7 +747,7 @@
             </div>
           `,
           footerHtml: `
-            <button type="button" id="modal-secondary-close" class="w-full sm:w-auto px-6 py-2.5 rounded-md bg-[#0B2239] hover:bg-[#133354] text-white font-display font-bold text-sm uppercase tracking-wide transition-colors">
+            <button type="button" id="modal-secondary-close" class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-[#0B2239] hover:bg-[#133354] text-white font-display font-bold text-sm uppercase tracking-wide transition-colors">
               Cerrar
             </button>
           `,
@@ -785,7 +797,7 @@
           </div>
         `,
         footerHtml: `
-          <button type="button" id="modal-secondary-close" class="w-full sm:w-auto px-6 py-2.5 rounded-md bg-[#0B2239] hover:bg-[#133354] text-white font-display font-bold text-sm uppercase tracking-wide transition-colors">
+          <button type="button" id="modal-secondary-close" class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-[#0B2239] hover:bg-[#133354] text-white font-display font-bold text-sm uppercase tracking-wide transition-colors">
             Cerrar
           </button>
         `,
@@ -934,7 +946,7 @@
         <div style="min-width:220px;max-width:260px;text-align:left;">
           <p style="font-family:Barlow,sans-serif;font-weight:800;font-size:14px;color:#0B2239;margin:0 0 4px;">${sede.titulo}</p>
           <p style="font-size:12px;color:#35485C;line-height:1.45;margin:0 0 8px;">${sede.direccion}</p>
-          <a href="${sede.mapsUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#0B2239;color:#FFD100;font-weight:700;font-size:11px;padding:5px 10px;border-radius:4px;text-decoration:none;">
+          <a href="${sede.mapsUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#0B2239;color:#FFD100;font-weight:700;font-size:11px;padding:6px 12px;border-radius:9999px;text-decoration:none;">
             Abrir en Google Maps ↗
           </a>
         </div>

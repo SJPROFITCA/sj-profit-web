@@ -232,87 +232,428 @@ body.modal-open {
   border-color: rgba(255, 209, 0, 0.7);
 }
 
-/* Header dinámico ancho completo (Estilo 5 con ancho del Estilo 2) */
-.site-header {
-  background-color: rgba(11, 34, 57, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: background-color 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
-}
-
-.site-header .header-inner {
-  transition: height 0.28s ease;
-}
-
-.site-header .header-logo {
-  transition: height 0.28s ease;
-}
-
-.site-header.is-scrolled {
-  background-color: rgba(11, 34, 57, 0.96);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom-color: rgba(255, 209, 0, 0.35);
-  box-shadow: 0 14px 36px rgba(4, 15, 28, 0.48);
-}
-
-.site-header.is-scrolled .header-inner {
-  height: 64px;
-}
-
-.site-header.is-scrolled .header-logo {
-  height: 42px;
-}
-
-/* Barra fina de progreso de lectura en #FFD100 */
-.scroll-progress-track {
-  position: absolute;
+/* ==========================================================================
+   Header Flotante Tipo Cápsula con Morphing al Scroll (Azul Marino Cristal)
+   ========================================================================== */
+.sj-pill-shell {
+  position: fixed;
+  top: 14px;
   left: 0;
   right: 0;
-  bottom: 0;
-  height: 3px;
-  background: rgba(255, 255, 255, 0.08);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 12px;
+  pointer-events: none;
+  transition: top 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sj-pill-shell.is-morphed {
+  top: 12px;
+}
+
+.sj-pill-bar {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: min(1180px, 100%);
+  height: 68px;
+  padding: 0 10px 0 18px;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: rgba(11, 34, 57, 0.78);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  border: 1px solid rgba(255, 209, 0, 0.24);
+  box-shadow:
+    0 14px 38px rgba(7, 23, 40, 0.40),
+    0 2px 10px rgba(7, 23, 40, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition:
+    width 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    gap 0.35s ease;
+}
+
+.sj-pill-shell.is-morphed .sj-pill-bar {
+  width: min(565px, 100%);
+  height: 58px;
+  padding: 0 8px 0 16px;
+  gap: 10px;
+  background: rgba(7, 23, 40, 0.86);
+  border-color: rgba(255, 209, 0, 0.36);
+  box-shadow:
+    0 18px 44px rgba(4, 15, 28, 0.52),
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.sj-pill-brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.sj-pill-logo {
+  height: 54px;
+  width: auto;
+  object-fit: contain;
+  transition: height 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sj-pill-shell.is-morphed .sj-pill-logo {
+  height: 45px;
+}
+
+.sj-pill-nav {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  max-width: 720px;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    max-width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease,
+    transform 0.32s ease;
+}
+
+@media (min-width: 960px) {
+  .sj-pill-nav {
+    display: flex;
+  }
+}
+
+.sj-pill-shell.is-morphed .sj-pill-nav {
+  max-width: 0;
+  opacity: 0;
+  transform: scale(0.92);
   pointer-events: none;
 }
 
-.scroll-progress-bar {
-  height: 100%;
-  width: 0%;
-  background-color: var(--sj-yellow);
-  transition: width 0.06s linear;
+.sj-pill-link {
+  padding: 6px 11px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(241, 245, 249, 0.92);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color 0.18s ease, background-color 0.18s ease;
 }
 
-/* Enlace activo en navegación */
-.nav-link {
-  position: relative;
-  transition: color 0.2s ease;
-}
-
-.nav-link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -6px;
-  width: 0;
-  height: 2px;
-  background-color: var(--sj-yellow);
-  transition: width 0.22s ease;
-}
-
-.nav-link:hover::after,
-.nav-link.is-active::after {
-  width: 100%;
-}
-
-.nav-link.is-active {
+.sj-pill-link:hover {
   color: var(--sj-yellow);
+  background: rgba(255, 255, 255, 0.08);
 }
 
-/* Botones del menú desplegable horizontal de Secciones */
-.mobile-nav-btn.is-active {
-  background-color: rgba(255, 209, 0, 0.14);
+.sj-pill-link.is-active {
+  color: var(--sj-yellow);
+  background: rgba(255, 209, 0, 0.14);
+}
+
+.sj-pill-section-chip {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #F8FAFC;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-3px) scale(0.95);
+  transition: opacity 0.28s ease 0.1s, transform 0.28s ease 0.1s;
+}
+
+@media (min-width: 520px) {
+  .sj-pill-shell.is-morphed .sj-pill-section-chip {
+    display: inline-flex;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.sj-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--sj-yellow);
+  box-shadow: 0 0 8px rgba(255, 209, 0, 0.8);
+  flex-shrink: 0;
+}
+
+.sj-pill-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.sj-pill-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  background: var(--sj-yellow);
+  color: var(--sj-navy);
+  font-family: 'Barlow', 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 12.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(255, 209, 0, 0.30);
+  transition: background-color 0.2s ease, transform 0.2s ease, height 0.35s ease, padding 0.35s ease;
+}
+
+.sj-pill-cta:hover {
+  background: var(--sj-yellow-hover);
+  transform: translateY(-1px);
+}
+
+.sj-pill-shell.is-morphed .sj-pill-cta {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 12px;
+}
+
+.sj-pill-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 13px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 209, 0, 0.45);
+  color: #FFFFFF;
+  font-family: 'Barlow', 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.sj-pill-menu-btn:hover {
+  background: rgba(255, 209, 0, 0.18);
   border-color: var(--sj-yellow);
   color: var(--sj-yellow);
+}
+
+@media (min-width: 960px) {
+  .sj-pill-menu-btn {
+    display: none;
+  }
+  .sj-pill-shell.is-morphed .sj-pill-menu-btn {
+    display: inline-flex;
+    height: 36px;
+  }
+}
+
+.sj-pill-progress-wrap {
+  position: absolute;
+  left: 44px;
+  right: 44px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sj-pill-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #FFD100, #FFE566);
+  border-radius: 9999px;
+  transition: width 0.08s linear;
+}
+
+.sj-pill-dropdown {
+  pointer-events: auto;
+  margin-top: 10px;
+  width: min(460px, 100%);
+  border-radius: 22px;
+  padding: 14px;
+  background: rgba(7, 23, 40, 0.92);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 209, 0, 0.30);
+  box-shadow: 0 22px 54px rgba(4, 15, 28, 0.56);
+  opacity: 0;
+  transform: translateY(-8px) scale(0.97);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s;
+}
+
+.sj-pill-dropdown.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.sj-pill-drop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sj-pill-drop-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 15px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: #F1F5F9;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.18s ease;
+}
+
+.sj-pill-drop-link:hover,
+.sj-pill-drop-link.is-active {
+  background: rgba(255, 209, 0, 0.16);
+  border-color: var(--sj-yellow);
+  color: var(--sj-yellow);
+}
+
+.sj-pill-drop-meta {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: #94A3B8;
+}
+
+@media (max-width: 480px) {
+  .sj-pill-shell {
+    top: 10px;
+    padding: 0 10px;
+  }
+  .sj-pill-shell.is-morphed {
+    top: 8px;
+  }
+  .sj-pill-bar {
+    height: 60px;
+    padding: 0 7px 0 13px;
+    gap: 6px;
+  }
+  .sj-pill-shell.is-morphed .sj-pill-bar {
+    width: min(346px, 95%);
+    height: 54px;
+    padding: 0 6px 0 12px;
+    gap: 6px;
+  }
+  .sj-pill-logo {
+    height: 45px;
+  }
+  .sj-pill-shell.is-morphed .sj-pill-logo {
+    height: 38px;
+  }
+  .sj-pill-cta {
+    height: 32px;
+    padding: 0 10px;
+    font-size: 11px;
+    gap: 4px;
+  }
+  .sj-pill-shell.is-morphed .sj-pill-cta {
+    height: 30px;
+    padding: 0 10px;
+    font-size: 10.5px;
+  }
+  .sj-pill-menu-btn {
+    height: 32px;
+    padding: 0 10px;
+    font-size: 11px;
+    gap: 5px;
+  }
+  .sj-pill-shell.is-morphed .sj-pill-menu-btn {
+    height: 30px;
+    padding: 0 10px;
+  }
+  .sj-pill-dropdown {
+    border-radius: 18px;
+    padding: 12px;
+  }
+  .sj-pill-drop-link {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
+
+/* Botones cápsula del Hero y Contacto */
+.sj-hero-cta-primary {
+  box-shadow: 0 10px 28px rgba(255, 209, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.2s ease;
+}
+
+.sj-hero-cta-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(255, 209, 0, 0.38);
+}
+
+.sj-hero-cta-secondary {
+  box-shadow: 0 8px 24px rgba(4, 15, 28, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.sj-hero-cta-secondary:hover {
+  transform: translateY(-2px);
+}
+
+.sj-contact-pill {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.sj-contact-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(11, 34, 57, 0.18);
+}
+
+@media (max-width: 640px) {
+  .nabep-content-layer {
+    padding-top: 76px;
+    padding-bottom: 42px;
+  }
+  .nabep-content-layer h1 {
+    margin-bottom: 0.9rem;
+  }
+  .nabep-content-layer p {
+    margin-bottom: 1.25rem;
+  }
+  .nabep-scroll-cue {
+    bottom: 8px;
+  }
 }
 
 /* Tarjetas técnicas e interactivas */
