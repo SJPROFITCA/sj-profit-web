@@ -828,7 +828,7 @@
         const p = clamp(-rect.top / scrollable, 0, 1);
 
         const isMobile = window.innerWidth < 768;
-        const startScale = isMobile ? 2.35 : 3.12;
+        const startScale = isMobile ? 3.75 : 3.12;
         const scaleProgress = easeOutCubic(clamp(p / 0.92, 0, 1));
         const currentScale = startScale + (1.0 - startScale) * scaleProgress;
         heroGrid.style.transform = `scale3d(${currentScale.toFixed(4)}, ${currentScale.toFixed(4)}, 1)`;

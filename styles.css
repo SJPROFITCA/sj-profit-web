@@ -163,10 +163,10 @@ body.modal-open {
     height: 215vh;
   }
   .nabep-grid {
-    grid-template-columns: repeat(3, 46vw);
-    grid-template-rows: repeat(3, 32vh);
-    gap: 10px;
-    transform: scale3d(2.35, 2.35, 1);
+    grid-template-columns: repeat(3, 31.6vw);
+    grid-template-rows: repeat(3, 27.5vh);
+    gap: 7px;
+    transform: scale3d(3.75, 3.75, 1);
   }
   .nabep-tile {
     border-radius: 10px;
